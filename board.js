@@ -1,0 +1,36 @@
+// The board: draws a position, takes taps, drags and typed moves, and can hide the pieces.
+import {PIECES} from './pieces.js';
+const F='abcdefgh',S=45;
+export class Board{
+ constructor(el,{onMove,onTap,coords=true}={}){
+  this.el=el;this.onMove=onMove;this.onTap=onTap;this.side='w';this.look=0;this.map={};this.els=new Map();this.game=null;this.coords=coords;
+  el.className='board';el.innerHTML='<svg viewBox="0 0 360 360" role="img"><g class="q"></g><g class="m"></g><g class="p"></g><g class="a" pointer-events="none"></g></svg>';
+  [this.q,this.m,this.p,this.a]=['q','m','p','a'].map(c=>el.querySelector('.'+c));this.grid();
+  el.addEventListener('pointerdown',e=>this.down(e));el.addEventListener('pointermove',e=>this.drag(e));
+  el.addEventListener('pointerup',e=>this.up(e));el.addEventListener('pointercancel',()=>{this.held=null;this.place()});
+ }
+ xy(s){let x=F.indexOf(s[0]),y=8-s[1];return this.side==='w'?[x*S,y*S]:[(7-x)*S,(7-y)*S]}
+ at(e){const r=this.el.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*8),y=Math.floor((e.clientY-r.top)/r.height*8);if(x<0||y<0||x>7||y>7)return null;return this.side==='w'?F[x]+(8-y):F[7-x]+(y+1)}
+ grid(){let h='';for(let y=0;y<8;y++)for(let x=0;x<8;x++){const d=(x+y)%2,f=this.side==='w'?F[x]:F[7-x],r=this.side==='w'?8-y:y+1;h+=`<rect class="${d?'dk':'lt'}" x="${x*S}" y="${y*S}" width="45" height="45"/>`;if(this.coords){if(y===7)h+=`<text class="${d?'cd':'cl'}" x="${x*S+38}" y="357">${f}</text>`;if(!x)h+=`<text class="${d?'cd':'cl'}" x="3" y="${y*S+10}">${r}</text>`}}this.q.innerHTML=h}
+ flip(side){this.side=side||(this.side==='w'?'b':'w');this.grid();this.place();this.marks(this.last||[]);this.arrow()}
+ set(fen){const n={};fen.split(' ')[0].split('/').forEach((r,i)=>{let x=0;for(const c of r)if(c>0)x+=+c;else n[F[x++]+(8-i)]=c});
+  const old=new Map(this.els),next=new Map(),free=[];
+  for(const[s,e]of old)if(n[s]===e.c)next.set(s,e);else free.push(e);
+  for(const s in n)if(!next.has(s)){let i=free.findIndex(e=>e.c===n[s]),e=i>=0?free.splice(i,1)[0]:null;if(!e){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','pc');g.dataset.s='';g.innerHTML=PIECES[n[s]];this.p.append(g);e={c:n[s],g}}next.set(s,e)}
+  free.forEach(e=>e.g.remove());this.els=next;this.map=n;this.place();this.el.firstChild.setAttribute('aria-label',this.look===2?'Chess board, pieces hidden':'Chess board: '+Object.entries(n).map(([s,c])=>c+' '+s).join(', '))}
+ place(){for(const[s,e]of this.els){const[x,y]=this.xy(s);e.g.style.transform=`translate(${x}px,${y}px)`;e.g.setAttribute('class','pc');this.dress(e)}}
+ dress(e){e.g.style.opacity=this.look===2?0:1;const want=this.look===1?'disc':'';if(e.g.dataset.s!==want){e.g.dataset.s=want;e.g.innerHTML=want?`<circle cx="22.5" cy="22.5" r="11" fill="${e.c<'a'?'#fff':'#1b161c'}" stroke="#1b161c" stroke-width="1.2"/>`:PIECES[e.c]}}
+ setLook(n){this.look=n;this.place()}
+ rect(s,c){const[x,y]=this.xy(s);return`<rect class="${c}" x="${x}" y="${y}" width="45" height="45"/>`}
+ marks(l){this.last=l;this.m.innerHTML=l.map(([s,c='mark'])=>this.rect(s,c)).join('')}
+ arrow(u){this.ar=u===undefined?this.ar:u;this.a.innerHTML=this.ar?[].concat(this.ar).map(v=>this.shaft(v)).join(''):''}
+ shaft(v){const[a,b]=[v.slice(0,2),v.slice(2,4)].map(s=>this.xy(s).map(n=>n+22.5)),d=Math.atan2(b[1]-a[1],b[0]-a[0]),c=Math.cos(d),s=Math.sin(d),t=[b[0]-c*5,b[1]-s*5],k=[t[0]-c*15,t[1]-s*15];return`<line class="arrow" x1="${a[0]}" y1="${a[1]}" x2="${k[0]}" y2="${k[1]}"/><path class="ahead" d="M${t[0]} ${t[1]}L${k[0]-s*10} ${k[1]+c*10}L${k[0]+s*10} ${k[1]-c*10}Z"/>`}
+ pick(s){this.sel=s;const l=(this.last||[]).filter(x=>x[1]!=='sel');this.m.innerHTML=l.map(([q,c='mark'])=>this.rect(q,c)).join('')+(s?this.rect(s,'sel'):'')+(s&&!this.look&&!this.frozen&&this.game?this.game.moves({square:s,verbose:true}).map(m=>{const[x,y]=this.xy(m.to);return`<circle class="dot" cx="${x+22.5}" cy="${y+22.5}" r="6"/>`}).join(''):'')}
+ mine(s){return this.game&&this.game.get(s)?.color===this.game.turn()}
+ down(e){const s=this.at(e);if(!s)return;if(this.onTap){this.onTap(s);return}if(!this.onMove||!this.game)return;e.preventDefault();
+  if(this.sel&&this.sel!==s&&!this.mine(s)){const f=this.sel;this.pick(null);this.try(f,s);return}
+  if(this.mine(s)){this.was=this.sel===s;this.pick(s);this.held=this.frozen?null:this.els.get(s);this.from=s;this.el.setPointerCapture(e.pointerId)}else this.pick(null)}
+ drag(e){if(!this.held||this.look===2)return;const r=this.el.getBoundingClientRect(),k=360/r.width;this.moved=true;this.el.classList.add('drag');this.held.g.classList.add('held');this.held.g.style.transform=`translate(${(e.clientX-r.left)*k-22.5}px,${(e.clientY-r.top)*k-22.5}px)`;this.p.append(this.held.g)}
+ up(e){if(!this.held)return;const s=this.at(e),f=this.from;this.held=null;this.el.classList.remove('drag');if(s&&s!==f){this.pick(null);if(!this.try(f,s))this.place()}else{this.place();if(this.was)this.pick(null)}this.moved=false}
+ try(from,to){const m=this.game.moves({square:from,verbose:true}).filter(m=>m.to===to);if(!m.length)return false;this.onMove(m.find(x=>!x.promotion||x.promotion==='q'));return true}
+}
