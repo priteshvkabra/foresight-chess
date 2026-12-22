@@ -24,7 +24,7 @@ export class Board{
  rect(s,c){const[x,y]=this.xy(s);return`<rect class="${c}" x="${x}" y="${y}" width="45" height="45"/>`}
  marks(l){this.last=l;this.m.innerHTML=l.map(([s,c='mark'])=>this.rect(s,c)).join('')}
  arrow(u){this.ar=u===undefined?this.ar:u;this.a.innerHTML=this.ar?[].concat(this.ar).map(v=>this.shaft(v)).join(''):''}
- shaft(v){const[a,b]=[v.slice(0,2),v.slice(2,4)].map(s=>this.xy(s).map(n=>n+22.5)),d=Math.atan2(b[1]-a[1],b[0]-a[0]),c=Math.cos(d),s=Math.sin(d),t=[b[0]-c*5,b[1]-s*5],k=[t[0]-c*15,t[1]-s*15];return`<line class="arrow" x1="${a[0]}" y1="${a[1]}" x2="${k[0]}" y2="${k[1]}"/><path class="ahead" d="M${t[0]} ${t[1]}L${k[0]-s*10} ${k[1]+c*10}L${k[0]+s*10} ${k[1]-c*10}Z"/>`}
+ shaft(v){const[a,b]=[v.slice(0,2),v.slice(2,4)].map(s=>this.xy(s).map(n=>n+22.5)),D=Math.hypot(b[0]-a[0],b[1]-a[1]),c=(b[0]-a[0])/D,s=(b[1]-a[1])/D,p=(l,w)=>(a[0]+c*l-s*w).toFixed(1)+' '+(a[1]+s*l+c*w).toFixed(1),e=D-3,n=e-16,o=Math.min(17,n-6);return`<path class="ahead" d="M${p(o,3.4)}L${p(n,3.4)}L${p(n,10)}L${p(e,0)}L${p(n,-10)}L${p(n,-3.4)}L${p(o,-3.4)}Z"/>`}
  pick(s){this.sel=s;const l=(this.last||[]).filter(x=>x[1]!=='sel');this.m.innerHTML=l.map(([q,c='mark'])=>this.rect(q,c)).join('')+(s?this.rect(s,'sel'):'')+(s&&!this.look&&!this.frozen&&this.game?this.game.moves({square:s,verbose:true}).map(m=>{const[x,y]=this.xy(m.to);return`<circle class="dot" cx="${x+22.5}" cy="${y+22.5}" r="6"/>`}).join(''):'')}
  mine(s){return this.game&&this.game.get(s)?.color===this.game.turn()}
  down(e){const s=this.at(e);if(!s)return;if(this.onTap){this.onTap(s);return}if(!this.onMove||!this.game)return;e.preventDefault();

@@ -1,198 +1,6 @@
+import {LINES} from './openings.js';
 // Lessons. Every move list here is legal and engine-checked.
-export const OPENINGS=[
- {
-  "id": "o:caro:0",
-  "group": "Caro-Kann",
-  "name": "Advance: the main plan",
-  "side": "b",
-  "moves": "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 cxd4 Nxd4 Ne7 Nd2 Nbc6 N2f3 Bg4",
-  "idea": "Your light bishop gets out before the pawn chain closes. Then hit the chain at its base with c5, trade on d4, and bring both knights to press the d4 and e5 pawns."
- },
- {
-  "id": "o:caro:1",
-  "group": "Caro-Kann",
-  "name": "Advance: the h4 attack",
-  "side": "b",
-  "moves": "e4 c6 d4 d5 e5 Bf5 h4 h5 Bd3 Bxd3 Qxd3 Qa5+ Nd2 e6 Ngf3 Nh6 O-O Nf5",
-  "idea": "White wants your bishop with g4. Play h5 at once so it can't be chased, trade the bishops, then settle a knight on f5 where no pawn can touch it."
- },
- {
-  "id": "o:caro:2",
-  "group": "Caro-Kann",
-  "name": "Advance: the g4 attack",
-  "side": "b",
-  "moves": "e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 Nge2 c5 h4 h5 Nf4 Bh7 Nxh5 Nc6",
-  "idea": "The sharpest line. White runs forward on the kingside, so you strike the centre with c5 straight away. Give the h5 pawn and attack d4 while his king is still in the middle."
- },
- {
-  "id": "o:caro:3",
-  "group": "Caro-Kann",
-  "name": "Modern main line",
-  "side": "b",
-  "moves": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ exf6 c3 Bd6 Bd3 O-O Qc2 Re8+ Ne2 h5 O-O h4",
-  "idea": "You accept doubled f-pawns for fast, easy development. Castle, put a rook on e8, then push the h-pawn at the knight's squares. Avoid trading everything: his extra queenside pawn matters in a pure pawn ending."
- },
- {
-  "id": "o:caro:4",
-  "group": "Caro-Kann",
-  "name": "Exchange",
-  "side": "b",
-  "moves": "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 Qb3 Qd7 Nd2 e6 Ngf3 Bxf3 Nxf3 Bd6",
-  "idea": "The same pawn shape as a Queen's Gambit with colours reversed. Trade your light bishop for his knight, put the other on d6, then use the b-pawn to attack c3: the minority attack."
- },
- {
-  "id": "o:caro:5",
-  "group": "Caro-Kann",
-  "name": "Panov attack",
-  "side": "b",
-  "moves": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Bb4 cxd5 Nxd5 Bd2 Nc6 Bd3 Be7 O-O O-O",
-  "idea": "White gets open lines and a lone d-pawn. Put a knight on d5 in front of it, trade a few pieces, and the pawn becomes a target."
- },
- {
-  "id": "o:caro:6",
-  "group": "Caro-Kann",
-  "name": "Two Knights",
-  "side": "b",
-  "moves": "e4 c6 Nf3 d5 Nc3 Bg4 h3 Bxf3 Qxf3 e6 d4 Nf6 Bd3 dxe4 Nxe4 Qxd4 c3 Qd8 O-O Nbd7",
-  "idea": "You give up the bishop pair for a solid shape with no weaknesses. Take the d4 pawn when it is offered, step back calmly, and develop. White has some activity for it, nothing more."
- },
- {
-  "id": "o:caro:7",
-  "group": "Caro-Kann",
-  "name": "Fantasy",
-  "side": "b",
-  "moves": "e4 c6 d4 d5 f3 e6 Nc3 Bb4 Bf4 Ne7 Qd3 b6",
-  "idea": "White props up e4 with f3, which weakens his own king. Hold the centre with e6, pin the knight, and develop the last bishop with b6 and a6."
- },
- {
-  "id": "o:qgd:0",
-  "group": "Queen’s Gambit Declined",
-  "name": "Exchange: the Carlsbad",
-  "side": "b",
-  "moves": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 c6 Bd3 Nbd7 Qc2 O-O Nf3 Re8 O-O Nf8",
-  "idea": "The most important structure in this opening. White will push b4 and b5 against c6. Your answers: a knight on e4, pieces towards the king, or b5 yourself to take the c4 square."
- },
- {
-  "id": "o:qgd:1",
-  "group": "Queen’s Gambit Declined",
-  "name": "Main line with Bg5",
-  "side": "b",
-  "moves": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6 cxd5 Nxd5 Bxe7 Qxe7 Nxd5 exd5",
-  "idea": "The Tartakower. Trade two pairs of pieces to free your game, then the bishop goes to b7 or e6 and you push c5. Accept a slightly loose centre for active pieces."
- },
- {
-  "id": "o:qgd:2",
-  "group": "Queen’s Gambit Declined",
-  "name": "The Bf4 system",
-  "side": "b",
-  "moves": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 dxc5 Bxc5 Qc2 Nc6 a3 Qa5",
-  "idea": "With the bishop on f4 there's no pin, so break with c5 early. Then the queen on a5 and quick rooks on c8 and d8 give you full activity."
- },
- {
-  "id": "o:qgd:3",
-  "group": "Queen’s Gambit Declined",
-  "name": "Catalan",
-  "side": "b",
-  "moves": "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4 Qc2 a6 Qxc4 b5 Qc2 Bb7",
-  "idea": "White's bishop on g2 stares down the long diagonal. Take on c4, win a move with b5, and place your own bishop on b7 to oppose it. Then push c5."
- },
- {
-  "id": "o:qgd:4",
-  "group": "Queen’s Gambit Declined",
-  "name": "London System",
-  "side": "b",
-  "moves": "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Bd6 Bg3 O-O Bd3 b6",
-  "idea": "Don't sit still. Push c5 early, offer a trade of his good bishop with d6, castle and finish with b6 and b7. His set-up has no bite if you do this."
- },
- {
-  "id": "o:qgd:5",
-  "group": "Queen’s Gambit Declined",
-  "name": "English move order",
-  "side": "b",
-  "moves": "c4 e6 Nc3 d5 d4 Nf6 Nf3 Be7",
-  "idea": "If he avoids d4, carry on with e6 and d5 anyway. You usually reach a Queen's Gambit you already know."
- },
- {
-  "id": "o:white:0",
-  "group": "1.e4 as White",
-  "name": "Italian: the main plan",
-  "side": "w",
-  "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 a4 Ba7 h3 h6 Nbd2 Re8",
-  "idea": "A slow squeeze. The centre stays closed while your knight travels d2, f1, g3. Only then play d4. The a4 pawn stops b5 and gives your bishop a home."
- },
- {
-  "id": "o:white:1",
-  "group": "1.e4 as White",
-  "name": "Italian against the Two Knights",
-  "side": "w",
-  "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6 a4 Be6 Bxe6 fxe6 c3",
-  "idea": "Protect e4 quietly with d3 and don't hurry. If he trades bishops with e6, his doubled e-pawns hold d5 but become your long-term target."
- },
- {
-  "id": "o:white:2",
-  "group": "1.e4 as White",
-  "name": "Against the Petrov",
-  "side": "w",
-  "moves": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Nc6 O-O Be7 c4",
-  "idea": "He copies you, so take on e5 and use your lead in development. The c4 push undermines his knight on e4."
- },
- {
-  "id": "o:white:3",
-  "group": "1.e4 as White",
-  "name": "Against the Philidor",
-  "side": "w",
-  "moves": "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bf4 O-O Qd2",
-  "idea": "He's solid but cramped. Take the space, put the queen on d2, castle queenside and attack."
- },
- {
-  "id": "o:white:4",
-  "group": "1.e4 as White",
-  "name": "Sicilian Alapin with Nf6",
-  "side": "w",
-  "moves": "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6 Bc4 Nb6 Bb5",
-  "idea": "You get a strong centre with d4 and e5. If he hits it with d6, use the bishop to pin or trade the c6 knight that attacks d4."
- },
- {
-  "id": "o:white:5",
-  "group": "1.e4 as White",
-  "name": "Sicilian Alapin with d5",
-  "side": "w",
-  "moves": "e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Be2 Nc6 O-O",
-  "idea": "His queen comes out early. Don't chase it for fun: develop, castle, and be ready for a lone d-pawn with active pieces in return."
- },
- {
-  "id": "o:white:6",
-  "group": "1.e4 as White",
-  "name": "French Advance",
-  "side": "w",
-  "moves": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4 Nbd2",
-  "idea": "You have space on the kingside, he attacks d4. Hold d4 with everything. If he closes with c4, the knight reaches b3 or f1, and your play is on the kingside."
- },
- {
-  "id": "o:white:7",
-  "group": "1.e4 as White",
-  "name": "Against the Caro-Kann",
-  "side": "w",
-  "moves": "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3",
-  "idea": "You know this one from the other side. Quiet development, then c4 or a quick c-pawn trade to open lines while you're ahead."
- },
- {
-  "id": "o:white:8",
-  "group": "1.e4 as White",
-  "name": "Against the Scandinavian",
-  "side": "w",
-  "moves": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 Bd2",
-  "idea": "Gain time on the queen. Your bishop on d2 sets up knight jumps that uncover an attack on it."
- },
- {
-  "id": "o:white:9",
-  "group": "1.e4 as White",
-  "name": "Against the Pirc",
-  "side": "w",
-  "moves": "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O",
-  "idea": "Take the centre and don't overextend. Castle, then push e5 or play for a4 and slow pressure."
- }
-];
+export const OPENINGS=LINES;
 export const MASTERS=[
  {
   "id": "m:morphy",
@@ -202,7 +10,7 @@ export const MASTERS=[
   "moves": "e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 O-O-O Rd8 Rxd7 Rxd7 Rd1 Qe6 Bxd7+ Nxd7 Qb8+ Nxb8 Rd8#",
   "ply": 18,
   "ask": "Black is behind in development and has just pushed a pawn at your bishop. Retreat, or something else?",
-  "why": "He takes the pawn with the knight and gives the piece away. Black’s king is in the centre, and only his queen and one knight are out, so every open line belongs to White. Count developed pieces before you count material."
+  "why": "Morphy takes the pawn with the knight and gives the piece away. Black’s king is in the centre, and only the queen and one knight are out, so every open line belongs to White. Count developed pieces before you count material."
  },
  {
   "id": "m:fischer",
@@ -211,7 +19,7 @@ export const MASTERS=[
   "side": "w",
   "moves": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Nc6 Nxc6 bxc6 O-O d5 c4 Nf6 cxd5 cxd5 exd5 exd5 Nc3 Be7 Qa4+ Qd7 Re1 Qxa4 Nxa4 Be6 Be3 O-O Bc5 Rfe8 Bxe7 Rxe7 b4 Kf8 Nc5 Bc8 f3 Rea7 Re5 Bd7 Nxd7+ Rxd7 Rc1 Rd6 Rc7 Nd7 Re2 g6 Kf2 h5 f4 h4 Kf3 f5 Ke3 d4+ Kd2 Nb6 Ree7 Nd5 Rf7+ Ke8 Rb7 Nxb4 Bc4",
   "ply": 42,
-  "ask": "Your knight on c5 is beautiful and his bishop on d7 looks bad. What do you do?",
+  "ask": "Your knight on c5 is beautiful, and the bishop on d7 looks bad. What do you do?",
   "why": "Fischer trades the great knight for the bad bishop. It surprised people. But that bishop was holding a6 and the entry squares together. Judge a trade by what stays on the board, not by what leaves it."
  },
  {
@@ -222,7 +30,7 @@ export const MASTERS=[
   "moves": "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 Nc3 O-O O-O d5 Ne5 c6 cxd5 cxd5 Bf4 a6 Rc1 b5 Qb3 Nc6 Nxc6 Bxc6 h3 Qd7 Kh2 Nh5 Bd2 f5 Qd1 b4 Nb1 Bb5 Rg1 Bd6 e4 fxe4 Qxh5 Rxf2 Qg5 Raf8 Kh1 R8f5 Qe3 Bd3 Rce1 h6",
   "ply": 49,
   "ask": "White is tied up everywhere. What does a patient player do now?",
-  "why": "A quiet pawn move, and White resigned. Any move he makes loses something: that’s zugzwang. When he can’t improve, you don’t need to attack."
+  "why": "A quiet pawn move, and White resigned. Every move loses something: that’s zugzwang. When the other side can’t improve, you don’t need to attack."
  },
  {
   "id": "m:karpov",
@@ -272,7 +80,7 @@ export const MASTERS=[
   "moves": "e4 d6 d4 Nf6 Nc3 g6 Be3 Bg7 Qd2 c6 f3 b5 Nge2 Nbd7 Bh6 Bxh6 Qxh6 Bb7 a3 e5 O-O-O Qe7 Kb1 a6 Nc1 O-O-O Nb3 exd4 Rxd4 c5 Rd1 Nb6 g3 Kb8 Na5 Ba8 Bh3 d5 Qf4+ Ka7 Rhe1 d4 Nd5 Nbxd5 exd5 Qd6 Rxd4 cxd4 Re7+",
   "ply": 46,
   "ask": "Both sides have loose pieces and Black’s king is on a7. Do you dare?",
-  "why": "Kasparov takes on d4 and hunts the king across the whole board. The engine says Black could have held by declining. Over the board, the side asking the hard questions usually wins. Calculate checks first, then captures, then threats."
+  "why": "Kasparov takes on d4 and hunts the king across the whole board. Black could have held by not taking back. But in a real game, the side asking the hard questions often wins."
  }
 ];
 export const ENDINGS=[
@@ -283,9 +91,9 @@ export const ENDINGS=[
   "goal": "mate",
   "par": 9,
   "steps": [
-   "Put the queen a knight’s move away from his king. He steps, you copy. This shrinks his box.",
-   "Stop when he’s on the edge. Leave him one square to move, or it’s stalemate.",
-   "Bring your king up. Mate right in front of him."
+   "Put the queen a knight’s move away from the black king. Copy its steps, and its box gets smaller.",
+   "Stop when it reaches the edge. Leave it one square to move, or it’s stalemate.",
+   "Bring your king up, then mate right in front of it."
   ]
  },
  {
@@ -295,9 +103,9 @@ export const ENDINGS=[
   "goal": "mate",
   "par": 15,
   "steps": [
-   "The rook draws a wall his king can’t cross.",
+   "The rook draws a wall the black king can’t cross.",
    "Bring your king up until the kings stand face to face, one square apart.",
-   "Then check. He must step back a row. If you’re not face to face, make a waiting move with the rook.",
+   "Then check, and the king steps back a row. Not face to face? Make a waiting move with the rook.",
    "Repeat until the edge."
   ]
  },
@@ -309,7 +117,7 @@ export const ENDINGS=[
   "par": 0,
   "steps": [
    "Kings facing each other with one square between: whoever has to move gives way.",
-   "You have a spare pawn move here. Use it to make him give way.",
+   "You have a spare pawn move here. Use it to make the black king give way.",
    "Keep your king in front of the pawn. The pawn follows, it doesn’t lead."
   ]
  },
@@ -321,7 +129,7 @@ export const ENDINGS=[
   "par": 0,
   "steps": [
    "Your king is stuck in front of its own pawn. You need a shelter from the checks.",
-   "Check his king one file further away, then put your rook on the fourth row. That’s the bridge.",
+   "Check the king one file further away, then put your rook on the fourth row. That’s the bridge.",
    "Now walk the king out. When the checks come, the rook steps in between."
   ]
  },
@@ -332,9 +140,9 @@ export const ENDINGS=[
   "goal": "hold",
   "par": 0,
   "steps": [
-   "You’re a pawn down and this is a draw. Learn to love it.",
-   "Keep your rook on your third row, a6 to h6, so his king can’t come forward.",
-   "The moment his pawn steps onto that row, run your rook to the far end and check from behind."
+   "You’re a pawn down, and it’s still a draw.",
+   "Keep your rook on your third row, a6 to h6, so the king can’t come forward.",
+   "When the pawn steps onto that row, run your rook to the far end and check from behind."
   ]
  },
  {
@@ -346,7 +154,7 @@ export const ENDINGS=[
   "steps": [
    "Side by side, the bishops make a wall of two diagonals.",
    "Move the wall forward one step at a time with your king beside it.",
-   "Drive him to any corner. Leave him a square until the final check."
+   "Drive the king to any corner. Leave it a square until the final check."
   ]
  },
  {
@@ -356,9 +164,9 @@ export const ENDINGS=[
   "goal": "mate",
   "par": 19,
   "steps": [
-   "Mate only works in a corner the bishop can reach. Here that’s a8, so you must walk him across the back row.",
-   "Bishop to h7 takes the corner away. Then the knight travels in a W: f7, e5, d7, c5, b7 squares are the idea.",
-   "He’ll try to run through d8 and c7. King and bishop close the net."
+   "Mate only works in a corner the bishop can reach. Here that’s a8, so walk the king across the back row.",
+   "Bishop to h7 takes the corner away. Then the knight travels in a W: f7, e5, d7, c5, b7.",
+   "The king tries to run through d8 and c7. Your king and bishop close the net."
   ]
  },
  {
@@ -368,8 +176,8 @@ export const ENDINGS=[
   "goal": "read",
   "par": 0,
   "steps": [
-   "Two knights can’t force mate against a lone king. He only loses if he helps you.",
-   "Look at the board. One more knight jump to c7 would be mate, but it’s Black’s turn and he has no legal move. Stalemate.",
+   "Two knights can’t force mate against a lone king. It only happens if the other side helps.",
+   "Look at the board. One more knight jump to c7 would be mate, but it’s Black’s turn and there’s no legal move. Stalemate.",
    "So, if you’re the lone king, relax and avoid corners. If you own the knights, keep one of your own pawns alive."
   ]
  },
@@ -381,7 +189,7 @@ export const ENDINGS=[
   "par": 0,
   "steps": [
    "Your king is stuck in front of its own pawn. You need a shelter from the checks.",
-   "Check his king one file further away, then put your rook on the fourth row. That’s the bridge.",
+   "Check the king one file further away, then put your rook on the fourth row. That’s the bridge.",
    "Now walk the king out. When the checks come, the rook steps in between."
   ],
   "nohint": true
@@ -393,9 +201,9 @@ export const ENDINGS=[
   "goal": "hold",
   "par": 0,
   "steps": [
-   "You’re a pawn down and this is a draw. Learn to love it.",
-   "Keep your rook on your third row, a6 to h6, so his king can’t come forward.",
-   "The moment his pawn steps onto that row, run your rook to the far end and check from behind."
+   "You’re a pawn down, and it’s still a draw.",
+   "Keep your rook on your third row, a6 to h6, so the king can’t come forward.",
+   "When the pawn steps onto that row, run your rook to the far end and check from behind."
   ],
   "nohint": true
  },
@@ -406,9 +214,9 @@ export const ENDINGS=[
   "goal": "mate",
   "par": 19,
   "steps": [
-   "Mate only works in a corner the bishop can reach. Here that’s a8, so you must walk him across the back row.",
-   "Bishop to h7 takes the corner away. Then the knight travels in a W: f7, e5, d7, c5, b7 squares are the idea.",
-   "He’ll try to run through d8 and c7. King and bishop close the net."
+   "Mate only works in a corner the bishop can reach. Here that’s a8, so walk the king across the back row.",
+   "Bishop to h7 takes the corner away. Then the knight travels in a W: f7, e5, d7, c5, b7.",
+   "The king tries to run through d8 and c7. Your king and bishop close the net."
   ],
   "nohint": true
  }
@@ -426,9 +234,9 @@ export const PATH=[
  },
  {
   "name": "Your first defence",
-  "aim": "Learn one way to answer 1.e4, and the easiest checkmate.",
+  "aim": "Your answer to 1.e4, and the easiest checkmate.",
   "items": [
-   "o:caro:3",
+   "@e0",
    "e:queen",
    "p:hangingPiece:1"
   ],
@@ -445,21 +253,20 @@ export const PATH=[
   "rule": "Before each move, picture his reply on the board for two seconds."
  },
  {
-  "name": "When White pushes to e5",
-  "aim": "The most common reply to your defence.",
+  "name": "More answers to 1.e4",
+  "aim": "The next line of your defence.",
   "items": [
-   "o:caro:0",
+   "@e1",
    "e:rook",
    "p:mateIn2:2"
   ],
   "rule": "When White pushes to e5, bring your light bishop out, then play c5."
  },
  {
-  "name": "Your first game review",
-  "aim": "Look at one game you lost.",
+  "name": "One more reply to 1.e4",
+  "aim": "Keep building your defence.",
   "items": [
-   "r:1",
-   "o:caro:4",
+   "@e2",
    "p:pin:1"
   ],
   "rule": "After every loss, write down the one move you regret most."
@@ -472,24 +279,23 @@ export const PATH=[
    "v:follow:6",
    "c:1"
   ],
-  "rule": "Before any trade, ask: is the piece I lose better than the piece he loses?"
+  "rule": "Before a trade, ask: whose piece is better?"
  },
  {
   "name": "King and pawn endings",
   "aim": "One simple idea wins most of them.",
   "items": [
    "e:opposition",
-   "o:caro:1",
+   "@e3",
    "p:discoveredAttack:1"
   ],
   "rule": "When the queens are gone, move your king towards the centre."
  },
  {
-  "name": "Know why you move",
-  "aim": "Review two more games.",
+  "name": "Open lines",
+  "aim": "What to do when the centre opens up.",
   "items": [
-   "r:3",
-   "o:caro:5",
+   "@e4",
    "w:1"
   ],
   "rule": "Before each move, finish this sentence in your head: I play this because…"
@@ -505,29 +311,29 @@ export const PATH=[
   "rule": "In a rook ending, put your rook where it can give checks from far away."
  },
  {
-  "name": "Finish the Caro-Kann",
-  "aim": "Learn the last lines of your first opening.",
+  "name": "Know your defence",
+  "aim": "More lines against 1.e4.",
   "items": [
-   "o:caro:6",
-   "o:caro:2",
-   "o:caro:7",
+   "@e5",
+   "@e6",
+   "@e7",
    "c:2"
   ],
   "rule": "When you play the Caro-Kann, get your light bishop out before you play e6."
  },
  {
-  "name": "Start with 1.e4",
+  "name": "Start as White",
   "aim": "Your opening as White.",
   "items": [
-   "o:white:0",
-   "o:white:1",
+   "@w0",
+   "@w1",
    "p:deflection:1"
   ],
-  "rule": "Start with e4, Nf3 and Bc4. Castle by move 6."
+  "rule": "Play d4, Nf3, e3 and then c4. Castle by move 8."
  },
  {
   "name": "Win by waiting",
-  "aim": "Leave him with no good moves.",
+  "aim": "Leave the other side with no good moves.",
   "items": [
    "m:nimzo",
    "e:nn",
@@ -537,14 +343,14 @@ export const PATH=[
   "rule": "When you’re better, first ask what he wants to do. Stop that."
  },
  {
-  "name": "Against the Sicilian",
-  "aim": "What to play after 1.e4 c5.",
+  "name": "More of your White opening",
+  "aim": "Two more replies you’ll meet.",
   "items": [
-   "o:white:4",
-   "o:white:5",
+   "@w2",
+   "@w3",
    "w:2"
   ],
-  "rule": "Against 1.e4 c5, play c3, then d4 to take the centre."
+  "rule": "When his bishop leaves c8 early, play c4 and look at Qb3."
  },
  {
   "name": "Two champion plans",
@@ -552,28 +358,27 @@ export const PATH=[
   "items": [
    "m:karpov",
    "m:botvinnik",
-   "r:5",
    "p:attraction:1"
   ],
   "rule": "Put a rook on the first open file before he does."
  },
  {
-  "name": "French and Caro-Kann",
-  "aim": "What to play against them as White.",
+  "name": "Meet every reply",
+  "aim": "Two more lines for White.",
   "items": [
-   "o:white:6",
-   "o:white:7",
+   "@w4",
+   "@w5",
    "e:bishops",
    "c:3"
   ],
-  "rule": "Against the French, play e5 and protect your d4 pawn well."
+  "rule": "When his d5 pawn stands alone, put a knight in front of it."
  },
  {
   "name": "Answer 1.d4",
   "aim": "Your defence against the queen’s pawn.",
   "items": [
-   "o:qgd:0",
-   "o:qgd:4",
+   "@d0",
+   "@d1",
    "p:sacrifice:1"
   ],
   "rule": "Against 1.d4, play d5 and e6. Castle before you attack."
@@ -584,8 +389,8 @@ export const PATH=[
   "items": [
    "m:capa",
    "v:follow:10",
-   "o:white:2",
-   "o:white:3",
+   "@w6",
+   "@w7",
    "p:rookEndgame:1"
   ],
   "rule": "In the ending, move your king before you push pawns."
@@ -595,8 +400,8 @@ export const PATH=[
   "aim": "Give up material for a better position.",
   "items": [
    "m:petrosian",
-   "o:qgd:1",
-   "o:qgd:3",
+   "@d2",
+   "@d3",
    "w:3"
   ],
   "rule": "If he has a strong piece, think about giving up a rook for it."
@@ -605,10 +410,10 @@ export const PATH=[
   "name": "Finish your openings",
   "aim": "The last lines you need.",
   "items": [
-   "o:qgd:2",
-   "o:qgd:5",
-   "o:white:8",
-   "o:white:9",
+   "@d4",
+   "@d5",
+   "@w8",
+   "@w9",
    "p:mateIn3:1"
   ],
   "rule": "Know your first 6 moves in every opening, so you save time."
@@ -619,7 +424,6 @@ export const PATH=[
   "items": [
    "m:kasparov",
    "e:bn",
-   "r:10",
    "v:blind",
    "p:mix:2"
   ],
@@ -734,7 +538,7 @@ export const PATH=[
    "p:kingsideAttack:1",
    "c:7"
   ],
-  "rule": "Attack only when you have more pieces near his king than he does."
+  "rule": "Attack only when you have more pieces near the king than there are defenders."
  },
  {
   "name": "Sacrifices",
@@ -753,7 +557,7 @@ export const PATH=[
    "p:intermezzo:1",
    "w:8"
   ],
-  "rule": "When he takes something, don’t take back at once. Look for a check first."
+  "rule": "Don’t take back at once. Look for a check first."
  },
  {
   "name": "Trapped pieces",
@@ -841,14 +645,14 @@ export const PATH=[
   "rule": "When you think the line is over, look one move further."
  },
  {
-  "name": "Find his best reply",
+  "name": "Find the best reply",
   "aim": "",
   "items": [
    "c:14",
    "p:defensiveMove:1",
    "w:12"
   ],
-  "rule": "Before you play your move, find his best answer to it."
+  "rule": "Before you play, find the best answer to your own move."
  },
  {
   "name": "Know when to stop",
@@ -879,14 +683,14 @@ export const PATH=[
   "rule": "When two moves win, play the one that gives him no chances."
  },
  {
-  "name": "Spot his threats",
+  "name": "Spot the threat",
   "aim": "",
   "items": [
    "p:defensiveMove:2",
    "c:18",
    "w:14"
   ],
-  "rule": "After his move, first ask: what is he threatening?"
+  "rule": "After every move, ask: what does it threaten?"
  },
  {
   "name": "Quiet winning moves",
@@ -1026,7 +830,7 @@ export const PATH=[
   "rule": "When queens come off, ask first: where should my king go?"
  },
  {
-  "name": "Make him move",
+  "name": "Make them move",
   "aim": "",
   "items": [
    "p:zugzwang:1",
@@ -1202,7 +1006,7 @@ export const PATH=[
   "rule": "At move 15, write or say your plan in one sentence."
  },
  {
-  "name": "Stop his plan",
+  "name": "Stop their plan",
   "aim": "",
   "items": [
    "p:defensiveMove:4",
@@ -1332,10 +1136,9 @@ export const PATH=[
   "rule": "Notice your first idea. Check it. See how often it was right."
  },
  {
-  "name": "Fix your own mistakes",
+  "name": "Decoys, harder",
   "aim": "",
   "items": [
-   "r:15",
    "p:attraction:3",
    "w:36"
   ],
@@ -1377,31 +1180,30 @@ export const PATH=[
   "items": [
    "p:mix:13",
    "c:43",
-   "g:36",
-   "r:20"
+   "g:36"
   ],
-  "rule": "Before every move: what does he want, what can I do, is it safe?"
+  "rule": "Before every move: what do they want, what can I do, is it safe?"
  }
 ];
 export const CHAPTERS=[
  [
-  "Stages 1 to 20: the basics",
+  "1 to 20: the basics",
   "Openings, simple endings and easy puzzles."
  ],
  [
-  "Stages 21 to 40: win material",
+  "21 to 40: win material",
   "Learn to spot forks, pins and other tricks right away."
  ],
  [
-  "Stages 41 to 60: think further ahead",
+  "41 to 60: think further ahead",
   "See three to five moves deep."
  ],
  [
-  "Stages 61 to 80: endings",
+  "61 to 80: endings",
   "Win won games and save lost ones."
  ],
  [
-  "Stages 81 to 100: champion level",
+  "81 to 100: champion level",
   "Hard puzzles and great games."
  ]
 ];
@@ -1452,7 +1254,7 @@ export const THEMES={
  ],
  "exposedKing": [
   "Open king",
-  "No pawns in front means every check matters. Bring one more piece than he can defend with."
+  "No pawns in front means every check matters. Bring one more piece than there are defenders."
  ],
  "kingsideAttack": [
   "Kingside attack",
@@ -1460,7 +1262,7 @@ export const THEMES={
  ],
  "sacrifice": [
   "Sacrifice",
-  "Give something up to get more back. Look at the position after he takes."
+  "Give something up to get more back. Look at the position after it’s taken."
  ],
  "quietMove": [
   "Quiet move",
@@ -1468,7 +1270,7 @@ export const THEMES={
  ],
  "defensiveMove": [
   "Defence",
-  "Find his threat first. The best defence often attacks something too."
+  "Find the threat first. The best defence often attacks something too."
  ],
  "intermezzo": [
   "In-between move",
@@ -1508,7 +1310,7 @@ export const THEMES={
  ],
  "zugzwang": [
   "Zugzwang",
-  "He’s fine until he has to move. Make him move."
+  "Everything is fine for them until they have to move. Make them move."
  ],
  "promotion": [
   "Promotion",
@@ -1733,3 +1535,20 @@ export const CHAMPS=[
   "side": "b"
  }
 ];
+export const FOCUS=[
+ "After every move, ask: what does it threaten?",
+ "Before every move, look at all your checks. It takes five seconds.",
+ "Before every move, count the pieces nobody protects, yours first.",
+ "Before you play, find the best answer to your own move.",
+ "Don’t take back at once. Look for a check first.",
+ "If you don’t know what to do, improve your worst piece.",
+ "In your next game, stop at move 15 and look for tactics for one full minute.",
+ "When you’re winning, trade pieces and keep your pawns.",
+ "Attack only when you have more pieces near the king than there are defenders.",
+ "Before a trade, ask: whose piece is better?",
+ "Spend your time on the hard moves. Play the easy ones fast.",
+ "Before every move: what do they want, what can I do, is it safe?"
+];
+
+ENDINGS.push(...[{"id": "e:square", "name": "The square of the pawn", "fen": "6k1/8/8/8/P7/8/8/7K w - - 0 1", "goal": "promote", "par": 0, "steps": ["Draw a square from the pawn to the last row. If the black king can’t step into it, the pawn queens alone.", "Here the king is one step too far. Push now.", "Count this way in every race. It’s faster than counting moves."]}, {"id": "e:straight", "name": "Hold a lost pawn", "fen": "8/4k3/8/4PK2/8/8/8/8 b - - 0 1", "goal": "hold", "par": 0, "steps": ["One pawn down, and it’s still a draw if your king stays in front of the pawn.", "When you have to step back, go straight back, never sideways.", "Then face the white king with one square between you."]}, {"id": "e:rookpawn", "name": "The edge pawn", "fen": "1k6/8/8/8/PK6/8/8/8 b - - 0 1", "goal": "hold", "par": 0, "steps": ["A pawn on the edge doesn’t win if your king reaches the corner.", "Go to a8 or b8 and stay there.", "White can only trap your king by stalemate, and that’s a draw."]}, {"id": "e:wrongbishop", "name": "The wrong bishop", "fen": "8/1k6/8/PK6/3B4/8/8/8 b - - 0 1", "goal": "hold", "par": 0, "steps": ["A bishop and an edge pawn sound winning. They aren’t if the bishop can’t control the corner.", "a8 is a light square. This bishop only sees dark ones.", "Take your king to the corner and shuffle."]}, {"id": "e:triangle", "name": "Lose a move", "fen": "2k5/8/p1P5/P2K4/8/8/8/8 w - - 0 1", "goal": "promote", "par": 0, "steps": ["You’d win if it were Black’s turn. So give Black the turn.", "Walk your king in a triangle: three moves for you, two for Black.", "Use c4, d4 and d5. Black can’t copy you."]}, {"id": "e:breakthrough", "name": "Break through", "fen": "6k1/ppp5/8/PPP5/8/8/6K1/8 w - - 0 1", "goal": "promote", "par": 0, "steps": ["Three pawns against three, with the kings far away. Give two and queen the third.", "Start with the middle pawn.", "Whichever way Black takes, push the pawn on the other side."]}, {"id": "e:outside", "name": "The far pawn", "fen": "8/8/4k1p1/6P1/P3K3/8/8/8 w - - 0 1", "goal": "promote", "par": 0, "steps": ["A pawn far from the kings pulls the black king away.", "While it goes there, your king takes what’s left behind.", "Trade pieces when you have a far pawn. Pawn endings love it."]}, {"id": "e:vancura", "name": "Hold with the rook from the side", "fen": "R7/6k1/P4r2/8/3K4/8/8/8 b - - 0 1", "goal": "hold", "par": 0, "steps": ["White’s rook is stuck in front of its pawn. Keep yours on the sixth row and look at the pawn from the side.", "Keep your king on g7 or h7, away from checks.", "If the white king comes to guard the pawn, check it from the side."]}, {"id": "e:ladder", "name": "Two rooks", "fen": "4k3/8/8/8/8/8/8/RR2K3 w - - 0 1", "goal": "mate", "par": 3, "steps": ["One rook takes a row away. The other takes the next one.", "Climb like a ladder, one row at a time.", "If the king comes close, slide the rook to the far side."]}, {"id": "e:oppbishops", "name": "Bishops of opposite colours", "fen": "8/8/3Pk3/1b2P3/3K4/4B3/8/8 b - - 0 1", "goal": "hold", "par": 0, "steps": ["Two pawns down can still be a draw when the bishops never meet.", "Block the pawns on squares of your bishop’s colour. White’s bishop can never touch them.", "Then wait with your bishop. Don’t chase anything."]}, {"id": "e:majority", "name": "Make a passed pawn", "fen": "8/pp3k2/8/8/8/8/PPP2K2/8 w - - 0 1", "goal": "promote", "par": 0, "steps": ["Three pawns against two. One of them must get through.", "Push the pawn with nobody in front of it first.", "Bring your king along before you trade."]}, {"id": "e:kpkey", "name": "Get in front of the pawn", "fen": "8/8/3k4/8/3K4/8/3P4/8 w - - 0 1", "goal": "promote", "par": 0, "steps": ["The king goes first. The pawn waits.", "Reach the row two ahead of your pawn and you win from anywhere.", "Use the spare pawn move when the kings face each other."]}]);
+Object.assign(THEMES,{"mateIn1": ["Mate in one", "Look at every check. One of them ends the game."], "backRankMate": ["Back-rank mate", "The king is shut in by its own pawns. A rook or queen on the last row finishes it."], "smotheredMate": ["Smothered mate", "The king’s own pieces take every square. Only a knight can jump in."], "patternMate": ["Famous checkmates", "Rook, bishop and knight patterns that masters know by sight. Learn the shape, not the moves."], "discoveredCheck": ["Discovered check", "One piece moves away and the one behind it gives check. The first piece can take almost anything."], "interference": ["Get in the way", "Put a piece between their defender and what it guards."], "earlyMistake": ["Punish early mistakes", "When someone breaks the opening rules, there’s often a quick answer. Look at f7 and f2 first."]});
