@@ -16,7 +16,7 @@ By Pritesh Vijay Kabra.
 - **Games.** Warm up before you play, then paste your game and fix the moves that cost you
 - **Practice by topic.** Six skills, 20 openings in depth and 47 short ones, strategy, endings, and 23 title games from 1892 to 2026
 
-Moves are numbered. Turn on the voice and the other side's moves are spoken aloud, in Indian English. Works offline once opened.
+Pieces land with a soft wooden knock. A few listening screens read the moves aloud. Works offline once opened.
 
 ## How it is built
 

@@ -36,10 +36,10 @@ How to work with Pritesh:
 1. **Landing.** "How far could you go in chess? Solve 10 puzzles. See where you stand." One button: Start puzzle 1. The board shows Morphy's last move at the opera, with an arrow, so it is clear what a puzzle asks. No menu until they start.
 2. **Ten puzzles.** "1 of 10" at the top. The rating moves fast at first, then settles.
 3. **The answer.** "Your puzzle rating: 1620", plus their strongest skill.
-4. **Home, from then on.** One position at a time, picked for them. The title says which side they are: "You're White. Your move." The other side's last move is played on the board first. Under the board: where the position comes from and what to do. The idea's name is shown only after they move, because the name gives the answer away.
+4. **Home, from then on.** One position at a time, picked for them. A label says whose move it is: "Black to move" on black, "White to move" on white, with that side's king. The other side's last move is played on the board first, so no text describes it. Under the board: only where a special position comes from. The idea's name is shown only after they move, because the name gives the answer away.
 5. **Path.** The rating, how far to the next level (up to 3000), the weakest skill, and one button to work on it. Recent positions: play any of them again, the missed ones first. A replay never changes the rating.
 6. **Games.** Warm up before a real game. Paste a game afterwards and fix the moves that cost the most.
-7. **Settings.** One tap changes the theme. Say moves aloud, test me again, start fresh (public site only), change your openings, how it works.
+7. **Settings.** One tap changes the theme. Move sounds, test me again, start fresh (public site only), change your openings, how it works.
 
 ## Rules that came from real feedback
 
@@ -136,7 +136,9 @@ Headings never leave one lonely word on the last line. The task stays on one lin
 - **Main button:** green, fully rounded, 50px high (44px on short phones). One per screen. Says what happens.
 - **Quiet button:** grey, for Skip and Hint.
 - **Tap targets:** at least 44px high.
-- **Speaker:** top right, on every screen with a board. It shows what can really be heard, not just the setting: crossed out when the voice is off, and when an iPhone has cut the sound.
+- **Speaker:** top right, on every screen with a board. It shows what can really be heard, not just the setting: crossed out when the sound is off, and when an iPhone has cut it.
+- **Turn label:** the only place that says which side you are. Word, colour and king say the same thing. Tried and dropped: "You're White. Your move." (too much to read) and a king in a round chip (nobody knew what it meant).
+- **Top bar:** the logo and the name lead. Nothing beside them is bigger.
 - **Cards:** grey fill, 20px corners, no border, no shadow.
 - **Board:** 10px corners. The mover's side is at the bottom. The last move is yellow.
 - **Icons:** thin outlines, one line weight, drawn in the code.
@@ -168,7 +170,7 @@ Plain HTML, CSS and JavaScript modules. No framework, no build step. Vercel serv
 | `path.js` | The levels, and the names of ideas |
 | `content.js`, `openings.js`, `daily.js` | Openings, endings, plans and today's positions |
 | `data/` | Puzzles, champions' moves, title games and lessons |
-| `voice.js`, `voice.mp3` | The other side's moves spoken aloud, from 91 clips in Indian English. Made with Kokoro: 65% `hm_omega` (Hindi speaker), 35% `am_michael`. The clip times in `voice.js` belong to this exact file |
+| `voice.js`, `moves.mp3` | The wooden knock (made in code), and 91 clips that read moves aloud on the listening screens only: Play by ear, Call the moves, Picture moves, Blind game. The clip times in `voice.js` belong to this exact file |
 | `theme.js`, `style.css` | Light and dark, and every screen size |
 | `sw.js` | Offline use |
 | `vercel.json` | Security headers |
@@ -201,8 +203,8 @@ Plain HTML, CSS and JavaScript modules. No framework, no build step. Vercel serv
 | Name: Foresight Chess | Foresight is seeing what is coming, the main skill in chess. "Chess" makes it clear to everyone |
 | Logo: a pawn in front of a queen | What you are, and what you could become |
 | Line: "How far could you go?" | The app can answer it today: the rating and the path to 3000. "Just a game, or something more?" asked a question it could not answer yet. Bring it back with "Is chess for me?" |
-| Voice off until someone turns it on | A link opened in a meeting must not start talking |
-| Only the other side's moves are spoken | Reading out your own move made you wait about 2 seconds for the reply |
+| Knocks, not a talking voice | "Knight takes f3" is one more thing to decode, and words joined from clips sound slow and odd. Two voices failed Pritesh's test, one of them Indian English. Phone voices differ too much between iPhones. Any new voice must be whole recorded moves, and he hears samples first |
+| Sound on, but it follows the ring switch | Quiet when the phone is on silent |
 
 ## Before every release
 

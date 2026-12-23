@@ -1,4 +1,4 @@
-import{speak,hush,left,cfg,ready,heard,wake,restart,off}from'./voice.js';
+import{speak,hush,left,cfg,ready,heard,blocked,knock,restart,off}from'./voice.js';
 import {Chess} from './chess.js';
 import {Board} from './board.js';
 import {PIECES} from './pieces.js';
@@ -27,7 +27,7 @@ let DATA;const data=()=>DATA??=Promise.all(['puzzles','moments','champs'].map(n=
 const merge=(a,b)=>{for(const k of['done','cards','reviews','set','stats','pz'])for(const[j,v]of Object.entries(b?.[k]||{})){const i=j.replace(/^o:my:/,'o:qg:');if(!a[k][i]||(v.t||0)>(a[k][i].t||0))a[k][i]=v}return a};
 let HAD=null;try{HAD=JSON.parse(localStorage.getItem(KEY)||'{}');merge(st,HAD)}catch{}
 let doc=null,saving=null;
-let wiped=false,PEND=null;PEND=(x=>x&&(x.k==='p'&&x.z||x.k==='e'||/^(h:day|n:w):/.test(x.id))?x:null)(HAD?.next);const HINT=['theme','voice','pl','level','climb','day','hello','pick','fn','start'],KEEP=()=>{if(wiped)return;try{localStorage.setItem(KEY,JSON.stringify({...(doc?{set:Object.fromEntries(HINT.filter(k=>st.set[k]).map(k=>[k,st.set[k]]))}:st),next:PEND}))}catch{}}; // with an account, only what the first screen needs stays here, so it opens at once
+let wiped=false,PEND=null;PEND=(x=>x&&(x.k==='p'&&x.z||x.k==='e'||/^(h:day|n:w):/.test(x.id))?x:null)(HAD?.next);const HINT=['theme','snd','pl','level','climb','day','hello','pick','fn','start'],KEEP=()=>{if(wiped)return;try{localStorage.setItem(KEY,JSON.stringify({...(doc?{set:Object.fromEntries(HINT.filter(k=>st.set[k]).map(k=>[k,st.set[k]]))}:st),next:PEND}))}catch{}}; // with an account, only what the first screen needs stays here, so it opens at once
 let again=false;
 async function push(){if(saving){again=true;return}saving=true;try{const s=await doc.get();if(s.exists)merge(st,JSON.parse(JSON.stringify(s.data())));await doc.set(JSON.parse(JSON.stringify(st)));KEEP()}catch{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}}saving=false;if(again){again=false;push()}}
 function save(){if(doc)push();else KEEP()}
@@ -49,22 +49,23 @@ const last=n=>n.split(',')[0].replace('Kortschnoj','Korchnoi'),last2=w=>w.split(
 const MIN={z:4,p:8,c:15,w:10,g:15,o:8,e:6,m:5,v:4,r:15,x:2},kind=id=>MIN[id[0]]+' min';
 
 // ---------- voice
-const spoken=s=>s,voice=()=>getv('voice',false);
-cfg.on=voice;cfg.tell=()=>sound();if(voice())ready();const gap=ms=>wait(Math.max(ms,voice()?Math.min(left()*1000+40,2200):0)); // the next piece waits until the last move has been said
+const spoken=s=>s,hears=()=>getv('snd',true);let VOX=false;const voice=()=>VOX&&hears(); // VOX: this screen is about listening, so moves are read aloud
+cfg.on=hears;cfg.talks=()=>VOX;cfg.tell=()=>sound();const gap=ms=>wait(Math.max(ms,voice()?Math.min(left()*1000+40,2200):0)); // the next piece waits until the last move has been said
 app.addEventListener('click',e=>{if(e.target.closest('#pv,#fw')){const m=G?.history().at(-1);if(m)say(m,true)}});
-let lastSaid='';function say(t,now){if(t)lastSaid=t;if(voice()&&t)speak(t,now)} // only the other side’s moves are spoken, as the piece moves: you know your own
+function say(t,now){if(!t)return;voice()?speak(t,now):knock(t.includes('x'),now?0:.15)} // the other side's move: a knock as the piece lands
+const listen=()=>{VOX=true;ready();if(!hears())setv('snd',true);restart();sound()};
 const I={on:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',off:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/>',flip:'<path d="M8 4v15M8 4L4.5 7.5M8 4l3.5 3.5M16 20V5M16 20l-3.5-3.5M16 20l3.5-3.5"/>',eye0:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',eye1:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/>',eye2:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM4 20L20 4"/>'},ic=(b,n,l)=>{b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;b.setAttribute('aria-label',l);b.title=l};
 // the icon shows what you can really hear: an iPhone can cut the sound by itself
-const sound=()=>{const b=$('#snd'),v=voice(),h=v&&heard();ic(b,h?'on':'off',h?'Voice is on. Turn it off':v?'Voice was paused. Turn it on':'Voice is off. Turn it on');b.classList.toggle('mute',!h)};
-let hadSound=false;addEventListener('pointerdown',()=>{hadSound=heard()},{capture:true,passive:true});
-const talk=on=>{setv('voice',on);if(on){restart();say(lastSaid||'Nf3',true)}else off();sound()};
+const sound=()=>{const b=$('#snd'),h=hears()&&!blocked();ic(b,h?'on':'off',h?'Sound is on. Turn it off':hears()?'Sound was paused. Turn it on':'Sound is off. Turn it on');b.classList.toggle('mute',!h)};
+let cut=false;addEventListener('pointerdown',()=>{cut=blocked()},{capture:true,passive:true});
+const talk=on=>{setv('snd',on);if(on){restart();setTimeout(()=>knock(false),60)}else off();sound()};
 
 // ---------- shared lesson screen
 let view='',run=0,queue=[],B=null,G=null;
 const LOOK=['Show discs','Hide pieces','Show pieces'];
 function screen(name,sub,{type=true,tools=true,onTap,coords=true,sh=tools}={}){
  app.innerHTML=`<section class="lesson play"><div class="bdw"><div id="bd"></div>${tools?`<div class="tools"><button id="look">${LOOK[0]}</button><button id="flip" >Flip board</button>${type?'<form id="typed"><input id="mv" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a move: Nf3" aria-label="Type a move, such as Nf3"></form>':''}</div>`:''}</div>
- <div class="head"><p class="soft small" id="lb">${esc(name)}</p><h2 id="tk" aria-live="polite">${esc(sub)}</h2></div><div id="px"><div class="stack" id="pn"></div>${sh?'<div id="sh"></div>':''}<div id="ac"></div></div></section>`;SH.g=null;SH.wait=false;SH.hint='';if(sh)new ResizeObserver(()=>requestAnimationFrame(sheet)).observe($('#sh'));document.body.classList.add('inplay');document.body.classList.remove('opts');document.body.classList.toggle('still',!tools);label(name);sound();ic($('#eye'),'eye0','Show discs instead of pieces');
+ <div class="head"><p class="soft small" id="lb">${esc(name)}</p><h2 id="tk" aria-live="polite">${esc(sub)}</h2></div><div id="px"><div class="stack" id="pn"></div>${sh?'<div id="sh"></div>':''}<div id="ac"></div></div></section>`;VOX=false;SH.g=null;SH.wait=false;SH.hint='';if(sh)new ResizeObserver(()=>requestAnimationFrame(sheet)).observe($('#sh'));document.body.classList.add('inplay');document.body.classList.remove('opts');document.body.classList.toggle('still',!tools);label(name);sound();ic($('#eye'),'eye0','Show discs instead of pieces');
  G=null;B=new Board($('#bd'),{onTap,coords});if(tools){$('#look').onclick=()=>look((B.look+1)%3);$('#flip').onclick=()=>B.flip()}
  if(type&&tools)$('#typed').onsubmit=e=>{e.preventDefault();const i=$('#mv');if(!B.game||!B.onMove)return;let m=null;const v=i.value.trim();
   for(const t of[v,v[0]?.toUpperCase()+v.slice(1)]){try{const g=new Chess(B.game.fen());m=g.move(t,{strict:false});break}catch{}}
@@ -84,7 +85,7 @@ function show(g,last){G=g;SH.g=g;SH.wait=false;SH.hint='';sheet();B.set(g.fen())
 const pn=h=>{const p=$('#pn'),c=$('#ac');p.innerHTML=h;c.replaceChildren(...[...p.children].filter(e=>e.matches('.row')))},task=t=>{$('#tk').textContent=t;oneLine()};
 function label(t){$('#lb').textContent=t;oneLine()}
 const bare=b=>{$('.play').classList.toggle('nob',b);document.body.classList.toggle('noboard',b)}; // screens that don't need the board
-function ask(g,fn,hint=''){B.game=g;B.onMove=m=>{hush();fn(m)};SH.g=g;SH.wait=true;SH.hint=hint;sheet()}
+function ask(g,fn,hint=''){B.game=g;B.onMove=m=>{hush();if(!VOX)knock(!!m.captured);fn(m)};SH.g=g;SH.wait=true;SH.hint=hint;sheet()}
 const stop=()=>{if(SH.wait){SH.wait=false;sheet()}if(B){B.game=null;B.onMove=null;B.pick(null)}};
 const numbered=(ms,start=0)=>ms.map((m,i)=>{const p=i+start;return(p%2?i?'':(p+1>>1)+'… ':(p/2+1)+'. ')+m.replaceAll('-','‑')}).join(' ');
 function sanLine(fen,pv,n=6){const g=new Chess(fen),out=[];for(const u of pv.slice(0,n)){try{const m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});out.push(m.color==='w'||!out.length?num(m):m.san)}catch{break}}return out.join(' ')}
@@ -132,7 +133,7 @@ function endgame(id){const me=++run,l=LESSON[id];let g=new Chess(l.fen),n=0,busy
   if(l.goal==='hold'){if(g.board().flat().some(p=>p&&p.type==='q'))return lose('White made a queen.');if(n>=15)return win('Draw held')}
   msg(`${SIDE[side==='w'?'b':'w']} played ${num(k)}.`);busy=false;turn()});turn()}
 function blind(id){const me=++run;const g=new Chess();let elo=1400,side='w';
- screen('Blind game','Play a full game in your head.');show(g);bare(true);
+ screen('Blind game','Play a full game in your head.');listen();show(g);bare(true);
  pn(`<p>The pieces are hidden. You hear and read each move. If you lose track, peek for two seconds.</p><div class="stack tight"><span class="small soft">Opponent</span><div class="seg" id="elo">${[[1400,'Easy'],[1700,'Medium'],[2000,'Hard']].map(([e,t],i)=>`<button data-e="${e}" aria-pressed="${!i}">${t}</button>`).join('')}</div></div><div class="row"><button id="b">Play Black</button><button class="main" id="w">Play White</button></div>`);
  const start=s=>{bare(false);document.body.classList.add('opts');task('Your move.');side=s;if(s==='b')B.flip('b');look(2);let looks=0,mine='';
   pn('<p class="msg" id="lst" aria-live="polite"></p><p class="msg bad" id="ms"></p><div class="row"><button id="pk">Peek</button><button id="re">Resign</button></div>');
@@ -154,7 +155,7 @@ function drill(id,mode){const me=++run,N=20;let n=0,ok=0,t0=0,cur='',lock=false;
   if(mode==='find'&&n===N/2)B.flip('b');let s;do s=sq();while(s===cur);cur=s;$('#sy').textContent=s;say(s,true)};
  $('#go').onclick=()=>{$('#it').remove();$('#ct').innerHTML=mode==='colour'?'<button id="li">Light</button><button id="da">Dark</button>':'';if(mode==='colour'){$('#li').onclick=()=>answer(!dark(cur),cur);$('#da').onclick=()=>answer(dark(cur),cur)}t0=Date.now();next()}}
 function follow(id){const me=++run,N=+id.split(':')[2],src=pickOne([...OPENINGS,...MASTERS].filter(l=>l.moves.split(' ').length>=N)),ms=src.moves.split(' ').slice(0,N),g=new Chess();let i=0,ok=0,q=0;
- let tap=null;screen(`Picture ${N} moves`,'Play each move in your head.',{tools:false,onTap:s=>tap&&tap(s)});B.set('8/8/8/8/8/8/8/8 w');
+ let tap=null;screen(`Picture ${N} moves`,'Play each move in your head.',{tools:false,onTap:s=>tap&&tap(s)});listen();B.set('8/8/8/8/8/8/8/8 w');
  pn('<p id="it">Start from the opening position. One move at a time, then 3 questions.</p><p class="say" id="sy" aria-live="polite">&nbsp;</p><p class="msg" id="ms" aria-live="polite"></p><div class="row" id="ct"><button class="main" id="nm">First move</button></div>');
  $('#nm').onclick=()=>{$('#it')?.remove();if(i<N){const m=g.move(ms[i]);$('#sy').textContent=numbered([m.san],i);say(spoken(m.san));i++;$('#nm').textContent=i<N?'Next move':'Ask me'}else quiz()};
  const all=()=>g.board().flat().filter(Boolean),moved=[...new Set((()=>{const x=new Chess();return ms.map(m=>x.move(m).to)})())];
@@ -344,15 +345,15 @@ async function weigh(fen,best,san,ms=500){const a=new Chess(fen),b=new Chess(fen
  const job=async()=>{const p=a.isCheckmate()?{cp:-10000}:await think(a.fen(),{ms}),q=b.isDraw()?{cp:0}:await think(b.fen(),{ms});let reply=null;if(q.best&&q.best.length>3)reply=b.move({from:q.best.slice(0,2),to:q.best.slice(2,4),promotion:q.best[4]});return{loss:chance(q.cp)-chance(p.cp),reply,mate:p.cp<-9000,mates:q.cp<-9000}};
  try{return await Promise.race([job(),wait(8000).then(()=>({loss:99}))])}catch{return{loss:99}}}
 const plusMove=(g,san)=>{const h=g.history({verbose:true}),x=new Chess(h[0]?.before||g.fen());for(const m of h)x.move(m.san);x.move(san);return x};
-function solve({g,last,ok,q,idea,strict,done}){const me=run,fen=g.fen();let miss=0,tries=0,weak=0,shown=false;warm();const note=(t,c='')=>{$('#ms').textContent=t;$('#ms').className='msg '+c};
+function solve({g,last,ok,q,idea,strict,done}){const me=run,fen=g.fen();let miss=0,tries=0,weak=0,shown=false;warm();const feed=FEED,note=(t,c='')=>{$('#ms').textContent=t;$('#ms').className='msg '+c};
  const turn=()=>ask(g,async m=>{stop();show(plusMove(g,m.san),m);const end=()=>done({m,miss:miss>0||shown&&weak>0,alt:m.san!==ok[0],note:m.san!==ok[0]&&!miss?num(new Chess(fen).move(ok[0])):''});
   if(ok.includes(m.san))return end();
-  note(`Checking ${num(m)}.`);const w=await weigh(fen,ok[0],m.san);if(me!==run)return;
+  note(feed?'Checking…':`Checking ${num(m)}.`);const w=await weigh(fen,ok[0],m.san);if(me!==run)return;
   if((w.mates||w.loss<=4&&!strict)&&!idea&&!q)return end();tries++;
   if(w.loss<=4&&!strict)note(`${num(m)} is good too. Now find ${q?'the main line':'the one that fits the idea'}.`);
-  else if(w.loss<=12){weak++;note(`${num(m)} is playable. There’s something stronger.`)}
-  else{weak++;miss++;note(w.reply?`After ${num(m)}, ${SIDE[w.reply.color]} has ${num(w.reply)}.`:`${num(m)} isn’t the best here.`,'bad');if(w.reply)B.arrow(w.reply.from+w.reply.to)}
-  await gap(1700);if(me!==run)return;show(g,last);if(miss>1||tries>2){shown=true;const w=new Chess(fen).move(ok[0]);B.arrow(w.from+w.to);note(`The move is ${num(w)}. Follow the arrow.`)}turn()});turn()}
+  else if(w.loss<=12){weak++;note(feed?'Good move. There’s a stronger one.':`${num(m)} is playable. There’s something stronger.`)}
+  else{weak++;miss++;note(feed?w.reply?'They have this answer. Try again.':'Try another move.':w.reply?`After ${num(m)}, ${SIDE[w.reply.color]} has ${num(w.reply)}.`:`${num(m)} isn’t the best here.`,'bad');if(w.reply)B.arrow(w.reply.from+w.reply.to)}
+  await gap(1700);if(me!==run)return;show(g,last);if(miss>1||tries>2){shown=true;const w=new Chess(fen).move(ok[0]);B.arrow(w.from+w.to);note(feed?'Follow the arrow.':`The move is ${num(w)}. Follow the arrow.`)}turn()});turn()}
 const verdict=r=>r.miss?`It was ${num(r.m)}.`:r.alt?`Yes, ${num(r.m)} works too.`:`Yes, ${num(r.m)}.`;
 const posOf=x=>setup(x.s);
 const setup=s=>{const g=new Chess();let last;for(const m of s.split(' '))last=g.move(m);return[g,last]},turnTo=c=>{if(B.side!==c)B.flip(c)};
@@ -366,7 +367,7 @@ function spots(kind,id){const me=++run,all=DEEPOF(id,kind),due=all.filter(x=>st.
 // say the move before the app does. First with the pieces, then without them.
 function call(op){const L=COURSE(op).filter(l=>l.set===op),l=L.find(l=>!st.done[callId(l)]&&st.cards[l.id])||L.find(l=>!st.done[callId(l)])||pickOne(L);callLine(l,callId(l),'d-call-'+op,()=>after(op))}
 function callLine(l,id,again,back){const me=++run,blind=getv(id,0)>0,ms=l.moves.split(' '),mine=l.side==='w'?0:1,total=ms.filter((_,i)=>i%2===mine).length,g=new Chess();let ply=0,bad=0,hit=true;
- screen(`Call the moves: ${l.name}`,blind?'Say each move, without the pieces.':'Say each move before we do.',{type:false,tools:false,sh:true});$('.play').classList.add('plan');turnTo(l.side);show(g);if(blind)B.setLook(2);
+ screen(`Call the moves: ${l.name}`,blind?'Say each move, without the pieces.':'Say each move before we do.',{type:false,tools:false,sh:true});listen();$('.play').classList.add('plan');turnTo(l.side);show(g);if(blind)B.setLook(2);
  pn(`<p>You’re ${SIDE[l.side]}. Say your move aloud, like “knight f3”, before the line runs out. Then we play it.</p><div class="row"><button class="main" id="go">Start</button></div>`);
  const put=()=>{const m=g.move(ms[ply]);show(g,m);if(blind)B.marks([]);say(m.san);ply++;return m};
  const loop=async()=>{while(ply<ms.length){if(ply%2!==mine){await wait(900);if(me!==run)return;put();await wait(700);if(me!==run)return;continue}
@@ -413,7 +414,7 @@ function mRead(id){const me=++run,G=game(id),ms=G.moves.split(' '),g=new Chess()
  $('#au').onclick=()=>{auto=!auto;$('#au').textContent=auto?'Pause':'Play the rest for me';next()};next()}
 function mFind(id){const me=++run,G=game(id);let k=0,ok=0;screen(vs(G),'');const next=()=>{if(me!==run)return;if(k>=G.key.length){if(ok*2>=G.key.length)finish(qid(G,'find'));onward(G,'find');task(`${ok} of ${G.key.length} found.`);return ending(`m-${id}-find`,ok*2>=G.key.length?'':'<p>Find at least half to move on.</p>','',true)}
   const x=G.key[k],[g,last]=setup(G.moves.split(' ').slice(0,x.at).join(' ')),who=g.turn()==='w'?G.w:G.b,foe=g.turn()==='w'?G.b:G.w;bare(false);turnTo(g.turn());show(g,last);say(last.san);label(`${vs(G)}, ${G.y}: ${k+1} of ${G.key.length}`);task(x.slip?`${foe}’s ${num(last)} is a mistake. Punish it.`:`You’re ${who}. Find the move.`);pn('<p class="msg" id="ms" aria-live="polite"></p>');solve({g,last,ok:x.ok,done:r=>{const m=r.m;if(!r.miss)ok++;k++;task(verdict(r));pn(`<p>${r.note?`The main move is ${r.note}. `:''}${esc(x.text)}</p><p class="moves lg">Best line: ${esc(x.line)}</p><div class="row"><button class="main" id="nx">${k<G.key.length?'Next':'See result'}</button></div>`);$('#nx').onclick=next}})};next()}
-function mEar(id){const me=++run,G=game(id),ms=G.moves.split(' ').slice(0,20),g=new Chess();let ply=0,bad=0,miss=0;screen(`${vs(G)}, ${G.y}`,'Listen, then play the move.',{type:false});show(g);if(!voice()){setv('voice',true);sound()}
+function mEar(id){const me=++run,G=game(id),ms=G.moves.split(' ').slice(0,20),g=new Chess();let ply=0,bad=0,miss=0;screen(`${vs(G)}, ${G.y}`,'Listen, then play the move.',{type:false});show(g);listen();
  pn('<p>The first 10 moves, both sides. Nothing is written.</p><div class="row"><button class="main" id="go">Start</button></div>');
  const tell=()=>say(ms[ply],true),next=()=>{if(me!==run)return;if(ply>=ms.length){const pass=bad<=4;if(pass)finish(qid(G,'ear'));onward(G,'ear');task(`${ms.length-bad} of ${ms.length} by ear.`);return ending(`m-${id}-ear`,pass?'':'<p>Get 16 right to move on.</p>',`<p class="moves wide">${numbered(ms)}</p>`)}
   miss=0;label(`${vs(G)}, ${G.y}: ${ply+1} of ${ms.length}`);$('#ms').textContent='';tell();ask(g,m=>{if(m.san!==ms[ply]){if(!miss++)bad++;B.set(g.fen());$('#ms').textContent=miss>1?`${numbered([ms[ply]],ply)}: ${spell(ms[ply]).toLowerCase()}.`:'Not that one. Listen again.';if(miss>1){const w=new Chess(g.fen()).move(ms[ply]);B.arrow(w.from+w.to)}else tell();return}stop();show(g,g.move(ms[ply++]));setTimeout(next,420)})};
@@ -453,8 +454,8 @@ function libSpot(id){const[k,x,n]=id.split(':');if(k==='s'){const I=IDEA.ideas[x
 const momSpot=(m,i)=>{const w=m.f.split(' ')[1]==='w';return{k:'s',id:'n:w:'+i,f:m.f,ok:[new Chess(m.f).move({from:m.m[0].slice(0,2),to:m.m[0].slice(2,4),promotion:m.m[0][4]}).san],who:last(w?m.w:m.b),v:`${last(m.w)} v ${last(m.b)}, ${m.y}`,missed:!m.hit&&m.san,line:sanLine(m.f,m.m,6)}};
 let NXT=null,AIM=null;const stash=i=>{if(AIM)return;PEND=i?{...i}:null;KEEP()},prep=()=>{NXT=AIM?.n>4?null:choose().then(i=>(stash(i),i)).catch(()=>null)}; // the next position is ready before you ask for it
 async function home(){++run;lastOp='';queue=[];view='home';applyPick();FEED=true;const me=run;carry();
- if(!FI&&PEND&&!AIM&&placed()&&getv('day',{}).n===today())NXT??=Promise.resolve(PEND);
- if(!FI){if(!placed()){if(!$('.play.feed .pc'))today0();await Promise.race([acct,wait(6000)]);if(me!==run)return;carry();if(fresh1())return hello();first(false)}
+ if(!FI&&PEND&&!AIM&&(placed()?getv('day',{}).n===today():PEND.k==='p'&&getv('hello',0)))NXT??=Promise.resolve(PEND);
+ if(!FI){if(!placed()){if(!$('.play.feed .pc')&&fresh1())today0();await Promise.race([acct,wait(6000)]);if(me!==run)return;carry();if(fresh1())return hello();first(false)}
   try{const q=NXT;NXT=null;const i=await q||await choose();if(me!==run)return;FI=i}catch{if(me===run){frame('','No connection.');bare(true);pn('<p class="soft">Open Foresight Chess once with internet, and it works.</p><div class="row"><button class="main" id="nx">Try again</button></div>');$('#nx').onclick=home}return}}
  deal();stash(FI)}
 // while we learn who you are, today's position is already on the board
@@ -471,26 +472,26 @@ const skipRow=()=>`<div class="row">${FI?.replay?'':'<button id="sk">Skip</butto
 function deal(){const f=FI,me=run;hint=used=0;busyF=false;
  if(f.k==='e'){passed=false;endgame(f.id);view='home';nav();document.body.classList.add('inplay','live');$('.play').classList.add('feed','long');rank();$('#ac').querySelectorAll('#hint').forEach(b=>b.textContent='Hint');const b=document.createElement('button');b.textContent='Skip';b.onclick=skip;let r=$('#ac .row');if(!r){r=document.createElement('div');r.className='row';$('#ac').append(r)}r.prepend(b);oneLine();tight();return}
  f.k==='p'?dealPuzzle(f,me):dealSpot(f,me);tight()}
-const yours=c=>`You’re ${SIDE[c]}. Your move.`,justPlayed=m=>m?`${SIDE[m.color]} just played ${num(m)}. `:'',back1=f=>f.again?'This one came back. ':'';
+const goal=c=>{$('#tk').innerHTML=`<span class="turn ${c}"><svg viewBox="0 0 45 45" aria-hidden="true"><use href="#p-${c}k"/></svg>${SIDE[c]} to move</span>`;oneLine()},back1=f=>f.again?'This one came back. ':'';
 const arrive=(before,after,m,me,go)=>{if(!m){show(after);go();return}show(before);setTimeout(()=>{if(me!==run)return;show(after,m);say(m.san);go()},420)}; // you see and hear their move at the same time
 const hinting=get=>{const s=$('#sk');if(s)s.onclick=skip;$('#hi').onclick=()=>{const u=get();if(!u)return;hint++;used=Math.max(used,hint);if(hint===1){B.marks([...(B.last||[]).filter(x=>x[1]!=='ok'),[u.slice(0,2),'ok']]);$('#ms').className='msg';$('#ms').textContent='It’s this piece.'}else{B.arrow(u);$('#hi').disabled=true}}};
-function dealPuzzle(f,me){const z=f.z,g=new Chess(z.f),mine=g.turn()==='w'?'b':'w';let ply=1,miss=0,tries=0,t0=0,think0=0,alt=null;const o0=play(g,z.m[0]);f.lm=o0;frame('',yours(mine));if(B.side!==mine)B.flip(mine);setTimeout(warm,600);
- pn(`<p class="msg" id="ms" aria-live="polite">${AIM?`${SK[AIM.k].n}, ${AIM.n+1} of 5. `:back1(f)}${justPlayed(o0)}Find the best move.</p>`+skipRow());hinting(()=>ply<z.m.length&&B.game?z.m[ply]:null);
+function dealPuzzle(f,me){const z=f.z,g=new Chess(z.f),mine=g.turn()==='w'?'b':'w';let ply=1,miss=0,tries=0,t0=0,think0=0,alt=null;const o0=play(g,z.m[0]);f.lm=o0;frame('','');goal(mine);if(B.side!==mine)B.flip(mine);setTimeout(warm,600);
+ pn(`<p class="msg" id="ms" aria-live="polite">${AIM?`${SK[AIM.k].n}, ${AIM.n+1} of 5`:back1(f)||(placed()?'':'Find the best move.')}</p>`+skipRow());hinting(()=>ply<z.m.length&&B.game?z.m[ply]:null);
  const turn=()=>ask(g,async m=>{busyF=true;think0||=Date.now()-t0;const t=new Chess(g.fen());t.move(m.san);
-   if(!sameMove(m,z.m[ply])&&!t.isCheckmate()){stop();show(t,m);const say1=x=>{$('#ms').className='msg';$('#ms').textContent=x};say1(`Checking ${num(m)}.`);const want=play(new Chess(g.fen()),z.m[ply]),w=await weigh(g.fen(),want.san,m.san,400);if(me!==run)return;
+   if(!sameMove(m,z.m[ply])&&!t.isCheckmate()){stop();show(t,m);const say1=x=>{$('#ms').className='msg';$('#ms').textContent=x};say1('Checking…');const want=play(new Chess(g.fen()),z.m[ply]),w=await weigh(g.fen(),want.san,m.san,400);if(me!==run)return;
     const slow=w.mate;if(w.mates){alt=[m,want];f.lm=m;return done()} // another way to force mate counts. Nothing else does: a deep check of 2,005 puzzle moves found no other move as good, and a quick check on a phone would wrongly pass some
-    tries++;if(w.loss<=12)say1(slow?`${num(m)} is good, but there’s a checkmate.`:`${num(m)} is good. There’s something stronger.`);
-    else{miss++;if(w.reply){B.arrow(w.reply.from+w.reply.to);say1(`Then ${num(w.reply)}. ${miss>1?'Have a look at this one.':'What else is there?'}`)}else say1('What else is there?')}
+    tries++;if(w.loss<=12)say1(slow?'Good move. But there’s a checkmate.':'Good move. There’s a stronger one.');
+    else{miss++;if(w.reply){B.arrow(w.reply.from+w.reply.to);say1(miss>1?'They have this answer. Here’s the move.':'They have this answer. Try again.')}else say1('Try another move.')}
     await wait(1500);if(me!==run)return;show(g,f.lm);if(miss>1||tries>2){used=2;B.arrow(z.m[ply])}return turn()}
-   g.move(m.san);show(g,m);f.lm=m;ply++;if(ply>=z.m.length||t.isCheckmate())return done();stop();$('#ms').textContent='';await gap(430);if(me!==run)return;const o=play(g,z.m[ply++]);f.lm=o;show(g,o);say(o.san);$('#ms').className='msg';$('#ms').textContent=`${num(o)}. Keep going.`;hint=0;$('#hi').disabled=false;turn()});
+   g.move(m.san);show(g,m);f.lm=m;ply++;if(ply>=z.m.length||t.isCheckmate())return done();stop();$('#ms').textContent='';await gap(430);if(me!==run)return;const o=play(g,z.m[ply++]);f.lm=o;show(g,o);say(o.san);$('#ms').className='msg';$('#ms').textContent='Keep going.';hint=0;$('#hi').disabled=false;turn()});
  arrive(new Chess(z.f),g,o0,me,()=>{t0=Date.now();turn()});
  const done=()=>{stop();const q=miss||used>1?2:used||think0>12000?1:0,old=level(),pl=getv('pl',0),e=1/(1+10**((z.r-old)/400)),s=q===2?0:used?.7:1;
   if(f.replay){if(q<2)st.pz[z.i]={...st.pz[z.i],due:0}}else{mark(z,q);setv('level',Math.round(Math.max(600,Math.min(3200,old+(placed()?20:[400,330,280,230,190,160,130,110,90,80][pl])*(s-e)))))}
   const T=FOUND[topic(z)]||['',''],x=new Chess(z.f);play(x,z.m[0]);
   settle({ok:q<2,name:alt?'':T[0],text:alt?`${num(alt[0])} is as good as ${num(alt[1])}. Both are right.`:T[1],moves:sanLine(x.fen(),z.m.slice(1),7),fen:z.f,line:z.m,i:alt?ply:undefined,hard:z.r-old>=120,quick:!used&&think0<6000,old,r:z.r})}}
 function dealSpot(f,me){const[g,lm]=f.f?[new Chess(f.f),null]:setup(f.s),c=g.turn();let from=null;if(lm){from=new Chess(lm.before)}
- frame('',yours(c));if(B.side!==c)B.flip(c);const where=f.v?`${f.day?'Today’s position, from':'From'} ${f.v}. `:f.op?`${f.op}. `:'';
- pn(`<p class="msg" id="ms" aria-live="polite">${esc(back1(f)+where+(f.missed?`${f.who} missed the best move. Can you find it?`:typeof f.ask==='string'?f.ask:f.q?'What does the main line play?':f.who?`Find ${f.who}’s move.`:'Find the best move.'))}</p>`+skipRow());hinting(()=>{if(!B.game)return null;const m=new Chess(g.fen()).move(f.ok[0]);return m.from+m.to});
+ frame('','');goal(c);if(B.side!==c)B.flip(c);const where=f.v?`${f.day?'Today’s position: ':''}${f.v}. `:f.op?`${f.op}. `:'';
+ pn(`<p class="msg" id="ms" aria-live="polite">${esc(back1(f)+where+(f.missed?`${f.who} missed it.`:typeof f.ask==='string'?f.ask:f.q?'What does the main line play?':''))}</p>`+skipRow());hinting(()=>{if(!B.game)return null;const m=new Chess(g.fen()).move(f.ok[0]);return m.from+m.to});
  arrive(from,g,lm,me,()=>solve({g,last:lm,ok:f.ok,q:f.q,idea:f.idea,strict:/^(h:day|n:w):/.test(f.id),done:r=>{const miss=r.miss||used>1;stop();if(f.replay){const k=st.cards[f.id];if(!miss&&k){delete k.m;k.t=Date.now()}}else{if(f.day)setv('day',{n:today(),hit:!miss});if(!f.day||miss)card(f.id,!miss);else st.done[f.id]={t:Date.now()}}const best=num(new Chess(g.fen()).move(f.ok[0])),x=new Chess(g.fen());let u=[];try{for(const s of(f.line||f.ok[0]).replace(/\d+(\.+|…)\s*/g,'').replaceAll('‑','-').split(/\s+/)){const m=x.move(s);u.push(uci(m))}}catch{}
   settle({ok:!miss,name:f.name||'',text:f.op||f.idea?f.say:f.missed?miss?`${f.who} missed it too.`:`${f.who} missed this at the board.`:r.alt?`${f.who} chose ${best}. Yours works too.`:miss?`${f.who} played ${best}.`:`Same move as ${f.who}.`,moves:f.line||best,fen:g.fen(),line:u,at:1,champ:f.missed&&!miss,when:f.v,alt:r.alt})}}))}
 // what just happened, in a few words
@@ -610,12 +611,12 @@ function lessons(){++run;lastOp='';applyPick();queue=[];view='lessons';nav();B=n
  <div class="stack" style="gap:10px"><h3>${owe?'Repeats and more':'More to learn'}</h3><ol class="today">${owe?row('Repeat what you missed',`${owe} waiting`,owedLib().length?'#l-z-due':'#l-p-due-1'):''}${row('Openings','Learn the first moves of a game, one at a time','#deep')}${row('Strategy','Outposts, open files, weak pawns and good trades','#learn-plan')}${row('Learn chess from championship matches','23 title games, 1892 to 2026','#matches')}${row('Foundations','Centre, development, castling and the basic checkmates','#learn-start')}</ol></div></section>`;top0()}
 const LOOKS={dark:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',system:'<rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M9 20.5h6M12 16.5v4"/>'};
 const mode=()=>{const t=getv('theme','system');return LOOKS[t]?t:'system'};
-function about(){++run;view='about';nav();const v=voice(),sec=(t,s,b)=>`<div class="set"><div class="two2">${t}${s?`<small>${s}</small>`:''}</div>${b}</div>`;
- app.innerHTML=`<section class="home deep"><h1>Settings</h1><div class="group">${sec('Appearance','',`<button class="ico1" id="lk" aria-label="Appearance: ${mode()}. Tap to change" title="${mode()}"><svg viewBox="0 0 24 24" aria-hidden="true">${LOOKS[mode()]}</svg></button>`)}${sec('Say moves aloud','',`<button id="vo" role="switch" aria-checked="${v}" aria-label="Say moves aloud" class="sw"><i></i></button>`)}${placed()?sec('Puzzle rating',`${level()} now`,'<button id="lv">Test me again</button>'):''}${getv('pick',0)?sec('Your openings',['w','e','d'].map(k=>OP[ownPick()[k]]).filter(Boolean).map(o=>esc(o.name)).join(', '),'<button id="po">Change</button>'):''}${window.LIVE&&!doc&&(getv('pl',0)||past().length)?`<div class="set" id="fresh"><div class="two2">Start fresh<small>Clears everything</small></div><button id="fr0">Start fresh</button></div>`:''}</div>
+function about(){++run;view='about';nav();const v=hears(),sec=(t,s,b)=>`<div class="set"><div class="two2">${t}${s?`<small>${s}</small>`:''}</div>${b}</div>`;
+ app.innerHTML=`<section class="home deep"><h1>Settings</h1><div class="group">${sec('Appearance','',`<button class="ico1" id="lk" aria-label="Appearance: ${mode()}. Tap to change" title="${mode()}"><svg viewBox="0 0 24 24" aria-hidden="true">${LOOKS[mode()]}</svg></button>`)}${sec('Move sounds','',`<button id="vo" role="switch" aria-checked="${v}" aria-label="Move sounds" class="sw"><i></i></button>`)}${placed()?sec('Puzzle rating',`${level()} now`,'<button id="lv">Test me again</button>'):''}${getv('pick',0)?sec('Your openings',['w','e','d'].map(k=>OP[ownPick()[k]]).filter(Boolean).map(o=>esc(o.name)).join(', '),'<button id="po">Change</button>'):''}${window.LIVE&&!doc&&(getv('pl',0)||past().length)?`<div class="set" id="fresh"><div class="two2">Start fresh<small>Clears everything</small></div><button id="fr0">Start fresh</button></div>`:''}</div>
  <ol class="today"><li><a href="#guide"><span>How it works</span><span>›</span></a></li></ol>
  <details class="how"><summary>About and credits</summary><div class="stack tight"><p><strong>Free and private</strong></p><p class="soft">No ads and nothing to buy. Your games are checked on your own device, never sent to us. ${doc?'Progress is saved in your Claude account.':'Progress is saved in this browser, so clearing its data erases it.'}</p></div>
  <div class="stack tight"><p><strong>Accuracy</strong></p><p class="soft">Opening lines and key moves were checked with Stockfish, one of the strongest chess engines. Winning chances are estimates.</p></div><p class="soft small">Engine: Stockfish 19 lite by the Stockfish team, packaged as Stockfish.js, GPLv3 (<a href="https://github.com/nmrugg/stockfish.js" style="text-decoration:underline">source</a>). Pieces by Colin M.L. Burnett, CC BY-SA 3.0. Rules by chess.js, BSD. Puzzles from the Lichess open database, CC0. Opening names from the Lichess chess-openings list, CC0. Voice made with Kokoro, Apache 2.0. Championship games from public records, 1886 to&nbsp;2026.</p></details></section>`;
- if($('#lv'))$('#lv').onclick=()=>{setv('pl',0);setv('level',0);setv('sk',{});setv('climb',0);setv('checked',0);FI=NXT=PEND=null;go('home')};if($('#po'))$('#po').onclick=()=>askPick(()=>go('about'));if($('#fr0'))$('#fr0').onclick=()=>{$('#fresh').innerHTML='<div class="two2">Clear everything?<small>This can’t be undone.</small></div><button id="no1">Keep it</button><button class="danger" id="yes1">Clear</button>';$('#no1').onclick=about;$('#yes1').onclick=()=>{const keep={};wiped=true;for(const k of['theme','voice'])if(st.set[k])keep[k]=st.set[k];try{localStorage.setItem(KEY,JSON.stringify({set:keep}))}catch{}location.replace(location.pathname+location.search);}};$('#lk').onclick=()=>{const o=matchMedia('(prefers-color-scheme:dark)').matches?['system','light','dark']:['system','dark','light'],t=o[(o.indexOf(mode())+1)%3];setv('theme',t);setTheme(t);about();$('#lk').focus({preventScroll:true})};$('#vo').onclick=()=>{talk(!v);about()}}
+ if($('#lv'))$('#lv').onclick=()=>{setv('pl',0);setv('level',0);setv('sk',{});setv('climb',0);setv('checked',0);FI=NXT=PEND=null;go('home')};if($('#po'))$('#po').onclick=()=>askPick(()=>go('about'));if($('#fr0'))$('#fr0').onclick=()=>{$('#fresh').innerHTML='<div class="two2">Clear everything?<small>This can’t be undone.</small></div><button id="no1">Keep it</button><button class="danger" id="yes1">Clear</button>';$('#no1').onclick=about;$('#yes1').onclick=()=>{const keep={};wiped=true;for(const k of['theme','snd'])if(st.set[k])keep[k]=st.set[k];try{localStorage.setItem(KEY,JSON.stringify({set:keep}))}catch{}location.replace(location.pathname+location.search);}};$('#lk').onclick=()=>{const o=matchMedia('(prefers-color-scheme:dark)').matches?['system','light','dark']:['system','dark','light'],t=o[(o.indexOf(mode())+1)%3];setv('theme',t);setTheme(t);about();$('#lk').focus({preventScroll:true})};$('#vo').onclick=()=>{talk(!v);about()}}
 
 // ---------- moving around
 const slug=i=>'l-'+i.replaceAll(':','-'),unslug=s=>s.slice(2).split('-').join(':');
@@ -631,7 +632,7 @@ const crumb=()=>{const h=location.hash.slice(1)||'home',play=document.body.class
 const fit=()=>{crumb();const h=app.firstElementChild;if(!h?.matches('.home,.lesson:not(.play)'))return;const L=['c1','c2','c3','c4','c5'],over=()=>box.scrollHeight-box.clientHeight>0;h.classList.remove(...L);if(!over())return;const n=view==='home'?5:4;for(const c of L.slice(0,n)){h.classList.add(c);if(!over())return}if(view!=='home')h.classList.remove(...L)};
 new MutationObserver(fit).observe(app,{childList:true});new ResizeObserver(fit).observe(app);document.fonts?.ready.then(fit);
 setTimeout(()=>data().catch(()=>{}),placed()&&PEND?900:0);applyPick();addEventListener('hashchange',route);
-$('#bk').onclick=e=>{e.preventDefault();go(app.querySelector('a.back')?.hash.slice(1)||up())};$('#flp').onclick=()=>B?.flip();$('#eye').onclick=()=>look((B.look+1)%3);$('#snd').onclick=e=>talk(!(voice()&&(e.detail?hadSound:heard())));sound();
+$('#bk').onclick=e=>{e.preventDefault();go(app.querySelector('a.back')?.hash.slice(1)||up())};$('#flp').onclick=()=>B?.flip();$('#eye').onclick=()=>look((B.look+1)%3);$('#snd').onclick=e=>talk(!(hears()&&!(e.detail?cut:blocked())));sound();
 const hot=window.claude?.hot;hot?.ready?hot.ready(route):route();
 
 addEventListener('click',e=>{const f=document.activeElement;if(e.detail&&f&&/^(A|BUTTON)$/.test(f.tagName))f.blur()});
