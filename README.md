@@ -1,4 +1,4 @@
-# Foresight
+# Foresight Chess
 
 How strong are you at chess, really? Find the best move in ten positions, and you'll know. After that, every position is picked for you. Free, no ads.
 
