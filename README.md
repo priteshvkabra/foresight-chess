@@ -1,6 +1,6 @@
 # Foresight Chess
 
-How strong are you at chess, really? Find the best move in ten positions, and you'll know. After that, every position is picked for you. Free, no ads.
+How good are you at chess? Solve 10 puzzles and get your puzzle rating. After that, every position is picked for you. Free, no ads.
 
 For people who already play, and wonder how far they could go.
 
@@ -9,7 +9,7 @@ By Pritesh Vijay Kabra.
 ## What it does
 
 - **Opens on a position.** No lessons to choose. You play a move, then see what the idea was called
-- **One number.** Your puzzle strength moves as you play, up to 3000. It is not a game rating
+- **One number.** Your puzzle rating moves as you play, up to 3000. It is not a game rating
 - **A mix that fits you.** Puzzles, champions' moves, positions from your own openings, endings against the engine, and the ones you missed
 - **Path.** Where you are, your weakest skill, and one button to work on it
 - **Games.** Warm up before you play, then paste your game and fix the moves that cost you
