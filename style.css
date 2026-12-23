@@ -234,3 +234,15 @@ header{padding-block:calc(4px + env(safe-area-inset-top,0px)) 4px!important;min-
 /* lesson screens carry three tools: the name stays, the logo steps aside on phones */
 @media(max-width:640px){body.inplay:not(.live):not(.still) .logo::before{display:none}body.inplay:not(.live) #tl{margin-right:-12px;gap:0}}
 @media(max-width:374px){body.inplay:not(.live):not(.still) .logo{font-size:17px!important}body.inplay:not(.live) #tl button{width:40px}}
+
+/* where you are on the left, who you are on the right */
+.ctx{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:28px}.ctx #tg{flex:none;line-height:0}.ctx .turn{height:28px;font-size:14px;font-weight:600;padding:0 10px 0 5px;gap:4px;border-radius:8px}.ctx .turn svg{width:21px;height:21px}.feed:not(.long) .ctx{display:none}.feed.long .head{height:64px}
+.play.puz .head h2{line-height:36px;min-height:36px}
+@media(max-width:640px){.play.puz #bd{width:min(100%,max(210px,calc(100cqh - 250px)))!important}.gms{gap:22px!important}.gms #side:empty{display:none}}
+@media(max-width:640px) and (max-height:600px){.gms h1{font-size:23px}.gms #pgn{min-height:52px!important}.gms .stack{gap:8px}.gms{gap:12px!important}}
+/* last minute tips: three habits, big enough to remember */
+.play.tip .ctx{display:none}.noboard.inplay:not(.live) #snd{visibility:hidden}.play.tip .head h2{font-size:32px!important}
+.habits{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:28px;max-width:440px}.habits li{display:flex;gap:16px;align-items:flex-start}.habits b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--fill);color:var(--soft);font-weight:600;font-size:16px;display:grid;place-items:center}.habits span{font-size:17px;line-height:1.45;color:var(--soft);text-wrap:pretty}.habits strong{display:block;font-weight:600;font-size:21px;line-height:1.35;letter-spacing:-.01em;color:var(--ink);margin-bottom:3px}
+@media(max-width:640px){.play.tip .head{padding-top:9cqh!important;padding-bottom:4cqh}}
+@media(max-width:640px) and (max-height:600px){.habits{gap:16px}.play.tip .head{padding-top:4cqh!important;padding-bottom:0}.habits span{font-size:16px}.habits strong{font-size:19px}}
+@media(max-width:640px) and (max-height:600px){.gms #pgn{min-height:44px!important;height:44px}.gms{gap:8px!important}.gms .soft{font-size:15px;line-height:1.4}}

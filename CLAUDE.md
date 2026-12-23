@@ -38,7 +38,7 @@ How to work with Pritesh:
 3. **The answer.** "Your puzzle rating: 1620", plus their strongest skill.
 4. **Home, from then on.** One position at a time, picked for them. A label says whose move it is: "Black to move" on black, "White to move" on white, with that side's king. The other side's last move is played on the board first, so no text describes it. Under the board: only where a special position comes from. The idea's name is shown only after they move, because the name gives the answer away.
 5. **Path.** The rating, how far to the next level (up to 3000), the weakest skill, and one button to work on it. Recent positions: play any of them again, the missed ones first. A replay never changes the rating.
-6. **Games.** Warm up before a real game. Paste a game afterwards and fix the moves that cost the most.
+6. **Games.** Before you play: warm up (three quick puzzles, then "Last minute tips"), or go straight to Chess.com. After you play: paste a game and fix the moves that cost the most.
 7. **Settings.** Only what has no better place: appearance (one tap: light, dark, auto), how it works, about and credits, start fresh (public site only). Sound is the speaker on the board. Openings are chosen under Openings. No "test me again": the rating corrects itself with every puzzle.
 
 ## Rules that came from real feedback
@@ -137,11 +137,12 @@ Headings never leave one lonely word on the last line. The task stays on one lin
 - **Quiet button:** grey, for Skip and Hint.
 - **Tap targets:** at least 44px high.
 - **Speaker:** top right, on every screen with a board. It shows what can really be heard, not just the setting: crossed out when the sound is off, and when an iPhone has cut it.
-- **Turn label:** the only place that says which side you are. Word, colour and king say the same thing. Tried and dropped: "You're White. Your move." (too much to read) and a king in a round chip (nobody knew what it meant).
+- **Turn label:** on every board where you play a side, and the only place that says which side you are. Word, colour and king say the same thing. Two sizes: "Black to move" as the title when the task is to find the move, and a small "Black" at the top right when the title says something else. `ask()` puts it there, so a new screen gets it by itself. Not on screens where you play both sides. Tried and dropped: "You're White. Your move." (too much to read) and a king in a round chip (nobody knew what it meant).
 - **Top bar:** the logo and the name lead. Nothing beside them is bigger.
 - **Cards:** grey fill, 20px corners, no border, no shadow.
 - **Board:** 10px corners. The mover's side is at the bottom. The last move is yellow.
 - **Bar under the top bar:** only when there is an end to reach: the first ten, or a set of five. Home has no end, so it shows a plain hairline.
+- **Last minute tips:** always the same three habits, so they stick, and none repeats another: what they want (Dvoretsky, Aagaard), checks, captures and threats (every trainer), loose pieces (Nunn). Each is the saying trainers use, because that is what comes back in a game, with one full sentence that says what to do. Dropped: half phrases as explanations, a rotating tip above a list that said the same, writing your own tip, and "Two losses in a row? Stop for today", which nobody understood there.
 - **Rows:** a row says a thing once. No label and button with the same words. The whole row is the button.
 - **Icons:** thin outlines, one line weight, drawn in the code.
 - **Theme:** one icon, one tap: dark, light, system.
