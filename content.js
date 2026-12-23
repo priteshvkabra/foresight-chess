@@ -1210,7 +1210,7 @@ export const CHAPTERS=[
 export const THEMES={
  "fork": [
   "Fork",
-  "One piece hits two targets. Look for loose pieces and a king that share a colour or a line."
+  "One piece attacks two things at once. Look for unprotected pieces, or a piece and the king."
  ],
  "pin": [
   "Pin",
@@ -1218,11 +1218,11 @@ export const THEMES={
  ],
  "skewer": [
   "Skewer",
-  "The bigger piece stands in front. Look for king and queen on one line."
+  "The more valuable piece stands in front. Attack it, and take the piece behind it when it moves."
  ],
  "discoveredAttack": [
   "Discovered attack",
-  "One piece moves, the one behind it strikes. Look for your own pieces standing in each other’s way."
+  "One piece moves, and the piece behind it attacks. Look for your own pieces standing in each other’s way."
  ],
  "doubleCheck": [
   "Double check",
@@ -1230,7 +1230,7 @@ export const THEMES={
  ],
  "deflection": [
   "Deflection",
-  "A defender has one job. Force it to leave and the job is undone."
+  "Find the piece that guards something important. Force it to leave."
  ],
  "attraction": [
   "Decoy",
@@ -1258,7 +1258,7 @@ export const THEMES={
  ],
  "kingsideAttack": [
   "Kingside attack",
-  "Count attackers against defenders. If you have more, look for the break."
+  "Count your attackers and their defenders. If you have more, look for a way to open their king."
  ],
  "sacrifice": [
   "Sacrifice",
@@ -1286,7 +1286,7 @@ export const THEMES={
  ],
  "capturingDefender": [
   "Remove the guard",
-  "Take the piece that holds everything together, even if it looks protected."
+  "Find what guards the piece you want. Take the guard first, even if it looks protected."
  ],
  "rookEndgame": [
   "Rook endings",
@@ -1294,7 +1294,7 @@ export const THEMES={
  ],
  "pawnEndgame": [
   "Pawn endings",
-  "Count moves. One tempo decides, so calculate to the very end."
+  "Count the moves. One wasted move can decide the game, so think it through to the end."
  ],
  "bishopEndgame": [
   "Bishop endings",
@@ -1310,7 +1310,7 @@ export const THEMES={
  ],
  "zugzwang": [
   "Zugzwang",
-  "Everything is fine for them until they have to move. Make them move."
+  "They would be fine if they could pass, but every move makes things worse. Leave them only bad moves."
  ],
  "promotion": [
   "Promotion",

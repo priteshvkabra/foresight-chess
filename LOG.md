@@ -34,3 +34,12 @@
   - **Words.** Every screen read again for vague texts. "Paste it instead" is "Paste the PGN instead", and PGN is explained where you paste it. All 37 chess ideas now say what they are: Mate in two was "No way out.", now "Checkmate in two moves, whatever they play." Also: "Handle surprises" is "Answer unusual moves", "Play it out" is "Play against the engine", "I play this opening" is "Make this my opening".
   - **Text boxes** have their own line, so the hint inside is never cut.
   - **Checked.** Picking a lost game against a pretend Chess.com: wrong username, no connection, too many requests, strange answers, a player name with code in it. One request at a time, no cookies. 37 screens at four sizes: no text or hint cut off or covered. New and returning visitors, offline, security rules, sound, stopping and going on in a match.
+  - **Pick a game on the live site.** Tried with Chess.com's own sample username: ten real lost games came back.
+- 2026-12-23 (foresight-26): Every screen looked at again, one by one, to say less and say it plainly.
+  - **Rating.** It lives in one place, Path. Gone: the bare number in the top bar, "200 below Lichess", "points up". After the first ten: "Your puzzle rating: 1217. From now on, every puzzle is picked for your level." and one button.
+  - **Fixed.** Two paragraphs under About and credits were hidden on phones. A heading on Path could stand there with nothing below it.
+  - **After 12 positions:** "A good moment for a break, or a real game."
+  - **Words.** Eight explanations of chess ideas made plainer.
+  - **Moves after an answer** are shown in full on phones, on two lines if needed. Before, they ended in "…".
+  - **Checked.** The first ten and beyond as a new visitor on two phones and a computer, light and dark. 37 screens at four sizes: nothing cut or covered. The longest explanations on three phones, and the board does not move. Offline, installable, the simulated iPhone Home Screen, security rules, sound, pasted games and the Chess.com list.
+  - **Not checked.** A real iPhone or Android phone.

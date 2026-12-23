@@ -52,6 +52,7 @@ How to work with Pritesh:
 - Every screen explains itself. A button says what happens when you tap it. "Show me the first" failed; "Start puzzle 1" works.
 - Never like school: no steps, lessons to complete, grades or minutes. A list of steps with "8 min" made it feel like homework.
 - Never make anyone feel dumb. A miss says "You missed this one.", not "Wrong". But say it plainly: "Tricky one", "Not this time" and "Clean." failed, because Pritesh had to ask what they meant.
+- The puzzle rating is shown on Path, once after the first ten, and when it passes a level. Nowhere else, and we never explain our scale on screen: "about 200 below Lichess" was our bookkeeping, not the visitor's.
 - A number must lead to an action. A rating with no button under it is useless.
 - No empty space that waits for something. The gap under the board that filled up after a move felt weird. Now the board is as wide as the text, title, board and buttons sit together, and on a phone the result takes the place of the buttons and the menu. The board itself never moves, not by a pixel.
 - No unnecessary scroll on any screen size. Nothing moves or jumps between positions.
@@ -161,7 +162,7 @@ Headings never leave one lonely word on the last line. The task stays on one lin
 - **Theme:** one icon, one tap: dark, light, system.
 
 ### Motion
-- Only when it means something: a soft glow on a right answer, the rating change rising beside the number, the progress line filling, and the other side's move being played, so it is clear what just happened. Nothing else slides or fades between positions.
+- Only when it means something: a soft glow on a right answer, the progress line filling, and the other side's move being played, so it is clear what just happened. Nothing else slides or fades between positions.
 - Turned off for people who ask their phone for less motion.
 
 ### Words
@@ -181,7 +182,7 @@ Headings never leave one lonely word on the last line. The task stays on one lin
 | More slips, then right | You got there in the end. |
 | Needed the answer | You missed this one. (and the moves below start with "Answer:") |
 | Tenth puzzle | Your puzzle rating: 1420 |
-| Next level | You reached 1800. |
+| Next level | Your puzzle rating passed 1800. |
 - Moves carry their number: 12. Nf3, 12… Nc6.
 
 ### Logo and banner
@@ -220,7 +221,7 @@ Plain HTML, CSS and JavaScript modules. No framework, no build step. Vercel serv
 - First ten: puzzles across all six skills (tactics, checkmates, attack, defence, endings, calculation), each close to the current rating.
 - After that: today's position first. Then, in every twelve, nine puzzles about 40 points above their strength, so they solve a little under half, two moments from big matches and one ending, all near their level. Missed ones come back. No openings and no lesson positions on Home: they ignored the player's level and felt random. They live under "Pick a topic yourself".
 - Obvious puzzles (one move, or taking back the piece that just landed) are left out for everyone above beginner level. The warm-up stays easy on purpose: it is there to build confidence.
-- **Scale:** inside the code, ratings stay on the Lichess puzzle scale (600 to 3200). On screen they are 200 lower, through `shown()`, so 3000 is the very top. Never print `level()` directly. We say so after the first ten and in About.
+- **Scale:** inside the code, ratings stay on the Lichess puzzle scale (600 to 3200). On screen they are 200 lower, through `shown()`, so 3000 is the very top. Never print `level()` directly. We do not explain this on screen; About says it is not a game rating and may be lower than on other sites.
 - Openings: one at a time, with one button. The rest are behind "See all openings".
 - The following position is prepared while the current result is on screen (`prep()`), so there is no wait.
 
