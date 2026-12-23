@@ -38,7 +38,7 @@ How to work with Pritesh:
 3. **The answer.** "Your puzzle rating: 1420". No strongest skill: ten puzzles are too few to say it honestly.
 4. **Home, from then on.** One position at a time, picked for them. A label says whose move it is: "Black to move" on black, "White to move" on white, with that side's king. The other side's last move is played on the board first, so no text describes it. Under the board: only where a special position comes from. The idea's name is shown only after they move, because the name gives the answer away.
 5. **Path.** The rating, how far to the next level (up to 3000), then the six skills as bars, strongest first: how many of your last ten of each you got right first time. The weakest is last, bold and orange, and the one button practises it. The bars replaced a ladder of levels (3000, 2200, 2000) that said very little. Before the first ten puzzles: "Find my puzzle rating". Recent positions: play any of them again, the missed ones first. A replay never changes the rating.
-6. **Games.** Before you play: warm up (three quick puzzles, then "Last minute tips"), or go straight to Chess.com. After you play: paste a game and fix the moves that cost the most. "How to copy a game from Chess.com" shows the steps for this device first. A game left halfway can be picked up again; a finished one leaves the box empty.
+6. **Games.** Before you play: warm up (three quick puzzles, then "Last minute tips"), or go straight to Chess.com. After you play: pick a lost game with a Chess.com username (`#pick`, public site only), or paste one (`#paste`, with the steps to copy it, this device first), and fix the moves that cost the most. A game left halfway can be picked up again.
    **Championship matches** (under Path, Pick a topic): "Read or listen" can play and speak a whole game by itself. "Play by ear" is the whole game too: the first 10 moves, then "Play on" or "Stop here", and it remembers where you stopped. Lists and titles give full names (`FULL`), labels beside a board only last names.
 7. **Settings.** Only what has no better place: appearance (one tap: light, dark, auto), how it works, about and credits, start fresh (public site only). Sound is the speaker on the board. Openings are chosen under Openings. No "test me again": the rating corrects itself with every puzzle.
 
@@ -68,13 +68,14 @@ Checked on 23 December 2026. If a change could break one of these, check it agai
 - Everything borrowed is free to use, with credit in Settings and README.md. Stockfish is GPLv3: keep its licence file in `engine/` and the source link in Settings.
 
 ### Safe and private
-- The app talks only to its own address. No analytics, trackers or cookies.
+- The app talks only to its own address, with one exception that the visitor starts: when they type their Chess.com username, their browser asks `api.chess.com` for their public games. Nothing before that, no cookies, no password. No analytics or trackers. The username stays in their browser.
+- Chess.com's rules: one request at a time (never in parallel), say that we are not affiliated, and do not copy their board colours, pieces, sounds, icons or feature names. Their data can be up to 12 hours old, so pasting stays for a game just played.
 - Pasted games are checked on the visitor's own device and never sent anywhere.
 - Public site: progress stays in the visitor's browser. Inside Claude: in their own account.
 
 ### Secure
 - No server, no database on the public site, no keys in the code.
-- `vercel.json` tells the browser to load only our own files, and stops other sites from framing the app or using the camera, microphone or location.
+- `vercel.json` tells the browser to load only our own files (and to reach `api.chess.com` for games), and stops other sites from framing the app or using the camera, microphone or location.
 - Text from pasted games is always shown as plain text, through `esc()`. Tested with a game whose player names contained code: nothing ran. Any new screen that shows pasted text must use `esc()` too.
 - Weak spot: the security policy allows inline scripts, because `index.html` has a few small ones. Moving them to files would close it.
 
@@ -114,7 +115,7 @@ Use the names, never the raw values. They live at the top of `style.css`.
 | `--go` | Main button, progress | #2f6b43 | #83c795 |
 | `--gon` | Text on the main button | #ffffff | #0b1a10 |
 | `--tint` | Links, active tab | #2f6b43 | #83c795 |
-| `--lt`, `--dk` | Board squares | #eceee0, #6f9a72 | #c9cfbd, #54785a |
+| `--lt`, `--dk` | Board squares, a cooler green than Chess.com's on purpose | #e9eee9, #5f8f7a | #c6d0c9, #486f61 |
 | `--hi` | Last move | #f3cf4a | #e8c23c |
 | `--arrow` | Best-move arrow | #e07a1f | #f0923c |
 | `--good`, `--bad` | Right, missed | #1f7541, #b3372a | #7ed29b, #ff9a8a |
@@ -260,6 +261,7 @@ Plain HTML, CSS and JavaScript modules. No framework, no build step. Vercel serv
 - iPhones cut web sound when you leave the app, and may still report it as running. `voice.js` treats the sound as lost after every return and rebuilds it on the next touch.
 - Pinch zoom is blocked with `touch-action: pan-x pan-y` on every element, because iPhones ignore the viewport setting. The board uses its own setting so pieces can be dragged.
 - `IDEA` (lessons.json) is not loaded yet on `#matches`. Text there must not read from it.
+- The Chess.com list cannot work inside Claude: artifacts may not reach other sites. `window.LIVE` hides it there.
 - `draft` holds a pasted game only until it has been read. It once stayed, and Games started reading the same game again.
 - Never name a property `then` on an object returned from an async function. The browser treats it as a promise and the app hangs.
 

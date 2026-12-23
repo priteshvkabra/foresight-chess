@@ -16,7 +16,7 @@ By Pritesh Vijay Kabra.
 - **The reason, every time.** After each puzzle: what the move does in that exact position
 - **Your progress is yours.** Saved on your device. A private link brings it back on any phone or computer
 - **32,031 puzzles.** Picked a little above your level. Only the ones near you are downloaded, and they work offline
-- **Games.** Warm up before you play, then paste your game and fix the moves that cost you
+- **Games.** Warm up before you play. After it, pick a lost game with your Chess.com username, or paste one, and fix the moves that cost you
 - **Practice by topic.** Six skills, 20 openings in depth and 47 short ones, strategy, endings, and 23 title games from 1892 to 2026
 
 Pieces land with the sound of wood on wood. Championship games can be heard move by move, from start to finish. Works offline once opened.
@@ -38,3 +38,4 @@ Import this repository, choose the framework "Other", leave the build command em
 - Voice: recorded with [Kokoro](https://github.com/hexgrad/kokoro), Apache 2.0.
 - Puzzles: [Lichess open database](https://database.lichess.org), CC0.
 - Pieces: Colin M.L. Burnett, CC BY-SA 3.0.
+- Lost games: [Chess.com public data](https://www.chess.com/announcements/view/published-data-api), asked for by the visitor's own browser. Foresight Chess is not affiliated with Chess.com.
