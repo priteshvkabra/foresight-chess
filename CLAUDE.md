@@ -52,6 +52,7 @@ How to work with Pritesh:
 - Every screen explains itself. A button says what happens when you tap it. "Show me the first" failed; "Start puzzle 1" works.
 - Never like school: no steps, lessons to complete, grades or minutes. A list of steps with "8 min" made it feel like homework.
 - Never make anyone feel dumb. A miss says "You missed this one.", not "Wrong". But say it plainly: "Tricky one", "Not this time" and "Clean." failed, because Pritesh had to ask what they meant.
+- The end of anything must be about what the person just did, not a general tip. "Review done" with an all-purpose line felt weird right after their own game.
 - The puzzle rating is shown on Path, once after the first ten, and when it passes a level. Nowhere else, and we never explain our scale on screen: "about 200 below Lichess" was our bookkeeping, not the visitor's.
 - A number must lead to an action. A rating with no button under it is useless.
 - No empty space that waits for something. The gap under the board that filled up after a move felt weird. Now the board is as wide as the text, title, board and buttons sit together, and on a phone the result takes the place of the buttons and the menu. The board itself never moves, not by a pixel.
@@ -72,7 +73,7 @@ Checked on 23 December 2026. If a change could break one of these, check it agai
 
 ### Safe and private
 - The app talks only to its own address, with one exception that the visitor starts: when they type their Chess.com username, their browser asks `api.chess.com` for their public games. Nothing before that, no cookies, no password. No analytics or trackers. The username stays in their browser.
-- Chess.com's rules: one request at a time (never in parallel), say that we are not affiliated, and do not copy their board colours, pieces, sounds, icons or feature names. Their data can be up to 12 hours old, so pasting stays for a game just played.
+- Chess.com's rules: one request at a time (never in parallel), say that we are not affiliated, and do not copy their board colours, pieces, sounds, icons or feature names. Their data can be up to 12 hours old, so pasting stays for a game just played. The last list is kept on the device (`kyun-games`) for offline, never synced, and removed by Start fresh.
 - Pasted games are checked on the visitor's own device and never sent anywhere.
 - Public site: progress stays in the visitor's browser. Inside Claude: in their own account.
 
@@ -89,12 +90,14 @@ Checked on 23 December 2026. If a change could break one of these, check it agai
 - In a puzzle, any move that forces checkmate counts, not only the expected one. No other move does. Quick engine checks flagged 28 of 2,005 puzzle moves as having an equal. A deep check (5 million nodes) left 3, all of them other checkmates. The same check on all 624 daily and title-match positions left none. So a quick check on a phone must never pass another move there: it would call a weaker move right.
 - In lessons and openings, any move as strong as the listed one counts.
 - Be honest about the rating: ten puzzles give a good first estimate, not a verdict. It is a puzzle rating, not a game rating.
+- **What a best line brings** (`outcomeOf` in `why.js`): only checkmate, or pieces won once nothing of yours can be taken back. No pawns: they come and go. 118 of 119 claims held when full Stockfish played on.
 - Never write a chess explanation from memory. Check it with the engine first.
 - **The reason after a puzzle** is worked out from the position by `why.js`: what is attacked, guarded, pinned, trapped or threatened, how the mate holds, and what the line wins. It only says what it can prove. A second program in Python, with a different chess library, read every finished sentence and checked it against the board. Its first run found 148 wrong ones, now it finds none in 27,367. With the quiet moves below, 31,717 of 32,031 puzzles have a reason of their own. The other 314 show the general idea.
 - For quiet moves, where nothing can be proven that way, `data/only.json` holds what full Stockfish found about the next best move: "This is the only move that wins. After 41. Kd4 they hold with Kb6."
 
 ### Reliable
-- Works offline after the first visit.
+- Works offline after the first visit. `sw.js` answers from the saved copy first, so all files are always from one release and a weak signal makes no difference. `index.html` reloads once when a new release is ready and nobody has touched the page.
+- Everything that can fail says what happened and what to do (`check` list in LOG.md, foresight-27). The engine gives up after a time instead of hanging, and starts again next time.
 - Damaged saved data does not break the app: it still opens. Tested with three kinds of damage.
 - If the engine fails to load, puzzles and hints still work. Tested with the engine blocked.
 - **iPhone:** Safari can delete a website's saved data after seven days of Safari use without a visit. Apps on the Home Screen are not affected, but they start with empty storage of their own. So the page people add (`/?keep`) has no manifest, and its address carries their progress after the `#`. The app reads it once, when it opens empty. After Start fresh it does not (`fresh`). Tested with a simulated iPhone, **not yet on a real one**.
@@ -219,9 +222,10 @@ Plain HTML, CSS and JavaScript modules. No framework, no build step. Vercel serv
 `home()` calls `choose()`, then `deal()`, and `settle()` shows the result.
 
 - First ten: puzzles across all six skills (tactics, checkmates, attack, defence, endings, calculation), each close to the current rating.
-- After that: today's position first. Then, in every twelve, nine puzzles about 40 points above their strength, so they solve a little under half, two moments from big matches and one ending, all near their level. Missed ones come back. No openings and no lesson positions on Home: they ignored the player's level and felt random. They live under "Pick a topic yourself".
+- After that: today's position first. Then, in every twelve, seven puzzles about 40 points above their strength, so they solve a little under half, two "Picture the move" positions, two moments from big matches and one ending, all near their level. Missed ones come back. No openings and no lesson positions on Home: they ignored the player's level and felt random. They live under "Pick a topic yourself".
 - Obvious puzzles (one move, or taking back the piece that just landed) are left out for everyone above beginner level. The warm-up stays easy on purpose: it is there to build confidence.
 - **Scale:** inside the code, ratings stay on the Lichess puzzle scale (600 to 3200). On screen they are 200 lower, through `shown()`, so 3000 is the very top. Never print `level()` directly. We do not explain this on screen; About says it is not a game rating and may be lower than on other sites.
+- **Picture the move** (`seeing()`, `dealSee()`): the next one to four moves are written in the title and said, and the pieces stay still until the answer. This is where notation and blind chess are built, on Home, because nobody goes looking for them. About 200 points easier than the player's level. The rating never changes; the result counts for Seeing ahead. The voice here follows the ring switch.
 - Openings: one at a time, with one button. The rest are behind "See all openings".
 - The following position is prepared while the current result is on screen (`prep()`), so there is no wait.
 

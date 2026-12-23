@@ -5,14 +5,14 @@ const LEN=72.29,AT={"king":[0.1,0.508],"queen":[0.758,0.564],"rook":[1.472,0.512
 // So after every return the sound counts as off until a touch has rebuilt it. live() is the truth, and the speaker icon shows it.
 const C=window.AudioContext||window.webkitAudioContext,IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
 let ctx=null,buf=null,load=null,end=0,live=[],stale=false,late=null,mode='',said=null;
-const fetchClips=()=>load??=fetch(new URL('moves.mp3',import.meta.url)).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{load=null}),session=t=>{mode=t;try{if(navigator.audioSession)navigator.audioSession.type=t}catch{}};
-export const cfg={on:()=>true,talks:()=>false,tell:()=>{}},ready=()=>{fetchClips()},heard=()=>!!ctx&&!stale&&ctx.state==='running',canSay=()=>heard()&&!!buf;
+const fetchClips=()=>load??=fetch(new URL('moves.mp3',import.meta.url)).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{load=null;cfg.lost?.()}),session=t=>{mode=t;try{if(navigator.audioSession)navigator.audioSession.type=t}catch{}};
+export const cfg={on:()=>true,talks:()=>false,loud:()=>false,tell:()=>{}},ready=()=>{fetchClips()},heard=()=>!!ctx&&!stale&&ctx.state==='running',canSay=()=>heard()&&!!buf;
 const lost=()=>{stale=true;hush();if(said&&Date.now()-said.t<said.keep)late=said;cfg.tell()},drop=()=>{const o=ctx;ctx=null;if(o){o.onstatechange=null;try{o.close().catch(()=>{})}catch{}}};
-const build=()=>{drop();stale=false;end=0;live=[];session(cfg.talks()?'playback':'ambient');const c=ctx=new C();c.onstatechange=()=>{if(c!==ctx)return;if(c.state==='running')flush();cfg.tell()}}; // knocks respect the ring switch. Listening screens play even on silent, or they would make no sense
+const build=()=>{drop();stale=false;end=0;live=[];session(cfg.loud()?'playback':'ambient');const c=ctx=new C();c.onstatechange=()=>{if(c!==ctx)return;if(c.state==='running')flush();cfg.tell()}}; // knocks respect the ring switch. Listening screens play even on silent, or they would make no sense
 const check=()=>{const c=ctx,t=c?.currentTime;if(heard())setTimeout(()=>{if(c===ctx&&heard()&&!document.hidden&&c.currentTime===t)lost()},900)}; // a phone can need a moment to start. A move you asked for is kept, and said on the next touch
 // phones only allow sound after a touch
 export const wake=()=>{if(!C||!cfg.on())return;if(!ctx||stale)build();const c=ctx;if(c.state!=='running')c.resume().then(()=>{if(c===ctx){flush();cfg.tell();check()}}).catch(()=>{});else check();if(!thud)getWood().then(async a=>{if(a&&!thud&&ctx)thud=await ctx.decodeAudioData(a.slice(0))}).catch(()=>{});if(!buf&&cfg.talks())fetchClips().then(async a=>{if(a&&!buf&&ctx){buf=await ctx.decodeAudioData(a.slice(0));flush()}}).catch(()=>{})};
-export const restart=()=>{if(!heard()||mode!==(cfg.talks()?'playback':'ambient'))stale=true;wake()},off=()=>{hush();drop();session('auto')};
+export const restart=()=>{if(!heard()||mode!==(cfg.loud()?'playback':'ambient'))stale=true;wake()},off=()=>{hush();drop();session('auto')};
 const flush=()=>{if(late&&heard()&&buf){const l=late;late=null;if(Date.now()-l.t<l.keep)speak(l.san)}}; // a move said late is worse than a move not said
 export const left=()=>heard()&&buf?Math.max(0,end-ctx.currentTime):0; // seconds of speech still to come
 for(const e of['pointerup','touchend','keydown','click'])addEventListener(e,wake,{capture:true,passive:true});

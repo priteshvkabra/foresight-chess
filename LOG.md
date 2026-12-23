@@ -43,3 +43,11 @@
   - **Moves after an answer** are shown in full on phones, on two lines if needed. Before, they ended in "…".
   - **Checked.** The first ten and beyond as a new visitor on two phones and a computer, light and dark. 37 screens at four sizes: nothing cut or covered. The longest explanations on three phones, and the board does not move. Offline, installable, the simulated iPhone Home Screen, security rules, sound, pasted games and the Chess.com list.
   - **Not checked.** A real iPhone or Android phone.
+- 2026-12-24 (foresight-27): Picture the move, and no dead ends without internet.
+  - **Picture the move.** Twice in every twelve positions on Home, the next move is written and said, and the pieces stay still. You picture the board and play your answer. It starts with one move and grows to four, after two right in a row. "Move the piece" helps. It never changes the rating; it counts for Seeing ahead.
+  - **Your own games.** After each mistake the best line can be played through on the board, on phones too, with what it brings: checkmate, or the pieces you win. The end is about this game: your moves, the better ones, what you missed. Before, it said "Review done" and a general tip.
+  - **Champions.** Every period they held a title, in brackets, with the years of the split title (1993 to 2006). Checked against Wikipedia and FIDE.
+  - **Without internet.** The last list of Chess.com games stays on the device, with the date, and the games can be reviewed offline. The app opens from its saved copy first, so a weak signal no longer makes it wait. A new release shows by itself when nobody has touched the page, otherwise next time.
+  - **Said plainly when something fails:** offline, Chess.com not answering, a link out while offline, the voice missing, the clipboard refused or empty, two games or a Chess960 game in one paste, storage blocked, the engine stopping halfway. Two tabs no longer overwrite each other.
+  - **Checked.** 41,644 explanations for the new positions, by the second program: none wrong. What a best line wins, played on by full Stockfish: the first version was wrong in 13 of 77, so claims are now made only when nothing can be taken back and never for pawns; 118 of 119 held. 27 ways to interrupt the app, one by one. The full suite on phones and a computer.
+  - **Not checked.** A real iPhone or Android phone.

@@ -17,6 +17,7 @@ By Pritesh Vijay Kabra.
 - **Your progress is yours.** Saved on your device. A private link brings it back on any phone or computer
 - **32,031 puzzles.** Picked a little above your level. Only the ones near you are downloaded, and they work offline
 - **Games.** Warm up before you play. After it, pick a lost game with your Chess.com username, or paste one, and fix the moves that cost you
+- **Picture the move.** Now and then a move is written and the pieces stay still. See the board in your head, then answer
 - **Practice by topic.** Six skills, 20 openings in depth and 47 short ones, strategy, endings, and 23 title games from 1892 to 2026
 
 Pieces land with the sound of wood on wood. Championship games can be heard move by move, from start to finish. Works offline once opened.

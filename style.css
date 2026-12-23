@@ -267,3 +267,8 @@ body.after .tabs{display:none!important}.play.raised{overflow-y:clip}.play.raise
 
 .gms1 form{gap:10px}.gms1 input,.gms1 form button{width:100%;box-sizing:border-box;flex:none}
 .kbox{gap:10px}.kbox input,.kbox button{width:100%;box-sizing:border-box;flex:none!important}
+.say3 b.good{color:var(--good)}.say3 b.bad{color:var(--bad)}
+.rvw .ctx{display:none}.rvw .rv{gap:14px}.rvw .group{margin:0}.rvw #ac .row button{flex:1 1 0;min-width:0;padding-inline:10px;white-space:nowrap}
+@media(max-width:640px){.rvw .head{padding:14px 0 2px!important}.rvw .head h2{font-size:28px!important}.rvw .say3{padding:9px 0}.rvw .rv{gap:12px;padding-bottom:10px}}
+@media(max-width:374px){.rvw #ac .row button{font-size:16px}}
+.today .two2 .nb{white-space:nowrap;text-wrap:nowrap;display:inline-block}
