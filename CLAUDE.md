@@ -48,6 +48,7 @@ How to work with Pritesh:
 
 - **Write for someone who has played for years and never trained.** No trainer words on their own: the skills are called Winning pieces, Checkmates, Attacking, Defending, Endings and Seeing ahead. When a chess term is needed, its meaning stands beside it ("Skewer: The big piece steps aside, the one behind it falls"). But never explain what they already know, like how pieces move.
 - **The check for any text:** if someone could ask "what does this mean?", it fails. No figures of speech, no half phrases, no number without what it counts. When one line fails, read every other screen for the same fault before fixing it.
+- "It", "this", "that" and "one" on a button or in a short line usually hide the real word. Say the word: "Paste the PGN instead", not "Paste it instead". A PGN is explained where it is pasted.
 - Every screen explains itself. A button says what happens when you tap it. "Show me the first" failed; "Start puzzle 1" works.
 - Never like school: no steps, lessons to complete, grades or minutes. A list of steps with "8 min" made it feel like homework.
 - Never make anyone feel dumb. A miss says "You missed this one.", not "Wrong". But say it plainly: "Tricky one", "Not this time" and "Clean." failed, because Pritesh had to ask what they meant.

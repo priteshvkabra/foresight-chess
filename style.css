@@ -266,3 +266,4 @@ body.after .tabs{display:none!important}.play.raised{overflow-y:clip}.play.raise
 .rowb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:12px 0;min-height:52px;color:inherit}.rowb:focus-visible{outline:2px solid var(--tint);outline-offset:4px;border-radius:8px}.lnk{all:unset;cursor:pointer;color:var(--tint);padding:10px 0;margin:-10px 0}.lnk:focus-visible{outline:2px solid var(--tint);border-radius:4px}[hidden]{display:none!important}
 
 .gms1 form{gap:10px}.gms1 input,.gms1 form button{width:100%;box-sizing:border-box;flex:none}
+.kbox{gap:10px}.kbox input,.kbox button{width:100%;box-sizing:border-box;flex:none!important}

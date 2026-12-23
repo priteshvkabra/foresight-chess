@@ -171,7 +171,7 @@ export const ENDINGS=[
  },
  {
   "id": "e:nn",
-  "name": "Two knights: know the truth",
+  "name": "Two knights can’t force checkmate",
   "fen": "k7/3N4/1K6/3N4/8/8/8/8 b - - 0 1",
   "goal": "read",
   "par": 0,
