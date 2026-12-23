@@ -19,7 +19,7 @@ By Pritesh Vijay Kabra.
 - **Games.** Warm up before you play, then paste your game and fix the moves that cost you
 - **Practice by topic.** Six skills, 20 openings in depth and 47 short ones, strategy, endings, and 23 title games from 1892 to 2026
 
-Pieces land with a soft wooden knock. A few listening screens read the moves aloud. Works offline once opened.
+Pieces land with the sound of wood on wood. Championship games can be heard move by move, from start to finish. Works offline once opened.
 
 ## How it is built
 
@@ -34,6 +34,7 @@ Import this repository, choose the framework "Other", leave the build command em
 - Engine: Stockfish 19 lite, packaged as [Stockfish.js](https://github.com/nmrugg/stockfish.js), GPLv3. Licence text is in `engine/`.
 - Rules: [chess.js](https://github.com/jhlywa/chess.js), BSD 2-Clause.
 - Champions’ positions: from World Championship and other master games, checked with Stockfish 18.
+- Wooden sounds: [Kenney, Impact Sounds](https://kenney.nl/assets/impact-sounds), CC0.
 - Voice: recorded with [Kokoro](https://github.com/hexgrad/kokoro), Apache 2.0.
 - Puzzles: [Lichess open database](https://database.lichess.org), CC0.
 - Pieces: Colin M.L. Burnett, CC BY-SA 3.0.

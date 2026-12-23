@@ -38,7 +38,8 @@ How to work with Pritesh:
 3. **The answer.** "Your puzzle rating: 1420". No strongest skill: ten puzzles are too few to say it honestly.
 4. **Home, from then on.** One position at a time, picked for them. A label says whose move it is: "Black to move" on black, "White to move" on white, with that side's king. The other side's last move is played on the board first, so no text describes it. Under the board: only where a special position comes from. The idea's name is shown only after they move, because the name gives the answer away.
 5. **Path.** The rating, how far to the next level (up to 3000), then the six skills as bars, strongest first: how many of your last ten of each you got right first time. The weakest is last, bold and orange, and the one button practises it. The bars replaced a ladder of levels (3000, 2200, 2000) that said very little. Before the first ten puzzles: "Find my puzzle rating". Recent positions: play any of them again, the missed ones first. A replay never changes the rating.
-6. **Games.** Before you play: warm up (three quick puzzles, then "Last minute tips"), or go straight to Chess.com. After you play: paste a game and fix the moves that cost the most.
+6. **Games.** Before you play: warm up (three quick puzzles, then "Last minute tips"), or go straight to Chess.com. After you play: paste a game and fix the moves that cost the most. "How to copy a game from Chess.com" shows the steps for this device first. A game left halfway can be picked up again; a finished one leaves the box empty.
+   **Championship matches** (under Path, Pick a topic): "Read or listen" can play and speak a whole game by itself. "Play by ear" is the whole game too: the first 10 moves, then "Play on" or "Stop here", and it remembers where you stopped. Lists and titles give full names (`FULL`), labels beside a board only last names.
 7. **Settings.** Only what has no better place: appearance (one tap: light, dark, auto), how it works, about and credits, start fresh (public site only). Sound is the speaker on the board. Openings are chosen under Openings. No "test me again": the rating corrects itself with every puzzle.
 
 8. **Keep your progress.** Under Settings, and offered on an iPhone when the rating first appears or reaches a new level. On an iPhone: two taps to put the app on the Home Screen, and the rating comes along. Anywhere: a private link that brings it back.
@@ -200,7 +201,7 @@ Plain HTML, CSS and JavaScript modules. No framework, no build step. Vercel serv
 | `content.js`, `openings.js`, `daily.js` | Openings, endings, plans and today's positions |
 | `data/` | Puzzles, champions' moves, title games and lessons |
 | `data/more/` | 26,980 more puzzles, one file per 200 rating points. `app.js` fetches only the files around your level, once, and keeps them in the cache `puzzles-1`, which survives releases. If their content ever changes, use a new cache name in `app.js` and `sw.js`. If a file fails to load, the core 5,051 still work |
-| `voice.js`, `moves.mp3` | The wooden knock (made in code), and 91 clips that read moves aloud on the listening screens only: Play by ear, Call the moves, Picture moves, Blind game. The clip times in `voice.js` belong to this exact file |
+| `voice.js`, `wood.wav`, `moves.mp3` | A wooden piece landing on a board: three takes of a move and two of a capture. And 91 clips that read moves aloud on the listening screens only: Listen to the game, Play by ear, Call the moves, Picture moves, Blind game. The clip times in `voice.js` belong to these exact files |
 | `theme.js`, `style.css` | Light and dark, and every screen size |
 | `sw.js` | Offline use |
 | `vercel.json` | Security headers |
@@ -237,6 +238,8 @@ Plain HTML, CSS and JavaScript modules. No framework, no build step. Vercel serv
 | Logo: a pawn in front of a queen | What you are, and what you could become |
 | Line: "How far could you go?" | The app can answer it today: the rating and the path to 3000. "Just a game, or something more?" asked a question it could not answer yet. Bring it back with "Is chess for me?" |
 | Knocks, not a talking voice | "Knight takes f3" is one more thing to decode, and words joined from clips sound slow and odd. Two voices failed Pritesh's test, one of them Indian English. Phone voices differ too much between iPhones. Any new voice must be whole recorded moves, and he hears samples first |
+| Moves sound like wood, from real recordings | The first knock was made in code from three tones. Pritesh heard music, not chess. He picked this one ("A") out of four samples. It is mixed from Kenney's Impact Sounds, public domain (CC0). Never copy the sound files of Chess.com or Lichess |
+| Single word clips are fine on listening screens | Pritesh said so on 23 December 2026. All moves of all 23 games can be said with them, so a new game needs no new recording |
 | Sound on, but it follows the ring switch | Quiet when the phone is on silent |
 
 ## Before every release
@@ -256,6 +259,8 @@ Plain HTML, CSS and JavaScript modules. No framework, no build step. Vercel serv
 - `sw.js` must not store `og.png`. When the banner changes, raise `?v=` on its address in `index.html`, or WhatsApp keeps showing the old one.
 - iPhones cut web sound when you leave the app, and may still report it as running. `voice.js` treats the sound as lost after every return and rebuilds it on the next touch.
 - Pinch zoom is blocked with `touch-action: pan-x pan-y` on every element, because iPhones ignore the viewport setting. The board uses its own setting so pieces can be dragged.
+- `IDEA` (lessons.json) is not loaded yet on `#matches`. Text there must not read from it.
+- `draft` holds a pasted game only until it has been read. It once stayed, and Games started reading the same game again.
 - Never name a property `then` on an object returned from an async function. The browser treats it as a promise and the app hangs.
 
 ## Not proven yet
