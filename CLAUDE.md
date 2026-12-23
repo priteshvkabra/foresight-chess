@@ -41,6 +41,8 @@ How to work with Pritesh:
 6. **Games.** Before you play: warm up (three quick puzzles, then "Last minute tips"), or go straight to Chess.com. After you play: paste a game and fix the moves that cost the most.
 7. **Settings.** Only what has no better place: appearance (one tap: light, dark, auto), how it works, about and credits, start fresh (public site only). Sound is the speaker on the board. Openings are chosen under Openings. No "test me again": the rating corrects itself with every puzzle.
 
+8. **Keep your progress.** Under Settings, and offered on an iPhone when the rating first appears or reaches a new level. On an iPhone: two taps to put the app on the Home Screen, and the rating comes along. Anywhere: a private link that brings it back.
+
 ## Rules that came from real feedback
 
 - **Write for someone who has played for years and never trained.** No trainer words on their own: the skills are called Winning pieces, Checkmates, Attacking, Defending, Endings and Seeing ahead. When a chess term is needed, its meaning stands beside it ("Skewer: The big piece steps aside, the one behind it falls"). But never explain what they already know, like how pieces move.
@@ -49,6 +51,7 @@ How to work with Pritesh:
 - Never like school: no steps, lessons to complete, grades or minutes. A list of steps with "8 min" made it feel like homework.
 - Never make anyone feel dumb. A miss says "You missed this one.", not "Wrong". But say it plainly: "Tricky one", "Not this time" and "Clean." failed, because Pritesh had to ask what they meant.
 - A number must lead to an action. A rating with no button under it is useless.
+- No empty space that waits for something. The gap under the board that filled up after a move felt weird. Now the board is as wide as the text, title, board and buttons sit together, and on a phone the result takes the place of the buttons and the menu. The board itself never moves, not by a pixel.
 - No unnecessary scroll on any screen size. Nothing moves or jumps between positions.
 - On phones: main button at the bottom, 20px side margins, one shared edge for title, board and button.
 - Top bar the same on every screen. Back arrow beside the name, except on the four main tabs.
@@ -82,12 +85,15 @@ Checked on 23 December 2026. If a change could break one of these, check it agai
 - In lessons and openings, any move as strong as the listed one counts.
 - Be honest about the rating: ten puzzles give a good first estimate, not a verdict. It is a puzzle rating, not a game rating.
 - Never write a chess explanation from memory. Check it with the engine first.
+- **The reason after a puzzle** is worked out from the position by `why.js`: what is attacked, guarded, pinned, trapped or threatened, how the mate holds, and what the line wins. It only says what it can prove. A second program in Python, with a different chess library, read every finished sentence and checked it against the board. Its first run found 148 wrong ones, now it finds none in 27,367. With the quiet moves below, 31,717 of 32,031 puzzles have a reason of their own. The other 314 show the general idea.
+- For quiet moves, where nothing can be proven that way, `data/only.json` holds what full Stockfish found about the next best move: "This is the only move that wins. After 41. Kd4 they hold with Kb6."
 
 ### Reliable
 - Works offline after the first visit.
 - Damaged saved data does not break the app: it still opens. Tested with three kinds of damage.
 - If the engine fails to load, puzzles and hints still work. Tested with the engine blocked.
-- **Weak spot, iPhone:** Safari can delete a website's saved data after seven days of Safari use without a visit to the site. Someone who comes back after two weeks could lose their rating. Apps added to the Home Screen are not affected. Fix this before building "Is chess for me?", which needs weeks of history.
+- **iPhone:** Safari can delete a website's saved data after seven days of Safari use without a visit. Apps on the Home Screen are not affected, but they start with empty storage of their own. So the page people add (`/?keep`) has no manifest, and its address carries their progress after the `#`. The app reads it once, when it opens empty. After Start fresh it does not (`fresh`). Tested with a simulated iPhone, **not yet on a real one**.
+- A private link (`#back-...`) holds the rating, the last ten of each skill, up to 400 recent puzzles and the lesson cards, in at most 3,500 characters. Nothing in it is trusted: `unpack()` in `keep.js` checks every value and builds a clean state. It always asks before replacing anything.
 
 ## Design system
 
@@ -189,6 +195,8 @@ Plain HTML, CSS and JavaScript modules. No framework, no build step. Vercel serv
 | `board.js` | The SVG board: tap, drag, arrows, flipping |
 | `engine.js`, `engine/` | Stockfish 19 lite in a web worker |
 | `path.js` | The levels, and the names of ideas |
+| `why.js` | Explains a move in one or two sentences, from the position itself |
+| `keep.js` | Packs progress into a private link, and unpacks it safely |
 | `content.js`, `openings.js`, `daily.js` | Openings, endings, plans and today's positions |
 | `data/` | Puzzles, champions' moves, title games and lessons |
 | `data/more/` | 26,980 more puzzles, one file per 200 rating points. `app.js` fetches only the files around your level, once, and keeps them in the cache `puzzles-1`, which survives releases. If their content ever changes, use a new cache name in `app.js` and `sw.js`. If a file fails to load, the core 5,051 still work |
@@ -253,11 +261,10 @@ Plain HTML, CSS and JavaScript modules. No framework, no build step. Vercel serv
 ## Not proven yet
 
 - Whether people come back on their own the next day. This matters most.
-- A full test on a real iPhone and a real Android phone, including the voice.
+- A full test on a real iPhone and a real Android phone, including the voice and adding the app to the Home Screen with a rating.
 
 ## Next
 
 1. Fix what comes out of testing on real phones.
-2. Protect saved progress on iPhone: ask people to add the app to the Home Screen at the right moment, and offer a way to back up or restore.
-3. "Is chess for me?": an honest answer after 2 to 3 weeks, based on how someone actually plays, with one next step: keep it fun, or a first book and coach.
-4. A short "why" after each position. Today's explanations are thin. In the openings, 232 of the 240 "See the threats" texts start with the same words.
+2. "Is chess for me?": an honest answer after 2 to 3 weeks, based on how someone actually plays, with one next step: keep it fun, or a first book and coach.
+3. A strategy "why" for today's position: the reason is shown when it is about pieces or mate, but not yet when it is about a plan.
