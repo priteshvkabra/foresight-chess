@@ -228,3 +228,6 @@ header{padding-block:calc(4px + env(safe-area-inset-top,0px)) 4px!important;min-
 @media(max-width:640px) and (max-height:600px){.feed:not(.long) .head{height:34px}.feed:not(.long) .head h2{height:32px;line-height:32px!important;font-size:21px!important}.turn{height:32px;font-size:18px}.turn svg{width:25px;height:25px}.play.feed:not(.long) #bd{width:min(100%,max(180px,calc(100cqh - 164px)))!important}}
 .logo{padding:6px 0!important}
 @media(min-width:641px){.feed:not(.long) .head h2{height:46px;line-height:44px!important}.turn{height:44px;font-size:26px;padding:0 17px 0 9px;gap:9px;border-radius:12px}.turn svg{width:35px;height:35px}}
+/* the bar shows only when there is an end: the first ten, or a set of five. Otherwise a plain hairline */
+.live #ln.rest{background:linear-gradient(var(--line),var(--line)) 0 0/100% 1px no-repeat}
+.line{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:54px;padding:0;background:none!important;border-radius:0;text-align:left}.line .ico1{display:flex;align-items:center;gap:9px;color:var(--soft)}.line.warn{color:var(--bad)}.sure{display:grid;gap:8px;padding:18px 0}.sure .row{margin-top:8px}.sure button{flex:1;background:var(--bg)}.setts{gap:18px!important}.setts ol.today a{min-height:54px!important;padding-block:0!important}

@@ -39,7 +39,7 @@ How to work with Pritesh:
 4. **Home, from then on.** One position at a time, picked for them. A label says whose move it is: "Black to move" on black, "White to move" on white, with that side's king. The other side's last move is played on the board first, so no text describes it. Under the board: only where a special position comes from. The idea's name is shown only after they move, because the name gives the answer away.
 5. **Path.** The rating, how far to the next level (up to 3000), the weakest skill, and one button to work on it. Recent positions: play any of them again, the missed ones first. A replay never changes the rating.
 6. **Games.** Warm up before a real game. Paste a game afterwards and fix the moves that cost the most.
-7. **Settings.** One tap changes the theme. Move sounds, test me again, start fresh (public site only), change your openings, how it works.
+7. **Settings.** Only what has no better place: appearance (one tap: light, dark, auto), how it works, about and credits, start fresh (public site only). Sound is the speaker on the board. Openings are chosen under Openings. No "test me again": the rating corrects itself with every puzzle.
 
 ## Rules that came from real feedback
 
@@ -141,6 +141,8 @@ Headings never leave one lonely word on the last line. The task stays on one lin
 - **Top bar:** the logo and the name lead. Nothing beside them is bigger.
 - **Cards:** grey fill, 20px corners, no border, no shadow.
 - **Board:** 10px corners. The mover's side is at the bottom. The last move is yellow.
+- **Bar under the top bar:** only when there is an end to reach: the first ten, or a set of five. Home has no end, so it shows a plain hairline.
+- **Rows:** a row says a thing once. No label and button with the same words. The whole row is the button.
 - **Icons:** thin outlines, one line weight, drawn in the code.
 - **Theme:** one icon, one tap: dark, light, system.
 
