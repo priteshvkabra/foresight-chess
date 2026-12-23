@@ -246,3 +246,10 @@ header{padding-block:calc(4px + env(safe-area-inset-top,0px)) 4px!important;min-
 @media(max-width:640px){.play.tip .head{padding-top:9cqh!important;padding-bottom:4cqh}}
 @media(max-width:640px) and (max-height:600px){.habits{gap:16px}.play.tip .head{padding-top:4cqh!important;padding-bottom:0}.habits span{font-size:16px}.habits strong{font-size:19px}}
 @media(max-width:640px) and (max-height:600px){.gms #pgn{min-height:44px!important;height:44px}.gms{gap:8px!important}.gms .soft{font-size:15px;line-height:1.4}}
+/* green when you got it, so it reads at a glance */
+.feed.said #tk{color:var(--good)}.moves b{font-weight:600;color:var(--ink)}
+/* Path: six skills, strongest first, so the picture is clear before you read a word */
+.bars{display:grid;gap:10px}.bars p{margin:0}.bars ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}.bars li{display:grid;grid-template-columns:7.4em 1fr 4em;align-items:center;gap:12px;line-height:1.25}.bars i{height:8px;border-radius:4px;background:linear-gradient(var(--go),var(--go)) 0/var(--p) 100% no-repeat var(--fill)}.bars b{font-weight:400;color:var(--soft);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.bars .low span,.bars .low b{font-weight:600;color:var(--ink)}.bars .low i{background-image:linear-gradient(var(--arrow),var(--arrow))}
+.home.climb.c1 .bars ul{gap:9px}.home.climb.c2 .bars ul,.home.climb.c3 .bars ul{gap:6px}.home.climb.c3 .bars,.home.climb.c4 .bars{font-size:15px;gap:6px}.home.climb.c4 .bars ul{gap:3px}
+/* a phone on its side: rating and button left, skills and lists right, no scroll */
+@media(max-height:500px) and (orientation:landscape){.home.climb:has(.bars){display:grid;grid-template-columns:1fr 1.3fr;grid-template-rows:auto auto 1fr;gap:12px 48px;min-height:0;max-width:none;align-items:start}.home.climb:has(.bars)>.stack{grid-area:1/1}.home.climb:has(.bars)>.cta{grid-area:2/1;margin:0}.home.climb:has(.bars)>.bars{grid-area:1/2/3/3}.home.climb:has(.bars)>.today{grid-area:3/1/4/3;display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.home.climb .bars ul{gap:4px}.home.climb .bars{font-size:15px;gap:6px}.home.climb:has(.bars)>.today li{border:0}}

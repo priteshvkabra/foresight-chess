@@ -8,7 +8,7 @@ Owner: Pritesh Vijay Kabra
 
 ## The idea
 
-A free app for people who already play chess casually. It helps them find out whether chess is just a game for them, or something more. Serious ones should then move on to books and a coach. The app is the bridge, not the academy.
+A free app for people who have played chess for years but never trained. They know the moves and have good instincts. They may not know the words: pin, skewer, deflection, calculation. It helps them find out whether chess is just a game for them, or something more. Serious ones should then move on to books and a coach. The app is the bridge, not the academy.
 
 The test for every feature: would a grandmaster hand this to his own family to see if their interest is real?
 
@@ -35,17 +35,19 @@ How to work with Pritesh:
 
 1. **Landing.** "How far could you go in chess? Solve 10 puzzles. See where you stand." One button: Start puzzle 1. The board shows Morphy's last move at the opera, with an arrow, so it is clear what a puzzle asks. No menu until they start.
 2. **Ten puzzles.** "1 of 10" at the top. The rating moves fast at first, then settles.
-3. **The answer.** "Your puzzle rating: 1620", plus their strongest skill.
+3. **The answer.** "Your puzzle rating: 1420". No strongest skill: ten puzzles are too few to say it honestly.
 4. **Home, from then on.** One position at a time, picked for them. A label says whose move it is: "Black to move" on black, "White to move" on white, with that side's king. The other side's last move is played on the board first, so no text describes it. Under the board: only where a special position comes from. The idea's name is shown only after they move, because the name gives the answer away.
-5. **Path.** The rating, how far to the next level (up to 3000), the weakest skill, and one button to work on it. Recent positions: play any of them again, the missed ones first. A replay never changes the rating.
+5. **Path.** The rating, how far to the next level (up to 3000), then the six skills as bars, strongest first: how many of your last ten of each you got right first time. The weakest is last, bold and orange, and the one button practises it. The bars replaced a ladder of levels (3000, 2200, 2000) that said very little. Before the first ten puzzles: "Find my puzzle rating". Recent positions: play any of them again, the missed ones first. A replay never changes the rating.
 6. **Games.** Before you play: warm up (three quick puzzles, then "Last minute tips"), or go straight to Chess.com. After you play: paste a game and fix the moves that cost the most.
 7. **Settings.** Only what has no better place: appearance (one tap: light, dark, auto), how it works, about and credits, start fresh (public site only). Sound is the speaker on the board. Openings are chosen under Openings. No "test me again": the rating corrects itself with every puzzle.
 
 ## Rules that came from real feedback
 
+- **Write for someone who has played for years and never trained.** No trainer words on their own: the skills are called Winning pieces, Checkmates, Attacking, Defending, Endings and Seeing ahead. When a chess term is needed, its meaning stands beside it ("Skewer: The big piece steps aside, the one behind it falls"). But never explain what they already know, like how pieces move.
+- **The check for any text:** if someone could ask "what does this mean?", it fails. No figures of speech, no half phrases, no number without what it counts. When one line fails, read every other screen for the same fault before fixing it.
 - Every screen explains itself. A button says what happens when you tap it. "Show me the first" failed; "Start puzzle 1" works.
 - Never like school: no steps, lessons to complete, grades or minutes. A list of steps with "8 min" made it feel like homework.
-- Never make anyone feel dumb. A miss says "Tricky one", not "Wrong".
+- Never make anyone feel dumb. A miss says "You missed this one.", not "Wrong". But say it plainly: "Tricky one", "Not this time" and "Clean." failed, because Pritesh had to ask what they meant.
 - A number must lead to an action. A rating with no button under it is useless.
 - No unnecessary scroll on any screen size. Nothing moves or jumps between positions.
 - On phones: main button at the bottom, 20px side margins, one shared edge for title, board and button.
@@ -74,6 +76,7 @@ Checked on 23 December 2026. If a change could break one of these, check it agai
 
 ### Accurate
 - All 5,051 puzzles, 401 daily positions, 223 title moments, 23 full games and 163 opening lines were replayed move by move: every move is legal. All 1,044 checkmate puzzles end in checkmate.
+- The 26,980 extra puzzles were replayed too: every move is legal, and all 5,342 mates in two or three end in checkmate. They come from the Lichess database (18 December 2026): at least 200 plays, a settled rating, and 85% or more of the votes. The hardest ones, 2600 and up, are mostly without vote counts. Obvious puzzles were left out.
 - Opening lines and key moves were checked with Stockfish.
 - In a puzzle, any move that forces checkmate counts, not only the expected one. No other move does. Quick engine checks flagged 28 of 2,005 puzzle moves as having an equal. A deep check (5 million nodes) left 3, all of them other checkmates. The same check on all 624 daily and title-match positions left none. So a quick check on a phone must never pass another move there: it would call a weaker move right.
 - In lessons and openings, any move as strong as the listed one counts.
@@ -142,7 +145,7 @@ Headings never leave one lonely word on the last line. The task stays on one lin
 - **Cards:** grey fill, 20px corners, no border, no shadow.
 - **Board:** 10px corners. The mover's side is at the bottom. The last move is yellow.
 - **Bar under the top bar:** only when there is an end to reach: the first ten, or a set of five. Home has no end, so it shows a plain hairline.
-- **Last minute tips:** always the same three habits, so they stick, and none repeats another: what they want (Dvoretsky, Aagaard), checks, captures and threats, both yours and the opponent's (every trainer), loose pieces (Nunn). Each is the saying trainers use, because that is what comes back in a game, with one full sentence that says what to do. Dropped: half phrases as explanations, a rotating tip above a list that said the same, writing your own tip, and "Two losses in a row? Stop for today", which nobody understood there.
+- **Last minute tips:** always the same two habits, so they stick: checks, captures and threats, the opponent's first and then yours (every trainer), and loose pieces (Nunn). "What does your opponent want?" was a third one, until Pritesh saw that we look at their move for exactly those checks, captures and threats. Each is the saying trainers use, because that is what comes back in a game, with one full sentence that says what to do. Dropped: half phrases as explanations, a rotating tip above a list that said the same, writing your own tip, and "Two losses in a row? Stop for today", which nobody understood there.
 - **Rows:** a row says a thing once. No label and button with the same words. The whole row is the button.
 - **Icons:** thin outlines, one line weight, drawn in the code.
 - **Theme:** one icon, one tap: dark, light, system.
@@ -153,7 +156,22 @@ Headings never leave one lonely word on the last line. The task stays on one lin
 
 ### Words
 - Short, warm, plain. Say what to do, then what you get.
-- "Tricky one", not "Wrong". "Your puzzle rating", not "Your level is".
+- "Your puzzle rating", not "Your level is".
+- **The line after an answer** has one job: did I get it? Right is green and starts with "Correct". The rest is only said when it is true:
+
+| What happened | The line |
+|---|---|
+| Right | Correct. |
+| Right within six seconds | Correct, and quick. |
+| Right, and well above your level | Correct. That was a hard one. |
+| 3, 5, 7 right in a row | Correct. That's 3 in a row. |
+| A champion missed it, you didn't | Correct. Lasker missed it. |
+| Right with one hint | Correct, with a hint. |
+| Wrong first, then right | Found it on the second try. |
+| More slips, then right | You got there in the end. |
+| Needed the answer | You missed this one. (and the moves below start with "Answer:") |
+| Tenth puzzle | Your puzzle rating: 1420 |
+| Next level | You reached 1800. |
 - Moves carry their number: 12. Nf3, 12… Nc6.
 
 ### Logo and banner
@@ -173,6 +191,7 @@ Plain HTML, CSS and JavaScript modules. No framework, no build step. Vercel serv
 | `path.js` | The levels, and the names of ideas |
 | `content.js`, `openings.js`, `daily.js` | Openings, endings, plans and today's positions |
 | `data/` | Puzzles, champions' moves, title games and lessons |
+| `data/more/` | 26,980 more puzzles, one file per 200 rating points. `app.js` fetches only the files around your level, once, and keeps them in the cache `puzzles-1`, which survives releases. If their content ever changes, use a new cache name in `app.js` and `sw.js`. If a file fails to load, the core 5,051 still work |
 | `voice.js`, `moves.mp3` | The wooden knock (made in code), and 91 clips that read moves aloud on the listening screens only: Play by ear, Call the moves, Picture moves, Blind game. The clip times in `voice.js` belong to this exact file |
 | `theme.js`, `style.css` | Light and dark, and every screen size |
 | `sw.js` | Offline use |
@@ -180,14 +199,16 @@ Plain HTML, CSS and JavaScript modules. No framework, no build step. Vercel serv
 
 ### Content
 
-5,051 puzzles rated 600 to 3184. 401 positions for "today". 20 openings in depth and 47 short ones. 23 endings. 223 moments and 23 full games from title matches, 1892 to 2026.
+5,051 core puzzles rated 600 to 3184, and 26,980 more by level. 401 positions for "today". 20 openings in depth and 47 short ones. 23 endings. 223 moments and 23 full games from title matches, 1892 to 2026.
 
 ### How the next position is picked
 
 `home()` calls `choose()`, then `deal()`, and `settle()` shows the result.
 
 - First ten: puzzles across all six skills (tactics, checkmates, attack, defence, endings, calculation), each close to the current rating.
-- After that: today's position first. Then, in every twelve, nine puzzles near their strength, two moments from big matches and one ending, all near their level. Missed ones come back. No openings and no lesson positions on Home: they ignored the player's level and felt random. They live under "Pick a topic yourself".
+- After that: today's position first. Then, in every twelve, nine puzzles about 40 points above their strength, so they solve a little under half, two moments from big matches and one ending, all near their level. Missed ones come back. No openings and no lesson positions on Home: they ignored the player's level and felt random. They live under "Pick a topic yourself".
+- Obvious puzzles (one move, or taking back the piece that just landed) are left out for everyone above beginner level. The warm-up stays easy on purpose: it is there to build confidence.
+- **Scale:** inside the code, ratings stay on the Lichess puzzle scale (600 to 3200). On screen they are 200 lower, through `shown()`, so 3000 is the very top. Never print `level()` directly. We say so after the first ten and in About.
 - Openings: one at a time, with one button. The rest are behind "See all openings".
 - The following position is prepared while the current result is on screen (`prep()`), so there is no wait.
 
@@ -201,7 +222,8 @@ Plain HTML, CSS and JavaScript modules. No framework, no build step. Vercel serv
 | Decision | Why |
 |---|---|
 | Lite engine, not the full one | About 1.8 MB against about 94 MB. On 60 title-match positions the lite engine lost only 0.2 to 0.3% on average compared with full Stockfish. A phone can load it |
-| One rating, not six | One number is easy to follow. The six skills still choose what comes next |
+| One rating, not six | One number is easy to follow. The six skills still choose what comes next, and are shown as "2 of your last 10". A second rating ("Attack has the most room, at 1380", beside 1887) confused Pritesh, and it was wrong: it came from one or two early puzzles and never moved with the main rating. The last bar and the button must always be the same skill |
+| Strict scale, 200 below Lichess | Pritesh wants a rating here to be harder to earn than elsewhere. 400 was too much: a 1900 player would read 1500, and 3000 would be out of reach. A floor of 1600 was turned down: someone at 1200 would solve about 1 in 10, and it would change nothing for strong players |
 | No sign-up | Anything before the first puzzle loses people |
 | Name: Foresight Chess | Foresight is seeing what is coming, the main skill in chess. "Chess" makes it clear to everyone |
 | Logo: a pawn in front of a queen | What you are, and what you could become |

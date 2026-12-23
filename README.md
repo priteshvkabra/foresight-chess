@@ -12,7 +12,8 @@ By Pritesh Vijay Kabra.
 - **One number.** Your puzzle rating moves as you play, up to 3000. It is not a game rating
 - **A mix that fits you.** Mostly puzzles at your strength, with today's position, moves from big matches, endings against the engine, and the ones you missed
 - **Look back.** Recent positions, the missed ones first. Play any of them again
-- **Path.** Where you are, your weakest skill, and one button to work on it
+- **Path.** Your rating, six skills from strongest to weakest, and one button to practise the weakest
+- **32,031 puzzles.** Picked a little above your level. Only the ones near you are downloaded, and they work offline
 - **Games.** Warm up before you play, then paste your game and fix the moves that cost you
 - **Practice by topic.** Six skills, 20 openings in depth and 47 short ones, strategy, endings, and 23 title games from 1892 to 2026
 
