@@ -167,7 +167,7 @@ body:not(.inplay) main{padding-bottom:14px}
 .home.deep{min-height:100%;align-content:start}.home.deep>.cta,.home.deep>#mv0{order:9;position:sticky;bottom:0;box-shadow:0 0 0 14px var(--bg),-30px 0 0 14px var(--bg),30px 0 0 14px var(--bg)}}
 
 .home.c1,.home.c1 .top,.home.c1 .hero{gap:12px}.home.c1 ol.today a{padding:7px 0;min-height:42px}.home.c1 .pos{gap:8px}.home.c1 .stack.tight{gap:4px}.home.c1 .steps li{padding-block:8px}
-.home.c2:not(.deep) li small,.home.c2.deep li small{display:none}.home.c2 .pos{padding-block:9px}
+.home.c2:not(.deep) li small,.home.c2.deep:not(.terms) li small{display:none}.home.c2 .pos{padding-block:9px}
 .home.c3:not(.deep) .pos small:last-child{display:none}.home.c3:not(.deep) .top{gap:9px}
 .home.deep.c1 .set{min-height:52px;padding-block:8px}.home.deep.c1 #pgn{min-height:72px!important}.home.deep.c2 .steps li{padding-block:6px}.home.deep.c3{gap:9px}.home.deep.c3 h1{font-size:24px}.home.deep.c3 ol.today a{padding:4px 0;min-height:40px}.home.deep.c3 #pgn{min-height:56px!important}.home.deep.c3 .set{min-height:46px;padding-block:3px}.home.deep.c4 .stack.tight>p.soft{display:none}
 .lesson.c1{gap:12px!important}.lesson.c1 .stack{gap:10px}.lesson.c1 #pgn{min-height:70px!important}.lesson.c2 .steps li{padding-block:3px}.lesson.c3 .answer{display:none}.lesson.c4 #pgn{min-height:52px!important}

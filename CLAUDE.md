@@ -243,6 +243,7 @@ Plain HTML, CSS and JavaScript modules. No framework, no build step. Vercel serv
 
 ## Traps
 
+- `fit()` hides small text on list screens to avoid scrolling (classes `c1` to `c5`). It once hid the meanings of the chess terms on taller phones, though not on the size used for testing. Give a list the class `terms` when its small text must always show, and test at 393x753 too.
 - Icon and preview addresses are full `https://foresight-chess.vercel.app` links. If the address changes, change them all in `index.html`. On a local copy the browser blocks these images; that is expected.
 - `sw.js` must not store `og.png`. When the banner changes, raise `?v=` on its address in `index.html`, or WhatsApp keeps showing the old one.
 - iPhones cut web sound when you leave the app, and may still report it as running. `voice.js` treats the sound as lost after every return and rebuilds it on the next touch.
