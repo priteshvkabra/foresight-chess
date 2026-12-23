@@ -587,7 +587,7 @@ async function warmUp(){const r=await loading('Warm-up','Getting ready');if(!r)r
  const first=k=>k<own.length?revisit(own[k],()=>first(k+1),`Warm-up, a mistake from your own game`):puzzles(),go=()=>first(0),puzzles=()=>patterns('warm',{items:pool.slice(0,3-own.length),name:'Warm-up',then:()=>line(w,'White',()=>line(b,'Black',remember))});
  go()}
 // the same three before every game, so they stick: the saying trainers use, and a full sentence that says what to do
-const HABITS=[['What does your opponent want?','Look at their last move before you think about yours.'],['Checks, captures, threats.','Before you move, see if you can give a check, capture a piece or make a threat.'],['Loose pieces drop off.','A piece that nothing protects is easy to lose.']];
+const HABITS=[['What does your opponent want?','Look at their last move before you think about yours.'],['Checks, captures, threats.','Before you move, see if you can check, capture or threaten. Then see if your opponent can do it to you.'],['Loose pieces drop off.','A piece that nothing protects is easy to lose.']];
 function remember(){++run;screen('','Last minute tips',{type:false,tools:false});show(new Chess());stop();bare(true);$('.play').classList.add('tip');
  pn(`<ol class="habits">${HABITS.map(([a,t],i)=>`<li><b>${i+1}</b><span><strong>${a}</strong>${t}</span></li>`).join('')}</ol><div class="row"><button id="dn">Not now</button><a class="cta" id="pl" href="https://www.chess.com/play/online" target="_blank" rel="noopener">Play on Chess.com</a></div>`);
  $('#pl').addEventListener('click',()=>setv('loop',1));$('#dn').onclick=()=>{setv('loop',1);go('home')}}

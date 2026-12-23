@@ -142,7 +142,7 @@ Headings never leave one lonely word on the last line. The task stays on one lin
 - **Cards:** grey fill, 20px corners, no border, no shadow.
 - **Board:** 10px corners. The mover's side is at the bottom. The last move is yellow.
 - **Bar under the top bar:** only when there is an end to reach: the first ten, or a set of five. Home has no end, so it shows a plain hairline.
-- **Last minute tips:** always the same three habits, so they stick, and none repeats another: what they want (Dvoretsky, Aagaard), checks, captures and threats (every trainer), loose pieces (Nunn). Each is the saying trainers use, because that is what comes back in a game, with one full sentence that says what to do. Dropped: half phrases as explanations, a rotating tip above a list that said the same, writing your own tip, and "Two losses in a row? Stop for today", which nobody understood there.
+- **Last minute tips:** always the same three habits, so they stick, and none repeats another: what they want (Dvoretsky, Aagaard), checks, captures and threats, both yours and the opponent's (every trainer), loose pieces (Nunn). Each is the saying trainers use, because that is what comes back in a game, with one full sentence that says what to do. Dropped: half phrases as explanations, a rotating tip above a list that said the same, writing your own tip, and "Two losses in a row? Stop for today", which nobody understood there.
 - **Rows:** a row says a thing once. No label and button with the same words. The whole row is the button.
 - **Icons:** thin outlines, one line weight, drawn in the code.
 - **Theme:** one icon, one tap: dark, light, system.
