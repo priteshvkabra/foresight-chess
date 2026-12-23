@@ -1,0 +1,213 @@
+# Foresight Chess: what it is, how it is built, and why
+
+Read this before changing anything. README.md is for visitors. LOG.md is the release history. This file is for whoever builds next.
+
+Live: https://foresight-chess.vercel.app
+Private copy inside Claude: https://claude.ai/artifact/31npoLDKUpmEvDacy9Gkxs
+Owner: Pritesh Vijay Kabra
+
+## The idea
+
+A free app for people who already play chess casually. It helps them find out whether chess is just a game for them, or something more. Serious ones should then move on to books and a coach. The app is the bridge, not the academy.
+
+The test for every feature: would a grandmaster hand this to his own family to see if their interest is real?
+
+It is not a course, a chess.com replacement, or a place to play other people.
+
+## What the visitor sees
+
+1. **Landing.** "How good are you at chess? Solve 10 puzzles. Get your puzzle rating." One button: Start puzzle 1. The board shows Morphy's last move at the opera, with an arrow, so it is clear what a puzzle asks. No menu until they start.
+2. **Ten puzzles.** "1 of 10" at the top. The rating moves fast at first, then settles.
+3. **The answer.** "Your puzzle rating: 1620", plus their strongest skill.
+4. **Home, from then on.** One position at a time, picked for them. The idea's name is shown only after they move, because the name gives the answer away.
+5. **Path.** The rating, how far to the next level (up to 3000), the weakest skill, and one button to work on it.
+6. **Games.** Warm up before a real game. Paste a game afterwards and fix the moves that cost the most.
+7. **Settings.** One tap changes the theme. Say moves aloud, find your level again, change your openings, how it works.
+
+## Rules that came from real feedback
+
+- Every screen explains itself. A button says what happens when you tap it. "Show me the first" failed; "Start puzzle 1" works.
+- Never like school: no steps, lessons to complete, grades or minutes. A list of steps with "8 min" made it feel like homework.
+- Never make anyone feel dumb. A miss says "Tricky one", not "Wrong".
+- A number must lead to an action. A rating with no button under it is useless.
+- No unnecessary scroll on any screen size. Nothing moves or jumps between positions.
+- On phones: main button at the bottom, 20px side margins, one shared edge for title, board and button.
+- Top bar the same on every screen. Back arrow beside the name, except on the four main tabs.
+- Simple words. No em dashes. Say "puzzle rating", and never claim it is a game rating.
+- Free for everyone: no server, no keys, no paid service.
+
+## Our promises, and the proof
+
+Checked on 23 December 2026. If a change could break one of these, check it again before release.
+
+### Free
+- No ads, payments, sign-up or paid service. Nothing in the app can send a bill.
+- Everything borrowed is free to use, with credit in Settings and README.md. Stockfish is GPLv3: keep its licence file in `engine/` and the source link in Settings.
+
+### Safe and private
+- The app talks only to its own address. No analytics, trackers or cookies.
+- Pasted games are checked on the visitor's own device and never sent anywhere.
+- Public site: progress stays in the visitor's browser. Inside Claude: in their own account.
+
+### Secure
+- No server, no database on the public site, no keys in the code.
+- `vercel.json` tells the browser to load only our own files, and stops other sites from framing the app or using the camera, microphone or location.
+- Text from pasted games is always shown as plain text, through `esc()`. Tested with a game whose player names contained code: nothing ran. Any new screen that shows pasted text must use `esc()` too.
+- Weak spot: the security policy allows inline scripts, because `index.html` has a few small ones. Moving them to files would close it.
+
+### Accurate
+- All 5,051 puzzles, 401 daily positions, 223 title moments, 23 full games and 163 opening lines were replayed move by move: every move is legal. All 1,044 checkmate puzzles end in checkmate.
+- Opening lines and key moves were checked with Stockfish.
+- In a puzzle, any move that gives checkmate counts, not only the expected one.
+- Be honest about the rating: ten puzzles give a good first estimate, not a verdict. It is a puzzle rating, not a game rating.
+- Never write a chess explanation from memory. Check it with the engine first.
+
+### Reliable
+- Works offline after the first visit.
+- Damaged saved data does not break the app: it still opens. Tested with three kinds of damage.
+- If the engine fails to load, puzzles and hints still work. Tested with the engine blocked.
+- **Weak spot, iPhone:** Safari can delete a website's saved data after seven days of Safari use without a visit to the site. Someone who comes back after two weeks could lose their rating. Apps added to the Home Screen are not affected. Fix this before building "Is chess for me?", which needs weeks of history.
+
+## Design system
+
+Apple-like: white space, one accent colour, no decoration. The board is the hero. If a screen needs explaining, remove something first.
+
+### Colour
+
+Use the names, never the raw values. They live at the top of `style.css`.
+
+| Name | Use | Light | Dark |
+|---|---|---|---|
+| `--bg` | Page | #ffffff | #000000 |
+| `--ink` | Main text | #1d1d1f | #f5f5f7 |
+| `--soft` | Secondary text | #5a5a60 | #b2b2b8 |
+| `--fill` | Cards, quiet buttons | #f5f5f7 | #1c1c1e |
+| `--line` | Thin dividers | #e3e3e8 | #303034 |
+| `--go` | Main button, progress | #2f6b43 | #83c795 |
+| `--gon` | Text on the main button | #ffffff | #0b1a10 |
+| `--tint` | Links, active tab | #2f6b43 | #83c795 |
+| `--lt`, `--dk` | Board squares | #eceee0, #6f9a72 | #c9cfbd, #54785a |
+| `--hi` | Last move | #f3cf4a | #e8c23c |
+| `--arrow` | Best-move arrow | #e07a1f | #f0923c |
+| `--good`, `--bad` | Right, missed | #1f7541, #b3372a | #7ed29b, #ff9a8a |
+
+Every text colour has a contrast of at least 5.7 to 1 on the page (4.5 is the accepted minimum). The main button has 6.4 in light and 9.0 in dark.
+
+### Type
+
+The phone's own font: San Francisco on Apple, Inter, Segoe UI or Roboto elsewhere. No font downloads.
+
+| Text | Size | Weight |
+|---|---|---|
+| Big number on Path | 64px | 600 |
+| Page title | 34 to 52px, by screen | 600 |
+| Task on Home ("Find the best move.") | 26px phone, 34px desktop | 600 |
+| Body | 17px | 400 |
+| Secondary | 14 to 15px | 400 |
+| Tabs | small, under an icon | 500 |
+
+Headings never leave one lonely word on the last line. The task stays on one line and shrinks to fit.
+
+### Layout
+- 20px at the sides on phones, more if the screen has a notch. Title, board and button share that edge.
+- Phones: title, board, text, button at the bottom, then four tabs.
+- Desktop and tablets on their side: board left, text and button right, menu in the top bar.
+- Text blocks stop at 62 characters wide.
+
+### Parts
+- **Main button:** green, fully rounded, 50px high (44px on short phones). One per screen. Says what happens.
+- **Quiet button:** grey, for Skip and Hint.
+- **Tap targets:** at least 44px high. Two still miss this: the sound switch in Settings (32px) and "Pick a topic yourself" on Path (42px).
+- **Cards:** grey fill, 20px corners, no border, no shadow.
+- **Board:** 10px corners. The mover's side is at the bottom. The last move is yellow.
+- **Icons:** thin outlines, one line weight, drawn in the code.
+- **Theme:** one icon, one tap: dark, light, system.
+
+### Motion
+- Only when it means something: a soft glow on a right answer, the rating change rising beside the number, the progress line filling. Nothing slides or fades between positions.
+- Turned off for people who ask their phone for less motion.
+
+### Words
+- Short, warm, plain. Say what to do, then what you get.
+- "Tricky one", not "Wrong". "Your puzzle rating", not "Your level is".
+- Moves carry their number: 12. Nf3, 12… Nc6.
+
+### Logo and banner
+- A cream pawn (#eceee0) in front of a lighter green queen (#4f8a62), on green (#2f6b43).
+- Banner 1200x630: logo left, words right. "Free chess training", "Foresight Chess", "Just a game, or something more?"
+
+## How it is built
+
+Plain HTML, CSS and JavaScript modules. No framework, no build step. Vercel serves the files as they are: framework "Other", empty build command. A push to `main` goes live.
+
+| File | What it does |
+|---|---|
+| `index.html` | Page shell, icon and link preview tags, and a small script that decides what to show before the app loads |
+| `app.js` | All screens, routing by `#hash`, choosing the next position, rating, saving |
+| `board.js` | The SVG board: tap, drag, arrows, flipping |
+| `engine.js`, `engine/` | Stockfish 19 lite in a web worker |
+| `path.js` | The levels, the names of ideas, and the choose-your-openings tree |
+| `content.js`, `openings.js`, `daily.js` | Openings, endings, plans and today's positions |
+| `data/` | Puzzles, champions' moves, title games and lessons |
+| `voice.js`, `moves.mp3` | Moves spoken aloud from recorded clips |
+| `theme.js`, `style.css` | Light and dark, and every screen size |
+| `sw.js` | Offline use |
+| `vercel.json` | Security headers |
+
+### Content
+
+5,051 puzzles rated 600 to 3184. 401 positions for "today". 20 openings in depth and 47 short ones. 23 endings. 223 moments and 23 full games from title matches, 1892 to 2026.
+
+### How the next position is picked
+
+`home()` calls `choose()`, then `deal()`, and `settle()` shows the result.
+
+- First ten: puzzles across all six skills (tactics, checkmates, attack, defence, endings, calculation), each close to the current rating.
+- After that: today's position first, then a repeating mix of puzzles, champions' moves, title-match moments, the player's own openings and endings. Missed ones come back after 1, 3, 7, 16, 35 and 80 days.
+- The following position is prepared while the current result is on screen (`prep()`), so there is no wait.
+
+### Saving
+
+- Public site: only in the visitor's browser, `localStorage` key `kyun-v1` ("Kyun" was the first name). Never rename the key: everyone would lose their progress.
+- Inside Claude: in the account database, merged item by item, newest wins. The browser keeps a small copy so the app opens at once. A new start must never overwrite saved progress.
+
+## Decisions, and why
+
+| Decision | Why |
+|---|---|
+| Lite engine, not the full one | About 1.8 MB against about 94 MB. On 60 title-match positions the lite engine lost only 0.2 to 0.3% on average compared with full Stockfish. A phone can load it |
+| One rating, not six | One number is easy to follow. The six skills still choose what comes next |
+| No sign-up | Anything before the first puzzle loses people |
+| Name: Foresight Chess | Foresight is seeing what is coming, the main skill in chess. "Chess" makes it clear to everyone |
+| Logo: a pawn in front of a queen | What you are, and what you could become |
+| Line: "Just a game, or something more?" | It is the question the app answers |
+
+## Before every release
+
+1. Raise the cache version in `sw.js` (`const V`). Without this, offline visitors can get a mix of old and new files.
+2. Play as a new visitor: landing, ten puzzles, the answer, then two more.
+3. Play as a returning visitor: the rating is still there and a position shows at once.
+4. Check 320x568, 375x553, 393x753, 844x390 and a desktop size, in light and dark: no scroll on Home, nothing cut off, no console errors.
+5. Copy changed app files to the Claude copy. Leave its `index.html` head alone, it is different. Never clear its database.
+6. Show Pritesh, and ask before pushing.
+7. Add one dated line to `LOG.md`: what changed, what was checked, what was not.
+
+## Traps
+
+- Icon and preview addresses are full `https://foresight-chess.vercel.app` links. If the address changes, change them all in `index.html`. On a local copy the browser blocks these images; that is expected.
+- `sw.js` must not store `og.png`.
+- Pinch zoom is blocked with `touch-action: pan-x pan-y` on every element, because iPhones ignore the viewport setting. The board uses its own setting so pieces can be dragged.
+- Never name a property `then` on an object returned from an async function. The browser treats it as a promise and the app hangs.
+
+## Not proven yet
+
+- Whether people come back on their own the next day. This matters most.
+- A full test on a real iPhone and a real Android phone, including the voice.
+
+## Next
+
+1. Fix what comes out of testing on real phones.
+2. Protect saved progress on iPhone: ask people to add the app to the Home Screen at the right moment, and offer a way to back up or restore.
+3. Small fixes: the two small tap targets, and Settings still says "Your level" instead of "Your puzzle rating".
+4. "Is chess for me?": an honest answer after 2 to 3 weeks, based on how someone actually plays, with one next step: keep it fun, or a first book and coach.
+5. A short "why" after each position. Today's explanations are thin.
