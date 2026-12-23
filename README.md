@@ -1,20 +1,21 @@
 # Foresight
 
-Free chess training for people who have played for years and want to know how good they can get.
+How strong are you at chess, really? Find the best move in ten positions, and you'll know. After that, every position is picked for you. Free, no ads.
+
+For people who already play, and wonder how far they could go.
 
 By Pritesh Vijay Kabra.
 
 ## What it does
 
-- **Seven short sessions.** One clear next step each time, from reading a title game to reviewing your own
-- **Lesson library.** Foundations, openings, tactics, checkmates, attack, strategy, endings, thinking and master games
-- **67 opening courses.** 20 in depth and 47 short lessons, each with challenges
-- **Championship matches.** 23 title games from 1892 to 2026 to read, play by ear and call from memory
-- **Play like a champion.** Find the moves the world champions found
-- **A level for every puzzle topic.** Practise one and watch it move. What you miss comes back
-- **Warm-up and review.** Five minutes before you play, and your mistakes after
+- **Opens on a position.** No lessons to choose. You play a move, then see what the idea was called
+- **One number.** Your puzzle strength moves as you play, up to 3000. It is not a game rating
+- **A mix that fits you.** Puzzles, champions' moves, positions from your own openings, endings against the engine, and the ones you missed
+- **Path.** Where you are, your weakest skill, and one button to work on it
+- **Games.** Warm up before you play, then paste your game and fix the moves that cost you
+- **Practice by topic.** Six skills, 20 openings in depth and 47 short ones, strategy, endings, and 23 title games from 1892 to 2026
 
-Every move is numbered and spoken aloud, for both sides. Works offline once opened.
+Moves are numbered and can be spoken aloud, for both sides. Works offline once opened.
 
 ## How it is built
 
@@ -28,7 +29,7 @@ Import this repository, choose the framework "Other", leave the build command em
 
 - Engine: Stockfish 19 lite, packaged as [Stockfish.js](https://github.com/nmrugg/stockfish.js), GPLv3. Licence text is in `engine/`.
 - Rules: [chess.js](https://github.com/jhlywa/chess.js), BSD 2-Clause.
-- Lesson positions: moves from World Championship and champions’ games, checked with Stockfish 18.
+- Champions’ positions: from World Championship and other master games, checked with Stockfish 18.
 - Voice: recorded with [Kokoro](https://github.com/hexgrad/kokoro), Apache 2.0.
 - Puzzles: [Lichess open database](https://database.lichess.org), CC0.
 - Pieces: Colin M.L. Burnett, CC BY-SA 3.0.

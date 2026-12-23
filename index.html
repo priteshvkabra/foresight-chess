@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Foresight</title>
-<meta name="claude:search" content="Free chess training for people who have played for years and want to know how good they can get. Seven short guided sessions, a lesson library with openings, tactics, checkmates, attack, strategy, endings and thinking, championship games from 1892 to 2026 to read, hear and call, play like a champion, a level for every topic, a five minute warm-up and a review of your own games. Moves are numbered and spoken aloud for both sides. Quiet look with a green board.">
+<meta name="claude:search" content="Free chess training that opens on a real position with your move. No lessons to pick: play, and the next position fits you, from puzzles, championship games, your own openings and endings against the engine. A number shows your puzzle strength and climbs towards 3000. Review your own games and warm up before you play. Moves are numbered and spoken aloud. Quiet look with a green board.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes">
@@ -11,10 +11,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<meta name="description" content="You’ve played chess for years. See how good you can get. Seven short sessions, real championship games, every topic. Free, no ads.">
+<meta name="description" content="Find the best move in ten positions and see how strong you are. Then every next one is picked for you. Free, no ads.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Foresight: see how good you can get at chess">
-<meta property="og:description" content="Seven short sessions with real championship games. Then openings, tactics, strategy and endings. Free, no ads.">
+<meta property="og:title" content="Foresight: how strong are you at chess, really?">
+<meta property="og:description" content="Find the best move in ten positions, and you’ll know. Free, no ads.">
 <meta property="og:url" content="https://chess-foresight.vercel.app/">
 <meta property="og:image" content="https://chess-foresight.vercel.app/banner.png">
 <meta property="og:image:width" content="1200">
@@ -25,8 +25,9 @@
 <link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
 </head><body>
-<div class="bar0"><header><a id="bk" href="#home" aria-label="Back">‹ Back</a><span id="tl"><button id="eye"></button><button id="flp" aria-label="Flip the board" title="Flip the board"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15M8 4L4.5 7.5M8 4l3.5 3.5M16 20V5M16 20l-3.5-3.5M16 20l3.5-3.5"/></svg></button><button id="snd"></button></span><a class="logo" href="#home">Foresight</a><nav><a href="#home">Home</a><a href="#lessons">Train</a><a href="#progress">Progress</a><a href="#about">Settings</a></nav></header></div>
-<main id="app"><section class="home"><p class="soft">Setting up the board.</p></section></main>
+<div class="bar0"><header><a id="bk" href="#home" aria-label="Back" title="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.500L7.500 12l7.500 7.500"/></svg></a><span id="tl"><button id="eye"></button><button id="flp" aria-label="Flip the board" title="Flip the board"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15M8 4L4.5 7.5M8 4l3.5 3.5M16 20V5M16 20l-3.5-3.5M16 20l3.5-3.5"/></svg></button><button id="snd"></button></span><a class="logo" href="#home">Foresight</a><a id="rt" href="#path" aria-label="Your level"></a><nav><a href="#home">Home</a><a href="#path">Path</a><a href="#games">Games</a><a href="#about">Settings</a></nav></header><div id="ln" aria-hidden="true"></div></div>
+<main id="app"></main>
+<nav class="tabs"><a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Home</a><a href="#path"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4.5v-5H13v-5h4.500V5H21"/></svg>Path</a><a href="#games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20.5h8M9 17.500h6l-.8-6.500H9.800zM8.500 11h7"/><circle cx="12" cy="7" r="3"/></svg>Games</a><a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h9M17.500 7.500H20M4 16.500h2.500M11 16.500h9"/><circle cx="15.250" cy="7.500" r="2.250"/><circle cx="8.750" cy="16.500" r="2.250"/></svg>Settings</a></nav>
 <script type="module" src="app.js"></script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
 </body></html>
