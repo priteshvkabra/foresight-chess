@@ -231,3 +231,6 @@ header{padding-block:calc(4px + env(safe-area-inset-top,0px)) 4px!important;min-
 /* the bar shows only when there is an end: the first ten, or a set of five. Otherwise a plain hairline */
 .live #ln.rest{background:linear-gradient(var(--line),var(--line)) 0 0/100% 1px no-repeat}
 .line{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:54px;padding:0;background:none!important;border-radius:0;text-align:left}.line .ico1{display:flex;align-items:center;gap:9px;color:var(--soft)}.line.warn{color:var(--bad)}.sure{display:grid;gap:8px;padding:18px 0}.sure .row{margin-top:8px}.sure button{flex:1;background:var(--bg)}.setts{gap:18px!important}.setts ol.today a{min-height:54px!important;padding-block:0!important}
+/* lesson screens carry three tools: the name stays, the logo steps aside on phones */
+@media(max-width:640px){body.inplay:not(.live):not(.still) .logo::before{display:none}body.inplay:not(.live) #tl{margin-right:-12px;gap:0}}
+@media(max-width:374px){body.inplay:not(.live):not(.still) .logo{font-size:17px!important}body.inplay:not(.live) #tl button{width:40px}}
