@@ -30,3 +30,4 @@
 - 2026-12-23 (foresight-25): Pick a lost game straight from Chess.com.
   - **Pick a game you lost.** Type your Chess.com username once and see your last ten lost games, without bullet and very short ones. Tap one, and its mistakes come up. Free, no password. Chess.com is asked only when you do this, by your own browser, one request at a time. New games can take up to 12 hours to show there, so pasting stays, on its own screen with the steps beside it.
   - **Board.** A cooler green. The old one was too close to Chess.com's.
+  - **Champions.** Each one now says which World Champion they were, and when: "16th World Champion, 2013 to 2023".

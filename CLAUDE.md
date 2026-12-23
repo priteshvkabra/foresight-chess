@@ -56,6 +56,7 @@ How to work with Pritesh:
 - No unnecessary scroll on any screen size. Nothing moves or jumps between positions.
 - On phones: main button at the bottom, 20px side margins, one shared edge for title, board and button.
 - Top bar the same on every screen. Back arrow beside the name, except on the four main tabs.
+- All text must be fully visible: nothing cut off, nothing covered by something beside it, hints inside text boxes included. A text box gets its own line, never a button beside it. The first username box failed this.
 - Simple words. No em dashes. Say "puzzle rating", and never claim it is a game rating.
 - Free for everyone: no server, no keys, no paid service.
 
