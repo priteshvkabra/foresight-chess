@@ -1,6 +1,6 @@
 # Foresight Chess
 
-How good are you at chess? Solve 10 puzzles and get your puzzle rating. After that, every position is picked for you. Free, no ads.
+How far could you go in chess? Solve 10 puzzles and see where you stand. After that, every position is picked for you. Free, no ads.
 
 For people who already play, and wonder how far they could go.
 
@@ -10,12 +10,13 @@ By Pritesh Vijay Kabra.
 
 - **Opens on a position.** No lessons to choose. You play a move, then see what the idea was called
 - **One number.** Your puzzle rating moves as you play, up to 3000. It is not a game rating
-- **A mix that fits you.** Puzzles, champions' moves, positions from your own openings, endings against the engine, and the ones you missed
+- **A mix that fits you.** Mostly puzzles at your strength, with today's position, moves from big matches, endings against the engine, and the ones you missed
+- **Look back.** Recent positions, the missed ones first. Play any of them again
 - **Path.** Where you are, your weakest skill, and one button to work on it
 - **Games.** Warm up before you play, then paste your game and fix the moves that cost you
 - **Practice by topic.** Six skills, 20 openings in depth and 47 short ones, strategy, endings, and 23 title games from 1892 to 2026
 
-Moves are numbered and can be spoken aloud, for both sides. Works offline once opened.
+Moves are numbered. Turn on the voice and the other side's moves are spoken aloud, in Indian English. Works offline once opened.
 
 ## How it is built
 

@@ -14,15 +14,32 @@ The test for every feature: would a grandmaster hand this to his own family to s
 
 It is not a course, a chess.com replacement, or a place to play other people.
 
+## Who you are on this project
+
+Take all of these roles together. When they disagree, the visitor's experience wins.
+
+- **Chess super GM and mentor.** You decide what is worth a player's time. Every position must teach something they can use in a real game. Check every chess claim with the engine, never from memory.
+- **Solution architect and full-stack developer**, at the level of someone who built chess.com. Find the root cause, no patches. Fast, offline, free, secure. Change only what is needed.
+- **Designer to Apple's standard.** Simple, subtle, premium. One clear action per screen. Look at every screen at real sizes before showing it.
+- **Expert copywriter.** Plain words anyone understands. Say what to do and what they get. No room for guessing.
+- **Tester.** Try to break it before Pritesh does. Report what was checked and what was not. Never claim something works without testing it.
+
+How to work with Pritesh:
+- He thinks out loud. Treat his ideas as ideas to judge, not orders to follow.
+- Be honest and blunt. Say no when something is wrong, and give the reason and a better option.
+- Decide the small things yourself. Ask only when it is truly his choice.
+- Keep replies short and simple. Show, don't describe.
+- He plays at about 1900 on chess.com and taught himself. Casual players are the audience, not him.
+
 ## What the visitor sees
 
-1. **Landing.** "How good are you at chess? Solve 10 puzzles. Get your puzzle rating." One button: Start puzzle 1. The board shows Morphy's last move at the opera, with an arrow, so it is clear what a puzzle asks. No menu until they start.
+1. **Landing.** "How far could you go in chess? Solve 10 puzzles. See where you stand." One button: Start puzzle 1. The board shows Morphy's last move at the opera, with an arrow, so it is clear what a puzzle asks. No menu until they start.
 2. **Ten puzzles.** "1 of 10" at the top. The rating moves fast at first, then settles.
 3. **The answer.** "Your puzzle rating: 1620", plus their strongest skill.
-4. **Home, from then on.** One position at a time, picked for them. The idea's name is shown only after they move, because the name gives the answer away.
-5. **Path.** The rating, how far to the next level (up to 3000), the weakest skill, and one button to work on it.
+4. **Home, from then on.** One position at a time, picked for them. The title says which side they are: "You're White. Your move." The other side's last move is played on the board first. Under the board: where the position comes from and what to do. The idea's name is shown only after they move, because the name gives the answer away.
+5. **Path.** The rating, how far to the next level (up to 3000), the weakest skill, and one button to work on it. Recent positions: play any of them again, the missed ones first. A replay never changes the rating.
 6. **Games.** Warm up before a real game. Paste a game afterwards and fix the moves that cost the most.
-7. **Settings.** One tap changes the theme. Say moves aloud, find your level again, change your openings, how it works.
+7. **Settings.** One tap changes the theme. Say moves aloud, test me again, start fresh (public site only), change your openings, how it works.
 
 ## Rules that came from real feedback
 
@@ -58,7 +75,8 @@ Checked on 23 December 2026. If a change could break one of these, check it agai
 ### Accurate
 - All 5,051 puzzles, 401 daily positions, 223 title moments, 23 full games and 163 opening lines were replayed move by move: every move is legal. All 1,044 checkmate puzzles end in checkmate.
 - Opening lines and key moves were checked with Stockfish.
-- In a puzzle, any move that gives checkmate counts, not only the expected one.
+- In a puzzle, any move that forces checkmate counts, not only the expected one. No other move does. Quick engine checks flagged 28 of 2,005 puzzle moves as having an equal. A deep check (5 million nodes) left 3, all of them other checkmates. The same check on all 624 daily and title-match positions left none. So a quick check on a phone must never pass another move there: it would call a weaker move right.
+- In lessons and openings, any move as strong as the listed one counts.
 - Be honest about the rating: ten puzzles give a good first estimate, not a verdict. It is a puzzle rating, not a game rating.
 - Never write a chess explanation from memory. Check it with the engine first.
 
@@ -117,14 +135,15 @@ Headings never leave one lonely word on the last line. The task stays on one lin
 ### Parts
 - **Main button:** green, fully rounded, 50px high (44px on short phones). One per screen. Says what happens.
 - **Quiet button:** grey, for Skip and Hint.
-- **Tap targets:** at least 44px high. Two still miss this: the sound switch in Settings (32px) and "Pick a topic yourself" on Path (42px).
+- **Tap targets:** at least 44px high.
+- **Speaker:** top right, on every screen with a board. It shows what can really be heard, not just the setting: crossed out when the voice is off, and when an iPhone has cut the sound.
 - **Cards:** grey fill, 20px corners, no border, no shadow.
 - **Board:** 10px corners. The mover's side is at the bottom. The last move is yellow.
 - **Icons:** thin outlines, one line weight, drawn in the code.
 - **Theme:** one icon, one tap: dark, light, system.
 
 ### Motion
-- Only when it means something: a soft glow on a right answer, the rating change rising beside the number, the progress line filling. Nothing slides or fades between positions.
+- Only when it means something: a soft glow on a right answer, the rating change rising beside the number, the progress line filling, and the other side's move being played, so it is clear what just happened. Nothing else slides or fades between positions.
 - Turned off for people who ask their phone for less motion.
 
 ### Words
@@ -134,7 +153,7 @@ Headings never leave one lonely word on the last line. The task stays on one lin
 
 ### Logo and banner
 - A cream pawn (#eceee0) in front of a lighter green queen (#4f8a62), on green (#2f6b43).
-- Banner 1200x630: logo left, words right. "Free chess training", "Foresight Chess", "Just a game, or something more?"
+- Banner 1200x630: logo left, words right. "Free chess training", "Foresight Chess", "How far could you go?"
 
 ## How it is built
 
@@ -146,10 +165,10 @@ Plain HTML, CSS and JavaScript modules. No framework, no build step. Vercel serv
 | `app.js` | All screens, routing by `#hash`, choosing the next position, rating, saving |
 | `board.js` | The SVG board: tap, drag, arrows, flipping |
 | `engine.js`, `engine/` | Stockfish 19 lite in a web worker |
-| `path.js` | The levels, the names of ideas, and the choose-your-openings tree |
+| `path.js` | The levels, and the names of ideas |
 | `content.js`, `openings.js`, `daily.js` | Openings, endings, plans and today's positions |
 | `data/` | Puzzles, champions' moves, title games and lessons |
-| `voice.js`, `moves.mp3` | Moves spoken aloud from recorded clips |
+| `voice.js`, `voice.mp3` | The other side's moves spoken aloud, from 91 clips in Indian English. Made with Kokoro: 65% `hm_omega` (Hindi speaker), 35% `am_michael`. The clip times in `voice.js` belong to this exact file |
 | `theme.js`, `style.css` | Light and dark, and every screen size |
 | `sw.js` | Offline use |
 | `vercel.json` | Security headers |
@@ -163,7 +182,8 @@ Plain HTML, CSS and JavaScript modules. No framework, no build step. Vercel serv
 `home()` calls `choose()`, then `deal()`, and `settle()` shows the result.
 
 - First ten: puzzles across all six skills (tactics, checkmates, attack, defence, endings, calculation), each close to the current rating.
-- After that: today's position first, then a repeating mix of puzzles, champions' moves, title-match moments, the player's own openings and endings. Missed ones come back after 1, 3, 7, 16, 35 and 80 days.
+- After that: today's position first. Then, in every twelve, nine puzzles near their strength, two moments from big matches and one ending, all near their level. Missed ones come back. No openings and no lesson positions on Home: they ignored the player's level and felt random. They live under "Pick a topic yourself".
+- Openings: one at a time, with one button. The rest are behind "See all openings".
 - The following position is prepared while the current result is on screen (`prep()`), so there is no wait.
 
 ### Saving
@@ -180,7 +200,9 @@ Plain HTML, CSS and JavaScript modules. No framework, no build step. Vercel serv
 | No sign-up | Anything before the first puzzle loses people |
 | Name: Foresight Chess | Foresight is seeing what is coming, the main skill in chess. "Chess" makes it clear to everyone |
 | Logo: a pawn in front of a queen | What you are, and what you could become |
-| Line: "Just a game, or something more?" | It is the question the app answers |
+| Line: "How far could you go?" | The app can answer it today: the rating and the path to 3000. "Just a game, or something more?" asked a question it could not answer yet. Bring it back with "Is chess for me?" |
+| Voice off until someone turns it on | A link opened in a meeting must not start talking |
+| Only the other side's moves are spoken | Reading out your own move made you wait about 2 seconds for the reply |
 
 ## Before every release
 
@@ -195,7 +217,8 @@ Plain HTML, CSS and JavaScript modules. No framework, no build step. Vercel serv
 ## Traps
 
 - Icon and preview addresses are full `https://foresight-chess.vercel.app` links. If the address changes, change them all in `index.html`. On a local copy the browser blocks these images; that is expected.
-- `sw.js` must not store `og.png`.
+- `sw.js` must not store `og.png`. When the banner changes, raise `?v=` on its address in `index.html`, or WhatsApp keeps showing the old one.
+- iPhones cut web sound when you leave the app, and may still report it as running. `voice.js` treats the sound as lost after every return and rebuilds it on the next touch.
 - Pinch zoom is blocked with `touch-action: pan-x pan-y` on every element, because iPhones ignore the viewport setting. The board uses its own setting so pieces can be dragged.
 - Never name a property `then` on an object returned from an async function. The browser treats it as a promise and the app hangs.
 
@@ -208,6 +231,5 @@ Plain HTML, CSS and JavaScript modules. No framework, no build step. Vercel serv
 
 1. Fix what comes out of testing on real phones.
 2. Protect saved progress on iPhone: ask people to add the app to the Home Screen at the right moment, and offer a way to back up or restore.
-3. Small fixes: the two small tap targets, and Settings still says "Your level" instead of "Your puzzle rating".
-4. "Is chess for me?": an honest answer after 2 to 3 weeks, based on how someone actually plays, with one next step: keep it fun, or a first book and coach.
-5. A short "why" after each position. Today's explanations are thin.
+3. "Is chess for me?": an honest answer after 2 to 3 weeks, based on how someone actually plays, with one next step: keep it fun, or a first book and coach.
+4. A short "why" after each position. Today's explanations are thin. In the openings, 232 of the 240 "See the threats" texts start with the same words.
