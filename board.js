@@ -12,7 +12,7 @@ export class Board{
  xy(s){let x=F.indexOf(s[0]),y=8-s[1];return this.side==='w'?[x*S,y*S]:[(7-x)*S,(7-y)*S]}
  at(e){const r=this.el.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*8),y=Math.floor((e.clientY-r.top)/r.height*8);if(x<0||y<0||x>7||y>7)return null;return this.side==='w'?F[x]+(8-y):F[7-x]+(y+1)}
  grid(){let h='';for(let y=0;y<8;y++)for(let x=0;x<8;x++){const d=(x+y)%2,f=this.side==='w'?F[x]:F[7-x],r=this.side==='w'?8-y:y+1;h+=`<rect class="${d?'dk':'lt'}" x="${x*S}" y="${y*S}" width="45" height="45"/>`;if(this.coords){if(y===7)h+=`<text class="${d?'cd':'cl'}" x="${x*S+38}" y="357">${f}</text>`;if(!x)h+=`<text class="${d?'cd':'cl'}" x="3" y="${y*S+10}">${r}</text>`}}this.q.innerHTML=h}
- flip(side){this.side=side||(this.side==='w'?'b':'w');this.grid();this.place();this.marks(this.last||[]);this.arrow()}
+ flip(side){this.side=side||(this.side==='w'?'b':'w');this.el.dataset.side=this.side;this.grid();this.place();this.marks(this.last||[]);this.arrow()}
  set(fen){const n={};fen.split(' ')[0].split('/').forEach((r,i)=>{let x=0;for(const c of r)if(c>0)x+=+c;else n[F[x++]+(8-i)]=c});
   const old=new Map(this.els),next=new Map(),free=[];
   for(const[s,e]of old)if(n[s]===e.c)next.set(s,e);else free.push(e);

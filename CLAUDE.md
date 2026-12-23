@@ -37,6 +37,7 @@ How to work with Pritesh:
 2. **Ten puzzles.** "1 of 10" at the top. The rating moves fast at first, then settles.
 3. **The answer.** "Your puzzle rating: 1420". No strongest skill: ten puzzles are too few to say it honestly.
 4. **Home, from then on.** One position at a time, picked for them. A label says whose move it is: "Black to move" on black, "White to move" on white, with that side's king. The other side's last move is played on the board first, so no text describes it. Under the board: only where a special position comes from. The idea's name is shown only after they move, because the name gives the answer away.
+   **Why was I wrong?** A move that is not the best stays on the board. The bar beside it drops, one or two sentences say what it cost, and the arrow is their best reply. Play it, or anything else, for as long as you like, then "Try again". After every answer the board stays open the same way. It works the same on every screen that judges a move.
 5. **Path.** The rating, how far to the next level (up to 3000), then the six skills as bars, strongest first: how many of your last ten of each you got right first time. The weakest is last, bold and orange, and the one button practises it. The bars replaced a ladder of levels (3000, 2200, 2000) that said very little. Before the first ten puzzles: "Find my puzzle rating". Recent positions: play any of them again, the missed ones first. A replay never changes the rating.
 6. **Games.** Before you play: warm up (three quick puzzles, then "Last minute tips"), or go straight to Chess.com. After you play: pick a lost game with a Chess.com username (`#pick`, public site only), or paste one (`#paste`, with the steps to copy it, this device first), and fix the moves that cost the most. A game left halfway can be picked up again.
    **Championship matches** (under Path, Pick a topic): "Read or listen" can play and speak a whole game by itself. "Play by ear" is the whole game too: the first 10 moves, then "Play on" or "Stop here", and it remembers where you stopped. Lists and titles give full names (`FULL`), labels beside a board only last names.
@@ -152,6 +153,8 @@ Headings never leave one lonely word on the last line. The task stays on one lin
 ### Parts
 - **Main button:** green, fully rounded, 50px high (44px on short phones). One per screen. Says what happens.
 - **Quiet button:** grey, for Skip and Hint.
+- **The bar** (`bar()`): upright, in the empty margin left of the board, so it takes no room. White's share is white and starts on White's side. Never before the first move: a full bar tells you there is something to find. No numbers like +2.3, only words: equal, slightly better, better, winning, checkmates in 3 moves.
+- **‹ and ›** (`explore()`): along the best line, and past its end › plays the engine's best move. The arrow is always the move › would play. Going back onto the line brings the first text back.
 - **Tap targets:** at least 44px high.
 - **Speaker:** top right, on every screen with a board. It shows what can really be heard, not just the setting: crossed out when the sound is off, and when an iPhone has cut it.
 - **Turn label:** on every board where you play a side, and the only place that says which side you are. Word, colour and king say the same thing. Two sizes: "Black to move" as the title when the task is to find the move, and a small "Black" at the top right when the title says something else. `ask()` puts it there, so a new screen gets it by itself; `goalOr()` turns "Find the move for White." into the big label, so no screen says it twice. Check all boards after any change to a title: exactly one label where you play a side. Not on screens where you play both sides. Tried and dropped: "You're White. Your move." (too much to read) and a king in a round chip (nobody knew what it meant).
@@ -234,6 +237,14 @@ Plain HTML, CSS and JavaScript modules. No framework, no build step. Vercel serv
 - Public site: only in the visitor's browser, `localStorage` key `kyun-v1` ("Kyun" was the first name). Never rename the key: everyone would lose their progress.
 - Inside Claude: in the account database, merged item by item, newest wins. The browser keeps a small copy so the app opens at once. A new start must never overwrite saved progress.
 
+### Judging a move
+
+- `read()` is the only place that reads a position, 0.6 seconds each, and remembers it. `latest()` skips positions nobody is looking at any more.
+- The best move is judged by where its whole line ends (`endOf`), not by a short look at the start. That is why the bar stays level along a best line: it should.
+- `cost()` writes the sentence. "Black wins a rook" is said only when the piece is lost right away and nothing can be taken back, and not after a capture. Checked on 420 wrong moves with full Stockfish: 91 such claims, none wrong. "White was winning, now the position is equal" was off by more than one step in 4 of 420. With longer lines one claim was wrong, so it looks at three half moves only.
+- If the engine does not load: no bar, and a wrong move goes back by itself, as before.
+- Lesson screens: `hold()` keeps the space above the board, `snug()` makes the text fit below it.
+
 ## Decisions, and why
 
 | Decision | Why |
@@ -242,6 +253,7 @@ Plain HTML, CSS and JavaScript modules. No framework, no build step. Vercel serv
 | One rating, not six | One number is easy to follow. The six skills still choose what comes next, and are shown as "2 of your last 10". A second rating ("Attack has the most room, at 1380", beside 1887) confused Pritesh, and it was wrong: it came from one or two early puzzles and never moved with the main rating. The last bar and the button must always be the same skill |
 | Strict scale, 200 below Lichess | Pritesh wants a rating here to be harder to earn than elsewhere. 400 was too much: a 1900 player would read 1500, and 3000 would be out of reach. A floor of 1600 was turned down: someone at 1200 would solve about 1 in 10, and it would change nothing for strong players |
 | No sign-up | Anything before the first puzzle loses people |
+| No bar before the first move | Pritesh asked for a bar while solving. Shown from the start it gives the puzzle away, so it comes with the first move and stays |
 | Name: Foresight Chess | Foresight is seeing what is coming, the main skill in chess. "Chess" makes it clear to everyone |
 | Logo: a pawn in front of a queen | What you are, and what you could become |
 | Line: "How far could you go?" | The app can answer it today: the rating and the path to 3000. "Just a game, or something more?" asked a question it could not answer yet. Bring it back with "Is chess for me?" |
