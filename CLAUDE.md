@@ -41,11 +41,11 @@ How to work with Pritesh:
    **The same on every position:** Skip and Hint before you move, ‹ › Try again and Next after. Puzzles, big matches, Picture the move and endings on Home, every set of lesson positions, and your own mistakes. An ending lesson has only Hint: there is nothing to skip to. A skipped position counts as nothing. Pritesh noticed at once that one position offered things another did not. Nothing moves on by itself: a right answer used to jump ahead after a second, and hid the bar.
    **Everything on Home is near your level**, today's position too (`DEEP`), and Picture the move starts with one to four moves by level.
 5. **Path.** The rating, how far to the next level (up to 3000), then the six skills as bars, strongest first: how many of your last ten of each you got right first time. The weakest is last, bold and orange, and the one button practises it. The bars replaced a ladder of levels (3000, 2200, 2000) that said very little. Before the first ten puzzles: "Find my puzzle rating". Recent positions: play any of them again, the missed ones first. A replay never changes the rating.
-6. **Games.** Play: warm up (three quick puzzles, then "Last minute tips"), play Stockfish, or go to Chess.com.
+6. **Games.** Two groups. Play: warm up (three quick puzzles, then "Last minute tips"), play Stockfish, or go to Chess.com. Learn from games: championship matches, a game you lost, your mistakes.
    **Play Stockfish** (`stockfish()`) replaced a sample game: your own moves teach more. No clock. The bar is on, and one small icon beside the White or Black label hides or shows it, like the theme icon: filled is on, outline is off. The choice is remembered. It starts at the exact number shown on Path, 300 less for Easier and 300 more for Harder, and moves 100 after every win or loss. Below 1320, which is as weak as Stockfish goes, it sometimes picks the best of only four moves. In 80 test games between settings, each one beat the one 300 below it. Not tested against people. The game is saved after every move. **The same row as after the game:** ‹ and › to look back, Undo (your move and the reply), and a red Resign that asks once. A win with Undo does not make Stockfish stronger. Then "Find my mistakes".
    **Your mistakes** (`mistakes()`): every move that cost you in your own games, with its board and the reason you gave. Tap one to find the better move. It replaced a chart that said "Rushed 1", which nobody could do anything with.
    Fix a game: pick a lost game with a Chess.com username (`#pick`, public site only), or paste one (`#paste`, with the steps to copy it, this device first), and fix the moves that cost the most. A game left halfway can be picked up again.
-   **Championship matches** (under Path, Pick a topic): "Read or listen" can play and speak a whole game by itself. Play a move of your own there and it stays (`mine()` in `mRead()`, through `slip()`): "The game went 4. e5", what your move does, the bar, the arrow, then "Back to the game". Only three outcomes: what it cost, "Your move is fine too.", or "stronger than Lasker's", and that only after a longer look. In 35 positions checked with full Stockfish all 9 "stronger" were right. A fourth, "a little stronger", was wrong in 2 of 5 and went. Play by ear stays strict: the task is the move you heard. The section keeps its name: "visualisation" and "notation" are trainer words. "Play by ear" is the whole game too: the first 10 moves, then "Play on" or "Stop here", and it remembers where you stopped. Lists and titles give full names (`FULL`), labels beside a board only last names.
+   **Championship matches** (first under Learn from games. They were five taps away, under Path and Pick a topic, where nobody looks for games): "Read or listen" can play and speak a whole game by itself. Play a move of your own there and it stays (`mine()` in `mRead()`, through `slip()`): "The game went 4. e5", what your move does, the bar, the arrow, then "Back to the game". Only three outcomes: what it cost, "Your move is fine too.", or "stronger than Lasker's", and that only after a longer look. In 35 positions checked with full Stockfish all 9 "stronger" were right. A fourth, "a little stronger", was wrong in 2 of 5 and went. Play by ear stays strict: the task is the move you heard. The section keeps its name: "visualisation" and "notation" are trainer words. "Play by ear" is the whole game too: the first 10 moves, then "Play on" or "Stop here", and it remembers where you stopped. Lists and titles give full names (`FULL`), labels beside a board only last names.
 7. **Settings.** Only what has no better place: appearance (one tap: light, dark, auto), how it works, about and credits, start fresh (public site only). Sound is the speaker on the board. Openings are chosen under Openings. No "test me again": the rating corrects itself with every puzzle.
 
 8. **Keep your progress.** Under Settings, and offered on an iPhone when the rating first appears or reaches a new level. On an iPhone: two taps to put the app on the Home Screen, and the rating comes along. Anywhere: a private link that brings it back.
@@ -139,22 +139,28 @@ Every text colour has a contrast of at least 5.7 to 1 on the page (4.5 is the ac
 
 The phone's own font: San Francisco on Apple, Inter, Segoe UI or Roboto elsewhere. No font downloads.
 
-| Text | Size | Weight |
-|---|---|---|
-| Big number on Path | 64px | 600 |
-| Page title | 34 to 52px, by screen | 600 |
-| Task on Home ("Find the best move.") | 26px phone, 34px desktop | 600 |
-| Body | 17px | 400 |
-| Secondary | 14 to 15px | 400 |
-| Tabs | small, under an icon | 500 |
+**Five sizes, one job each, set in one place** (the end of `style.css`). Before foresight-33 there were 38 sizes in 138 places, and the menu was 11px: Pritesh could not read it well, and no two screens agreed. Our visitors are children and grandparents too.
 
-Headings never leave one lonely word on the last line. The task stays on one line and shrinks to fit.
+| Name | Job | iPhone | Short phone (600px or less) | Computer |
+|---|---|---|---|---|
+| `--f-tab` | Menu labels | 13 | 13 | 17 |
+| `--f-s` | Second lines, labels, lines of moves | 16 | 15 | 16 |
+| `--f-b` | Everything you read or tap | 18 | 17 | 18 |
+| `--f-h` | The task, the side to move | 22 | 20 | 28 |
+| `--f-t` | Page titles | 32 | 26 | 44 |
+| `--f-n` | Your rating | 72 | 56 | 88 |
+
+- Never write a size in pixels anywhere else. Only the name, the arrows on buttons and the letters on the board have their own.
+- **When a screen gets tight, space shrinks first, then words go. Text never goes below `--f-s`.** If it still does not fit, the screen says too much: cut a line, not the size.
+- Titles are balanced over two lines. Sentences fill their line (`text-wrap: pretty`): balanced sentences broke early and left half the line empty, which looked random.
 
 ### Layout
 - 20px at the sides on phones, more if the screen has a notch. Title, board and button share that edge.
 - Phones: title, board, text, button at the bottom, then four tabs.
 - Desktop and tablets on their side: board left, text and button right, menu in the top bar.
 - Text blocks stop at 62 characters wide.
+- All lesson boards have the same size, on every screen of the same phone. Between a heading and its card: 8px. Between groups: 16 to 22px.
+- White space is part of the design. Bigger text is paid for with fewer words and rows, never with a crowded screen.
 
 ### Parts
 - **Main button:** green, fully rounded, 50px high (44px on short phones). One per screen. Says what happens.
@@ -163,10 +169,10 @@ Headings never leave one lonely word on the last line. The task stays on one lin
 - **‹ and ›** (`explore()`): along the best line, and past its end › plays the engine's best move. The arrow is always the move › would play. Going back onto the line brings the first text back.
 - **The moves box** (`sheet()`): the moves played, two to a row. It shows what was played, never an empty next row: with room for one row, that was all Pritesh saw. Swipe it, or tap a move to see that moment. During play `peek()` does it, and the green button is "Back to your move". After a game `explore()` does it. Same box and same ‹ › everywhere.
 - **Playing in your head** (`inHead()`): on every board where the pieces stay still or are hidden, the screen says "Tap two squares: where your piece is, then where it goes." and every tap gets an answer: which piece you picked, that it has left that square, or that it can't go there. The moves to picture always stay in view: the first version replaced them with the message.
-- **Counting a set:** "3 of 5" stands in the top bar, like "3 of 10" for the first ten. "Defending, 3 of 5" under the board read like a score.
+- **Counting a set:** "3 of 5" stands in the top bar, like "3 of 10" for the first ten. "Defending, 3 of 5" under the board read like a score. `nth()` does it for every set, always left of the speaker. A label beside the board never carries a count: "Play like Magnus Carlsen: 1 of 5" broke over two lines.
 - **Tap targets:** at least 44px high.
 - **Speaker:** top right, on every screen with a board. It shows what can really be heard, not just the setting: crossed out when the sound is off, and when an iPhone has cut it.
-- **Turn label:** on every board where you play a side, and the only place that says which side you are. Word, colour and king say the same thing. Two sizes: "Black to move" as the title when the task is to find the move, and a small "Black" at the top right when the title says something else. `ask()` puts it there, so a new screen gets it by itself; `goalOr()` turns "Find the move for White." into the big label, so no screen says it twice. Where you play both sides (title games), it shows only while you try your own moves, and then all the time. Check all boards after any change to a title: exactly one label where you play a side. Not on screens where you play both sides. Tried and dropped: "You're White. Your move." (too much to read) and a king in a round chip (nobody knew what it meant).
+- **Turn label:** on every board where you play a side, and the only place that says which side you are. Word, colour and king say the same thing. Two sizes: "Black to move" as the title when the task is to find the move, and a small "Black" at the top right when the title says something else. `ask()` puts it there, so a new screen gets it by itself; `goalOr()` turns "Find the move for White." into the big label, so no screen says it twice. Where you play both sides (title games), it shows only while you try your own moves, and then all the time. After an answer there is no label: it named the other side, right after you had played White. Check all boards after any change to a title: exactly one label where you play a side. Not on screens where you play both sides. Tried and dropped: "You're White. Your move." (too much to read) and a king in a round chip (nobody knew what it meant).
 - **Top bar:** the logo and the name lead. Nothing beside them is bigger. Only the speaker on the right: two more icons, discs and flip, were on some screens and not on others, so they went.
 - **Above the board:** the same height on every lesson screen (`hold()`), one line for the title.
 - **The arrow** always means the best move, or their best reply. In your own games it once pointed at your mistake.
@@ -266,7 +272,7 @@ Until foresight-31 four pieces of code ran puzzles and six ran a set of them. Ev
 - **Endings:** a move that throws the result away is caught at once (`spoils`), checked with a second, longer look, and you try again.
 - All 624 daily and title-match positions, and all 147 moves in Play like a champion, have a reason, and a line of about seven half moves (`+d12` in `data/only.json`). The last 155 reasons come from full Stockfish comparing the move with the next best one. It agreed that the listed move is best in every one.
 - If the engine does not load: no bar, and a wrong move goes back by itself, as before.
-- Lesson screens: `hold()` keeps the space above the board, `snug()` makes the text fit below it.
+- Lesson screens: `hold()` keeps the space above the board, `snug()` makes the text fit below it, on Home `tight()`. Their last resort is `fewer()`: fewer moves in the line of moves, which has five at most. ‹ and › walk the whole line.
 
 ## Decisions, and why
 
