@@ -128,3 +128,9 @@
   - A Settings address opened directly no longer keeps "Foresight Chess did not load" hidden behind it.
   - **Checked.** All 495 addresses in the app at 320x568 and 393x650: 426 boards, one place, one size, nothing cut or covered. 45 screens at six device sizes, before and after, and with a very wide font. The tests now compare screens with each other.
   - **Not checked.** Real phones.
+- 2026-12-25 (foresight-41): Play Stockfish, and a visitor count.
+  - **Play Stockfish** instead of "Play the computer", everywhere: on a phone people could think they need a computer. "A chess bot" stands beside the name where it first appears.
+  - **Visitor count** with Vercel Web Analytics, free and without cookies. It sends only names of screens, each once per visit, never the address, because a private link holds someone's progress. About says so.
+  - If an ad blocker stops the count, the app opens as always. Without this fix it could have said "Foresight Chess did not load".
+  - **Checked.** All tests in the engines of Chrome and Safari, with three new ones for the count.
+  - **Not checked.** Real phones. The count itself can only be seen working after it is switched on at Vercel and the version is live.

@@ -16,7 +16,7 @@ By Pritesh Vijay Kabra.
 - **The reason, every time.** After each puzzle: what the move does in that exact position
 - **Your progress is yours.** Saved on your device. A private link brings it back on any phone or computer
 - **32,031 puzzles.** Picked a little above your level. Only the ones near you are downloaded, and they work offline
-- **Games.** Warm up, play the computer, or fix a game you lost, with your Chess.com username or a pasted game
+- **Games.** Warm up, play Stockfish, or fix a game you lost, with your Chess.com username or a pasted game
 - **Picture the move.** Now and then a move is written and the pieces stay still. See the board in your head, then answer
 - **Practice by topic.** Six skills, 20 openings in depth and 47 short ones, strategy, endings, and 23 championship games from 1892 to 2026
 
