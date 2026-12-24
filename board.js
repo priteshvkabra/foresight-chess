@@ -29,7 +29,7 @@ export class Board{
  mine(s){return this.game&&this.game.get(s)?.color===this.game.turn()}
  down(e){const s=this.at(e);if(!s)return;if(this.onTap){this.onTap(s);return}if(!this.onMove||!this.game)return;e.preventDefault();
   if(this.sel&&this.sel!==s&&!this.mine(s)){const f=this.sel;this.pick(null);if(!this.try(f,s))this.onMiss?.(f,s);return}
-  if(this.mine(s)){this.was=this.sel===s;this.pick(s);this.held=this.frozen?null:this.els.get(s);this.from=s;this.el.setPointerCapture(e.pointerId)}else{this.pick(null);this.onMiss?.(s)}}
+  if(this.mine(s)){this.was=this.sel===s;this.pick(s);this.onPick?.(s);this.held=this.frozen?null:this.els.get(s);this.from=s;this.el.setPointerCapture(e.pointerId)}else{this.pick(null);this.onMiss?.(s)}}
  drag(e){if(!this.held||this.look===2)return;const r=this.el.getBoundingClientRect(),k=360/r.width;this.moved=true;this.el.classList.add('drag');this.held.g.classList.add('held');this.held.g.style.transform=`translate(${(e.clientX-r.left)*k-22.5}px,${(e.clientY-r.top)*k-22.5}px)`;this.p.append(this.held.g)}
  up(e){if(!this.held)return;const s=this.at(e),f=this.from;this.held=null;this.el.classList.remove('drag');if(s&&s!==f){this.pick(null);if(!this.try(f,s))this.place()}else{this.place();if(this.was)this.pick(null)}this.moved=false}
  try(from,to){const m=this.game.moves({square:from,verbose:true}).filter(m=>m.to===to);if(!m.length)return false;this.onMove(m.find(x=>!x.promotion||x.promotion==='q'));return true}

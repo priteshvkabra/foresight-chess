@@ -57,7 +57,7 @@ const MIN={z:4,p:8,c:15,w:10,g:15,o:8,e:6,m:5,v:4,r:15,x:2},kind=id=>MIN[id[0]]+
 
 // ---------- voice
 const spoken=s=>s,hears=()=>getv('snd',true);let VOX=false;const voice=()=>VOX&&hears(); // VOX: this screen is about listening, so moves are read aloud
-cfg.on=hears;cfg.lost=()=>{const e=$('#ms')||$('#pn');if(VOX&&view!=='home'&&e&&!$('#nv')){const p=document.createElement('p');p.id='nv';p.className='msg bad';p.textContent=offline()?'You are offline and the voice is not on this device yet. Connect once to hear the moves.':'The voice did not load. Go back and open this screen again.';e.after(p)}};cfg.talks=()=>VOX;cfg.loud=()=>VOX&&view!=='home';cfg.tell=()=>sound();const gap=ms=>wait(Math.max(ms,voice()?Math.min(left()*1000+40,2800):0)); // the next piece waits until the last move has been said
+cfg.on=hears;cfg.lost=()=>{const e=$('#ms')||$('#pn');if(VOX&&view!=='home'&&e&&!$('#nv')){const p=document.createElement('p');p.id='nv';p.className='msg bad';p.textContent=offline()?'You are offline and the voice is not on this device yet. Connect once to hear the moves.':'The voice did not load. Go back and open this screen again.';e.after(p)}};cfg.talks=()=>VOX;cfg.loud=()=>VOX&&view!=='home'||getv('snd')===2;cfg.tell=()=>sound();const gap=ms=>wait(Math.max(ms,voice()?Math.min(left()*1000+40,2800):0)); // the next piece waits until the last move has been said
 app.addEventListener('click',e=>{if(e.target.closest('#pv,#fw')){const m=G?.history().at(-1);if(m)say(m,true)}});
 function say(t,now){if(!t)return;voice()?speak(t,now):knock(t.includes('x'),now?0:.15)} // the other side's move: a knock as the piece lands
 const listen=()=>{VOX=true;ready();if(!hears())setv('snd',true);restart();sound()};
@@ -65,37 +65,47 @@ const I={on:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 
 // the icon shows what you can really hear: an iPhone can cut the sound by itself
 const sound=()=>{const b=$('#snd'),h=hears()&&!blocked();ic(b,h?'on':'off',h?'Sound is on. Turn it off':hears()?'Sound was paused. Turn it on':'Sound is off. Turn it on');b.classList.toggle('mute',!h)};
 let cut=false;addEventListener('pointerdown',()=>{cut=blocked()},{capture:true,passive:true});
-const talk=on=>{setv('snd',on);if(on){restart();setTimeout(()=>knock(false),60)}else off();sound()};
+// a tap on the speaker means you want to hear it, so from then on it also plays when an iPhone is on silent. Until then it would stay quiet, with an icon that says it is on
+const talk=on=>{setv('snd',on?2:false);if(on){restart();setTimeout(()=>knock(false),60)}else off();sound()};
 
 // ---------- shared lesson screen
 let view='',run=0,queue=[],B=null,G=null;
-function screen(name,sub,{type=true,tools=true,onTap,coords=true,sh=tools}={}){lower();
+function screen(name,sub,{type=true,tools=true,onTap,coords=true,sh=tools}={}){SH.old=null;lower();
  app.innerHTML=`<section class="lesson play"><div class="bdw"><div id="bd"></div>${type&&tools?'<div class="tools"><form id="typed"><input id="mv" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a move: Nf3" aria-label="Type a move, such as Nf3"></form></div>':''}</div>
- <div class="head"><div class="ctx"><p class="soft small" id="lb">${esc(name)}</p><span id="tg"></span></div><h2 id="tk" aria-live="polite">${esc(sub)}</h2></div><div id="px"><div class="stack" id="pn"></div>${sh?'<div id="sh"></div>':''}<div id="ac"></div></div></section>`;VOX=BOTH=LB=false;SH.g=null;SH.wait=false;SH.hint='';if(sh)new ResizeObserver(()=>requestAnimationFrame(sheet)).observe($('#sh'));document.body.classList.add('inplay');document.body.classList.remove('opts');document.body.classList.toggle('still',!tools);label(name);sound();
+ <div class="head"><div class="ctx"><p class="soft small" id="lb">${esc(name)}</p><span id="tg"></span></div><h2 id="tk" aria-live="polite">${esc(sub)}</h2></div><div id="px"><div class="stack" id="pn"></div>${sh?'<div id="sh"></div>':''}<div id="ac"></div></div></section>`;VOX=BOTH=LB=false;SH.g=SH.all=SH.go=SH.old=null;SH.wait=false;SH.hint='';if(sh)new ResizeObserver(()=>requestAnimationFrame(sheet)).observe($('#sh'));document.body.classList.add('inplay');document.body.classList.remove('opts');document.body.classList.toggle('still',!tools);label(name);sound();
  G=null;B=new Board($('#bd'),{onTap,coords});
  if(type&&tools)$('#typed').onsubmit=e=>{e.preventDefault();const i=$('#mv');if(!B.game||!B.onMove)return;let m=null;const v=i.value.trim();
   for(const t of[v,v[0]?.toUpperCase()+v.slice(1)]){try{const g=new Chess(B.game.fen());m=g.move(t,{strict:false});break}catch{}}
   if(!m){i.setCustomValidity('That move isn’t legal here');i.reportValidity();i.oninput=()=>i.setCustomValidity('');return}i.value='';B.onMove(m)};
  top0()}
 const num=m=>{const f=m.before.split(' ');return f[5]+(f[1]==='w'?'.\u00a0':'…\u00a0')+m.san.replaceAll('-','‑')}; // 12. Nf3 or 12… Nf6
-const SH={g:null,wait:false,hint:''};
-function sheet(){const el=$('#sh');if(!el||!SH.g)return;const h=SH.g.history({verbose:true}),f=SH.g.fen().split(' '),rows=new Map(),put=(n,c,v)=>rows.set(n,{...rows.get(n),[c]:v});
- for(const m of h)put(+m.before.split(' ')[5],m.color,m.san);const at=+f[5],turn=f[1],lastm=h.at(-1),first=h.length?+h[0].before.split(' ')[5]:at,ln=lastm?+lastm.before.split(' ')[5]:0;
- const K=getComputedStyle(el).flexGrow==='1'?Math.min(6,Math.floor((el.clientHeight-12)/32)):innerHeight<500?2:8;if(K<1){el.innerHTML='';return}const end=Math.max(SH.wait?at:ln||at,first),from=Math.max(first,end-K+1);let o='';
- for(let n=from;n<from+K;n++){const r=rows.get(n)||{};if(n>end)break;o+=`<li><b>${n}</b>`+['w','b'].map(c=>{const now=SH.wait&&n===at&&c===turn,cur=n===ln&&c===lastm?.color;return`<span class="${now?'now':cur?'last':''}">${esc((r[c]||(now?SH.hint:'')||(c==='w'&&n===first&&(r.b||(n===at&&turn==='b'))?'…':'')).replaceAll('-','‑'))}</span>`}).join('')+'</li>'}
- el.innerHTML=`<ol class="sheet" aria-label="Moves so far">${o}</ol>`}
+// The moves played, on every board where a line or a whole game is played. Swipe for earlier ones, tap one to see that moment.
+// `all`, `i` and `go` come from explore(), after a game. While it is your move, peek() does the same and brings you back
+const SH={g:null,wait:false,hint:'',all:null,i:0,go:null,old:null},movesOf=()=>SH.all||SH.g.history({verbose:true}),nr=m=>+m.before.split(' ')[5];
+function sheet(){const el=$('#sh');if(!el||!SH.g)return;const h=movesOf(),i=SH.old?SH.old.i:SH.all?SH.i:h.length,rows=new Map(),put=(n,c,v)=>rows.set(n,{...rows.get(n),[c]:v});h.forEach((m,k)=>put(nr(m),m.color,{t:m.san,k:k+1}));
+ const f=SH.g.fen().split(' ');if(SH.wait&&SH.hint&&!SH.old)put(+f[5],f[1],{t:SH.hint}); // the move to play, on screens that tell you
+ const K=getComputedStyle(el).flexGrow==='1'?Math.min(6,Math.floor((el.clientHeight-12)/32)):innerHeight<500?2:8,N=[...rows.keys()];if(K<1||!N.length){el.innerHTML='';return}
+ const dash=t=>esc(t.replaceAll('-','‑')),cell=(c,n)=>{const x=rows.get(n)[c];return!x?`<span>${c==='w'?'…':''}</span>`:x.k?`<button data-k="${x.k}"${x.k===i?' class="last" aria-current="true"':''}>${dash(x.t)}</button>`:`<span class="now">${dash(x.t)}</span>`};
+ el.innerHTML=`<div class="sheet"><ol aria-label="Moves so far" style="max-height:${K*32}px">${N.map(n=>`<li><b>${n}</b>${cell('w',n)}${cell('b',n)}</li>`).join('')}</ol></div>`;
+ const at=i<h.length||SH.all?Math.max(0,N.indexOf(i?nr(h[i-1]):N[0])):N.length-1;el.querySelector('ol').scrollTop=Math.max(0,at-K+1)*32;el.onclick=e=>{const k=+e.target.dataset.k;if(k)SH.go?SH.go(k):peek(k)}}
+// Look back in the middle of a game. Nothing is lost: the last move, or the button, brings you back
+function peek(i){const h=movesOf(),n=h.length;if(i<0||i>n)return;if(i===n)return unpeek();
+ if(!SH.old){if(!SH.wait||!B.onMove)return;const ac=$('#ac');SH.old={game:B.game,onMove:B.onMove,ar:B.ar,last:B.last,frozen:B.frozen,tk:$('#tk').innerHTML,tg:$('#tg').innerHTML,ac:[...ac.childNodes],ev:!!$('.ev')};B.pick(null);B.game=B.onMove=null;
+  ac.innerHTML=`<div class="row">${STEPS2}<button class="main" id="bg">Back to your move</button></div>`;$('#pv').onclick=()=>peek(SH.old.i-1);$('#fw').onclick=()=>peek(SH.old.i+1);$('#bg').onclick=unpeek;$('#pn').style.display='none'}
+ const o=SH.old,m=h[i-1],fen=m?m.after:h[0].before;o.i=i;$('#pv').disabled=!i;B.set(fen);B.arrow(null);B.marks(m?[[m.from],[m.to]]:[]);task(m?`After ${num(m)}`:'The start');sheet();if(o.ev)latest(fen).then(x=>{if(x&&SH.old===o&&o.i===i)bar(x.cp)},()=>{})}
+function unpeek(){const o=SH.old;if(!o)return;SH.old=null;$('#tk').innerHTML=o.tk;oneLine();$('#tg').innerHTML=o.tg;$('#ac').replaceChildren(...o.ac);$('#pn').style.display='';B.set(SH.g.fen());B.marks(o.last||[]);B.arrow(o.ar||null);B.frozen=o.frozen;B.game=o.game;B.onMove=o.onMove;sheet();if(o.ev){const f=SH.g.fen();latest(f).then(x=>{if(x&&!SH.old&&SH.g?.fen()===f&&$('.ev'))bar(x.cp)},()=>{})}}
 addEventListener('resize',()=>requestAnimationFrame(sheet));
 const look=n=>B.setLook(n);
 const seen=()=>{const r=B.el.getBoundingClientRect(),v=box.getBoundingClientRect();if(r.height&&view!=='home'&&(r.top<v.top||r.bottom>v.bottom))box.scrollBy({top:r.top-v.top-60,behavior:'smooth'})};
 let LB=false; // on boards where a whole game or line is played, the bar follows every move once the first one is made
-function show(g,last){G=g;if(LB)latest(g.fen()).then(r=>{if(r&&G===g&&$('.play:not(.nob)'))bar(r.cp)},()=>{});SH.g=g;SH.wait=false;SH.hint='';sheet();B.set(g.fen());B.arrow(null);B.marks(last?[[last.from],[last.to]]:[]);seen()}
+function show(g,last,line){unpeek();G=g;if(LB)latest(g.fen()).then(r=>{if(r&&G===g&&$('.play:not(.nob)'))bar(r.cp)},()=>{});SH.g=g;SH.wait=false;SH.hint='';SH.all=line?.all||null;SH.i=line?.i;SH.go=line?.go||null;sheet();B.set(g.fen());B.arrow(null);B.marks(last?[[last.from],[last.to]]:[]);seen()}
 const pn=h=>{const p=$('#pn'),c=$('#ac');p.innerHTML=h;c.replaceChildren(...[...p.children].filter(e=>e.matches('.row')))},task=t=>{$('#tk').textContent=t;oneLine()};
 function label(t){$('#lb').textContent=t;oneLine();if(!FEED){const e=$('#lb');e.style.fontSize='';let f=parseFloat(getComputedStyle(e).fontSize);while(e.clientHeight>f*2&&f>12)e.style.fontSize=(f-=.5)+'px'}}
 const bare=b=>{hold(false);$('.play').classList.toggle('nob',b);document.body.classList.toggle('noboard',b)}; // screens that don't need the board
 // whose move, on every board. As the title when the task is just "find the move", as a small tag when the title says something else
 let BOTH=false;const turnTag=(c,t)=>`<span class="turn ${c}"><svg viewBox="0 0 45 45" aria-hidden="true"><use href="#p-${c}k"/></svg>${t}</span>`,tag=c=>{const e=$('#tg');if(e)e.innerHTML=c&&!$('#tk .turn')?turnTag(c,SIDE[c]):''};
-function ask(g,fn,hint=''){if(!BOTH&&!B.frozen)tag(g.turn());B.game=g;B.onMove=m=>{hush();knock(!!m.captured);fn(m)};SH.g=g;SH.wait=true;SH.hint=hint;sheet()}
-const stop=()=>{if(SH.wait){SH.wait=false;sheet()}if(B){B.game=null;B.onMove=null;B.pick(null)}};
+function ask(g,fn,hint=''){unpeek();if(!BOTH&&!B.frozen)tag(g.turn());B.game=g;B.onMove=m=>{hush();knock(!!m.captured);fn(m)};SH.g=g;SH.wait=true;SH.hint=hint;sheet()}
+const stop=()=>{unpeek();if(SH.wait){SH.wait=false;sheet()}if(B){B.game=null;B.onMove=null;B.pick(null)}};
 const numbered=(ms,start=0)=>ms.map((m,i)=>{const p=i+start;return(p%2?i?'':(p+1>>1)+'… ':(p/2+1)+'. ')+m.replaceAll('-','‑')}).join(' ');
 function sanLine(fen,pv,n=6){const g=new Chess(fen),out=[];for(const u of pv.slice(0,n)){try{const m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});out.push(m.color==='w'||!out.length?num(m):m.san)}catch{break}}return out.join(' ')}
 let queueBack='home',lastOp='';
@@ -148,12 +158,12 @@ function blind(id){const me=++run;const g=new Chess();let elo=1400,side='w';
  screen('Blind game','Play a full game in your head.');listen();show(g);bare(true);
  pn(`<p>The pieces are hidden. You hear and read each move. If you lose track, peek for two seconds.</p><div class="stack tight"><span class="small soft">Opponent</span><div class="seg" id="elo">${[[1400,'Easy'],[1700,'Medium'],[2000,'Hard']].map(([e,t],i)=>`<button data-e="${e}" aria-pressed="${!i}">${t}</button>`).join('')}</div></div><div class="row"><button id="b">Play Black</button><button class="main" id="w">Play White</button></div>`);
  const start=s=>{bare(false);document.body.classList.add('opts');task('Your move.');side=s;if(s==='b')B.flip('b');look(2);let looks=0,mine='';
-  pn('<p class="msg" id="lst" aria-live="polite"></p><p class="msg bad" id="ms"></p><div class="row"><button id="pk">Peek</button><button id="re">Resign</button></div>');
+  pn(`<p class="msg" id="lst" aria-live="polite"></p><p class="msg" id="ms" aria-live="polite">${TWO}</p><div class="row"><button id="pk">Peek</button><button id="re">Resign</button></div>`);
   $('#pk').onclick=async()=>{looks++;look(0);await wait(2000);if(me===run&&$('#pk'))look(2)};
   const end=t=>{stop();look(0);finish(id);task(t+'.');ending(id,`<p>${Math.ceil(g.history().length/2)} moves, ${looks} ${looks===1?'peek':'peeks'}.</p>`,g.history().length?PLAYER:'');if(g.history().length)stepper(g.history(),g.history().length)};
   $('#re').onclick=()=>end('You resigned');const o=()=>({mate:g.turn()===side?'Checkmate. You lost':'Checkmate. You won',stalemate:'Stalemate',draw:'Draw'})[over(g)];
   const reply=async()=>{stop();if(o())return end(o());let r;try{r=await think(g.fen(),{ms:300,elo})}catch{$('#ms').textContent='The engine didn’t load. Check your connection and reload.';return}await gap(150);if(me!==run)return;const k=g.move({from:r.best.slice(0,2),to:r.best.slice(2,4),promotion:r.best[4]});show(g,k);B.marks([]);$('#lst').textContent=`${SIDE[k.color]} played ${num(k)}.`;say(spoken(k.san));if(o())return end(o());turn()};
-  const turn=()=>ask(g,m=>{mine=m.san;say(spoken(m.san));g.move(m.san);show(g,m);B.marks([]);reply()});s==='w'?turn():reply()};
+  const turn=()=>{ask(g,m=>{mine=m.san;$('#ms').textContent='';say(spoken(m.san));g.move(m.san);show(g,m);B.marks([]);reply()});inHead(g,g.history({verbose:true}),t=>$('#ms').textContent=t)};s==='w'?turn():reply()};
  $('#elo').onclick=e=>{const v=e.target.dataset.e;if(!v)return;elo=+v;for(const x of $('#elo').children)x.setAttribute('aria-pressed',x===e.target)};$('#w').onclick=()=>start('w');$('#b').onclick=()=>start('b')}
 
 // ---------- a full game against Stockfish, at your strength. The bar can be hidden with one tap, for a game like a real one. Afterwards you fix the moves that cost you
@@ -164,20 +174,24 @@ async function foeMove(g,elo){const h=g.history();if(h.length<10){const l=OPENIN
  const all=g.moves({verbose:true}),fen=g.fen();if(elo<1320&&all.length>5&&Math.random()<Math.min(.7,(1320-elo)/1000)){const four=[...all].sort(()=>Math.random()-.5).slice(0,4).map(uci);return play(new Chess(fen),(await think(fen,{ms:80,moves:four})).best)}
  return play(new Chess(fen),(await think(fen,{ms:350,elo:Math.max(1320,elo)})).best)}
 function stockfish(){const me=++run,old=getv('sfg',0);let k=old?.k??1;warm();
- const start=(side,ms)=>{const g=new Chess();let last=null;for(const m of ms)last=g.move(m);const elo=foeElo(k);let sure=0,idle=0,done2=false;
+ const start=(side,ms)=>{const g=new Chess();let last=null;for(const m of ms)last=g.move(m);const elo=foeElo(k);let idle=0,done2=false;
   screen(`Stockfish${k===1&&!placed()?'':`, ${FOES[k][1].toLowerCase()}`}`,'Your move.',{type:false});if(side==='b')B.flip('b');show(g,last);tag(side);
   // the bar follows once Stockfish has answered, so reading the position never makes you wait. These readings also serve the review
   const look1=()=>{if(getv('sfbar',1))latest(g.fen()).then(r=>{if(r&&me===run&&!done2&&getv('sfbar',1))bar(r.cp)},()=>{});else bar(null)},eye=()=>{const on=getv('sfbar',1),b=$('#evb');b.setAttribute('aria-pressed',!!on);b.setAttribute('aria-label',b.title=on?'Hide the bar':'Show the bar')};
   $('#tg').insertAdjacentHTML('beforebegin','<button id="evb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.500" y="3.500" width="7" height="17" rx="3.500"/><path d="M8.500 12h7v5a3.500 3.500 0 0 1-7 0z"/></svg></button>');$('#evb').onclick=()=>{setv('sfbar',getv('sfbar',1)?0:1);eye();look1()};eye();look1();
-  pn('<p class="msg" id="ms" aria-live="polite"></p><div class="row"><button id="re">Resign</button></div>');const keep1=()=>setv('sfg',{m:g.history().join(' '),s:side,k}),note=(t,c='')=>{$('#ms').className='msg '+c;$('#ms').textContent=t};
-  const end=(t,res)=>{done2=true;stop();clearTimeout(idle);$('#evb')?.remove();const ms=g.history(),mine2=Math.floor((ms.length+(side==='w'?1:0))/2);setv('sfg',0);if(res===1&&k>0||res===-1&&k<2)setv('sfa',Math.max(-900,Math.min(900,getv('sfa',0)+100*res)));task(t);
-   pn(`<p>${mine2<5?'That was too short to learn from.':res===1?'Well played. See which moves could have been better.':'Now find the moves that cost you, and fix them.'}</p><div class="row">${ms.length?STEPS2:''}<button class="main" id="nx">${mine2<5?'Play again':'Find my mistakes'}</button></div>`);if(ms.length)stepper(ms,ms.length);
+  pn('<p class="msg" id="ms" aria-live="polite"></p>');$('.play').classList.add('sf');let backs=ms.length&&old?.b||0,turnN=0;const keep1=()=>setv('sfg',{m:g.history().join(' '),s:side,k,b:backs}),note=(t,c='')=>{$('#ms').className='msg '+c;$('#ms').textContent=t};
+  // ‹ and › look back, Undo takes back your move and the answer to it
+  const mineN=()=>{const n=g.history().length;return side==='w'?n+1>>1:n>>1},tools=()=>{$('#ac').innerHTML=`<div class="row">${STEPS2}<button id="ub">Undo</button><button class="danger" id="re">Resign</button></div>`;$('#pv').onclick=()=>peek(g.history().length-1);$('#fw').disabled=true;$('#ub').onclick=undo;
+    $('#re').onclick=()=>{$('#ac').innerHTML='<div class="row"><button id="kp">Keep playing</button><button class="danger" id="re">Yes, resign</button></div>';$('#kp').onclick=()=>{tools();fresh2()};$('#re').onclick=()=>end('You resigned.',-1)}},
+   fresh2=()=>{if($('#ub')){$('#pv').disabled=!g.history().length||g.turn()!==side;$('#ub').disabled=!mineN()}},
+   undo=()=>{if(!mineN())return;turnN++;clearTimeout(idle);stop();if(g.turn()===side)g.undo();const u=g.undo();backs++;hush();knock(!!u.captured);note('');task('Your move.');keep1();show(g,g.history({verbose:true}).at(-1));tag(side);if(!g.history().length)bar(null);turn()};tools();
+  const end=(t,res)=>{done2=true;stop();clearTimeout(idle);$('#evb')?.remove();const ms=g.history(),mine2=Math.floor((ms.length+(side==='w'?1:0))/2);setv('sfg',0);if(res===1&&k>0&&!backs||res===-1&&k<2)setv('sfa',Math.max(-900,Math.min(900,getv('sfa',0)+100*res)));task(t);
+   pn(`<p>${mine2<5?'That was too short to learn from.':res===1?backs?'You used Undo, so the level stays the same.':'Well played. Some moves could be better.':'Now fix the moves that cost you.'}</p><div class="row">${ms.length?STEPS2:''}<button class="main" id="nx">${mine2<5?'Play again':'Find my mistakes'}</button></div>`);if(ms.length)stepper(ms,ms.length);
    $('#nx').onclick=()=>{if(mine2<5)return stockfish();++run;view='games';nav();B=null;app.innerHTML=`<section class="home deep terms gms1"><a class="back" href="#games">‹ Games</a><div class="stack tight"><h1>Finding your mistakes</h1><p class="soft">Your game against Stockfish, ${Math.ceil(ms.length/2)} moves.</p></div><div id="side"></div></section>`;top0();analyse(g,side,{White:side==='b'?'Stockfish':'You',Black:side==='w'?'Stockfish':'You',sf:1})}};
   const over1=()=>{const o=over(g);if(!o)return false;const won=o==='mate'&&g.turn()!==side;end(o==='mate'?won?'Checkmate. You won.':'Checkmate. You lost.':o==='stalemate'?'Stalemate. It’s a draw.':'It’s a draw.',o==='mate'?won?1:-1:0);return true};
-  const reply=async()=>{stop();tag(side);if(over1())return;const slow=setTimeout(()=>me===run&&!done2&&note('Stockfish is thinking.'),1200);let m;try{[m]=await Promise.all([foeMove(g,elo),wait(500)])}catch{clearTimeout(slow);if(me!==run||done2)return;note('The engine stopped. Your game is saved. Check your connection and reload.','bad');return}clearTimeout(slow);await gap(120);if(me!==run||done2)return;note('');const l=g.move(m.san);show(g,l);tag(side);say(l.san);keep1();if(!over1())turn()};
+  const reply=async()=>{const my=++turnN,off=()=>me!==run||done2||my!==turnN;stop();tag(side);if(over1())return;fresh2();const slow=setTimeout(()=>off()||task('Stockfish is thinking.'),1200);let m;try{[m]=await Promise.all([foeMove(g,elo),wait(500)])}catch{clearTimeout(slow);if(off())return;note('The engine stopped. Your game is saved. Check your connection and reload.','bad');return}clearTimeout(slow);await gap(120);if(off())return;task('Your move.');const l=g.move(m.san);show(g,l);tag(side);say(l.san);keep1();if(!over1())turn()};
   // while you think, the engine reads the position for the review, so the wait after the game is short
-  const turn=()=>{if(g.history().length)look1();if(!getv('sfbar',1))idle=setTimeout(()=>me===run&&latest(g.fen()).catch(()=>{}),1500);ask(g,m=>{clearTimeout(idle);sure=0;$('#re').textContent='Resign';note('');g.move(m.san);show(g,m);keep1();reply()})};
-  $('#re').onclick=()=>{if(!sure++){$('#re').textContent='Tap again to resign';return}end('You resigned.',-1)};
+  const turn=()=>{fresh2();if(g.history().length)look1();if(!getv('sfbar',1))idle=setTimeout(()=>me===run&&latest(g.fen()).catch(()=>{}),1500);ask(g,m=>{clearTimeout(idle);note('');g.move(m.san);show(g,m);keep1();reply()})};
   g.turn()===side?turn():reply()};
  if(old?.m!==undefined&&old.m)try{const g=new Chess();for(const m of old.m.split(' '))g.move(m);if(!over(g))return start(old.s,old.m.split(' '))}catch{}
  k=1;screen('Games','Play Stockfish',{type:false,tools:false});stop();show(new Chess());$('.play').classList.add('plan');const names=placed()?FOES.map(f=>f[1]):['Easy','Medium','Hard'];
@@ -253,10 +267,10 @@ async function calc(id){const r=await loading(title(id),'See the whole line befo
   const pick=()=>ask(g0,m=>{B.set(fen);const u=uci(m);if(picks.some(p=>p.u===u))return;picks.push({u,san:m.san});B.arrow(picks.map(p=>p.u));$('#ml').textContent=picks.map(p=>p.san).join(' and ');if(picks.length===2){stop();setTimeout(()=>me===run&&line(),700)}});pick();
   $('#un').onclick=()=>{picks.length=0;B.arrow(null);$('#ml').textContent='';pick()};
   const line=()=>{task('Now enter the whole line.');B.arrow(null);B.frozen=true;const L=[],sans=[];let g=new Chess(fen);
-   pn(`<p id="it">Your move, the best reply, your next move. The pieces stay still.</p><p class="msg" id="ms" aria-live="polite"></p><div class="row"><button id="un">Undo</button><button class="main" id="dn">Check</button></div>`);
-   const off=mine==='w'?0:1,draw=()=>{},take=()=>{ask(g,m=>{$('#it')?.remove();B.pick(null);L.push(uci(m));sans.push(m.san);say(spoken(m.san));g.move(m.san);draw();$('#ms').textContent=g.isCheckmate()?'That’s checkmate.':g.turn()===mine?'Your next move, or press Check.':'Now the best reply.';if(g.isCheckmate()){stop();setTimeout(()=>me===run&&$('#dn')?.click(),600)}else take()})};take();
+   pn(`<p id="it">Your move, the best reply, your next move. The pieces stay still.</p><p class="msg" id="ms" aria-live="polite">${TWO}</p><div class="row"><button id="un">Undo</button><button class="main" id="dn">Check</button></div>`);
+   const off=mine==='w'?0:1,draw=()=>{},take=()=>{ask(g,m=>{$('#it')?.remove();B.pick(null);L.push(uci(m));sans.push(m.san);say(spoken(m.san));g.move(m.san);draw();$('#ms').textContent=g.isCheckmate()?'That’s checkmate.':g.turn()===mine?'Your next move, or press Check.':'Now the best reply.';if(g.isCheckmate()){stop();setTimeout(()=>me===run&&$('#dn')?.click(),600)}else take()});inHead(g,g.history({verbose:true}),t=>$('#ms').textContent=t,mine)};take();
    $('#un').onclick=()=>{L.pop();sans.pop();g=new Chess(fen);L.forEach(u=>play(g,u));draw();take()};
-   $('#dn').onclick=()=>{if(!L.length){$('#ms').textContent='Enter your first move.';return}stop();B.frozen=false;let n=0;const t=new Chess(fen);while(n<sol.length&&n<L.length&&L[n].slice(0,4)===sol[n].slice(0,4)){play(t,L[n]);n++}
+   $('#dn').onclick=()=>{if(!L.length){$('#ms').textContent='Enter your first move.';return}stop();B.frozen=false;B.onPick=B.onMiss=null;let n=0;const t=new Chess(fen);while(n<sol.length&&n<L.length&&L[n].slice(0,4)===sol[n].slice(0,4)){play(t,L[n]);n++}
     const mate=n===L.length&&t.isCheckmate(),need=Math.ceil(sol.length/2),got=mate?need:Math.ceil(n/2),hit=picks.some(p=>p.u.slice(0,4)===sol[0].slice(0,4));cand+=hit;saw+=got;of+=need;mark(z,got>=need*.6?0:2);learn(z.r,got/need,16);
     const full=numbered((()=>{const x=new Chess(fen);return sol.map(u=>play(x,u).san)})(),off).replace(/^/,'');let why;
     if(got===need)why='You saw everything.';else if(!n)why=hit?'The right move was one of your two, but you chose the other. Think both through.':'The right move wasn’t one of your two. Look at every check and capture first.';else if(n%2&&L.length>n)why=`Your moves were right, but there was a better reply: ${sanLine(t.fen(),[sol[n]])}.`;else if(L.length===n)why='Right so far. There was one more move to see.';else why='A good start. The next move was different.';
@@ -417,7 +431,7 @@ function explore({fen,main=[],path=main,at:i=path.length,lead=0,live=false,first
  // your own move. While trying again, a right one is answered, like the first time
  const mine=async u=>{const right=onLine()&&u===main[i];if(!right){clean=false;if(!used0){used0=true;setv('xu',getv('xu',0)+1)}}push(u);if(again&&right&&i<main.length){const at=seq;await wait(430);if(me===run&&at===seq&&again)push(main[i])}};
  const paint=quiet=>{const g=new Chess(fen);let m=null;for(const u of path.slice(0,i))m=play(g,u);const on=onLine(),end=over(g),my=++seq;if(again&&on&&i===main.length)again=false;const hide=again&&on;path=on?[...main]:path.slice(0,i);fwd=end?null:path[i]||null;
-  if(!quiet){show(g,m);if(fwd&&touched&&!hide)B.arrow(fwd)}B.frozen=false;B.onMove=x=>{hush();mine(uci(x))};B.game=end?null:g;if(pv)pv.disabled=i<=(again?lead:0);if(fw)fw.disabled=!!end;
+  const ln={all:$('#sh')&&(x=>path.map(u=>play(x,u)))(new Chess(fen)),i,go:k=>{touched=true;eager=false;i=k;paint()}};if(!quiet){show(g,m,ln);if(fwd&&touched&&!hide)B.arrow(fwd)}else if(ln.all){Object.assign(SH,ln);sheet()}B.frozen=false;B.onMove=x=>{hush();mine(uci(x))};B.game=end?null:g;if(pv)pv.disabled=i<=(again?lead:0);if(fw)fw.disabled=!!end;
   if(quiet&&!BOTH)tag(g.turn());
   if(!quiet){const home1=on&&!again;for(const e of was)e.hidden=!home1;xp.hidden=home1;$('.play').classList.toggle('said',home1&&(said||tried&&clean));if(home1){$('#tk').innerHTML=tried&&clean?'Correct.':title;if(!BOTH)tag(g.turn());oneLine()}else if(FEED||again)goal(g.turn());else tag(g.turn());if(hide)xp.innerHTML='<p>Find the best move again, or try a different one.</p>';else if(!on&&!xp.querySelector('strong'))xp.innerHTML='<p>Checking…</p>';xp.classList.toggle('old',!hide)}
   if(hide&&i<=lead){bar(null);latest('');snug();return m}
@@ -582,19 +596,19 @@ let NXT=null,AIM=null;const stash=i=>{if(AIM)return;PEND=i?{...i}:null;KEEP()},p
 const freshen=()=>{if(!window.NEWER||cur||AIM||AGAIN||FI)return false;window.NEWER=0;KEEP();location.reload();return true};
 async function home(){if(freshen())return;++run;lastOp='';queue=[];view='home';applyPick();FEED=true;const me=run;carry();
  if(!FI&&PEND&&!AIM&&(placed()?getv('day',{}).n===today():PEND.k==='p'&&getv('hello',0)))NXT??=Promise.resolve(PEND);
- if(!FI){if(!placed()){if(!$('.play.feed .pc')&&fresh1())today0();await Promise.race([acct,wait(6000)]);if(me!==run)return;carry();if(fresh1())return hello();first(false)}
+ if(!FI){if(!placed()){if(!$('.play.feed .pc')&&fresh1())today0();await Promise.race([acct,wait(6000)]);if(me!==run)return;carry();if(fresh1())return hello()}
   try{const q=NXT;NXT=null;const i=await q||await choose();if(me!==run)return;FI=i}catch{if(me===run){frame('','No connection.');bare(true);pn('<p class="soft">The first time, Foresight Chess needs the internet. Connect and try again.</p><div class="row"><button class="main" id="nx">Try again</button></div>');$('#nx').onclick=home}return}}
  deal();stash(FI)}
 // while we learn who you are, today's position is already on the board
 const DEMO=['1n2kb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2KR4 w k - 0 17','d1d8']; // Morphy's last move at the opera: shows what a puzzle asks, and is never one of the ten
 const fresh1=()=>!placed()&&!getv('pl',0)&&!getv('level',0)&&!getv('hello',0),first=on=>{const d=document.documentElement;on?d.dataset.first=1:delete d.dataset.first};
-const today0=()=>{const n=fresh1(),x=n?null:dayX(dayN()),[g,lm]=n?[new Chess(DEMO[0]),null]:posOf(x);frame('','');first(n);if(B.side!==g.turn())B.flip(g.turn());show(g,lm);if(n)B.arrow(DEMO[1]);pn('')};
+const today0=()=>{const n=fresh1(),x=n?null:dayX(dayN()),[g,lm]=n?[new Chess(DEMO[0]),null]:posOf(x);frame('','');if(n)first(true);if(B.side!==g.turn())B.flip(g.turn());show(g,lm);if(n)B.arrow(DEMO[1]);pn('')};
 // the very first time: what you do, what you get, one button
-function hello(){const on=()=>{first(false);setv('hello',1);home()};prep();frame('','How far could you go in chess?');first(true);if(B.side!=='w')B.flip('w');show(new Chess(DEMO[0]),null);B.arrow(DEMO[1]);B.onTap=on;$('.play').classList.add('hello');
+function hello(){const on=()=>{setv('hello',1);home()};prep();frame('','How far could you go in chess?');first(true);if(B.side!=='w')B.flip('w');show(new Chess(DEMO[0]),null);B.arrow(DEMO[1]);B.onTap=on;$('.play').classList.add('hello');
  pn('<p>Solve 10 puzzles.<br>See where you stand.</p><div class="row"><button class="main" id="nx">Start puzzle 1</button></div>');$('#ac').insertAdjacentHTML('beforeend',`<p class="soft small" id="fr">${ALONE&&mayKeep()?'<a href="#keep">Played before? Bring back your progress</a>':'Free. No sign-up.'}</p>`);$('#nx').onclick=on;oneLine();tight()}
-function frame(lb,tk){view='home';screen(lb,tk,{type:false,sh:false,tools:false});nav();document.body.classList.add('inplay','live');$('.play').classList.add('feed');rank();oneLine()}
+function frame(lb,tk){view='home';first(false);screen(lb,tk,{type:false,sh:false,tools:false});nav();document.body.classList.add('inplay','live');$('.play').classList.add('feed');rank();oneLine()}
 const oneLine=()=>{for(const[q,min]of[['.feed #tk',15],['.feed #lb',11]]){const e=$(q);if(!e)continue;e.style.removeProperty('font-size');let s=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&s>min)e.style.setProperty('font-size',(s-=.5)+'px','important')}};
-function rank(up){const pl=getv('pl',0),b=$('#rt');b.innerHTML=placed()?'':getv('hello',0)||pl?`<span>${Math.min(10,up===undefined?pl+1:pl)} of 10</span>`:'';const L=$('#ln'),part=AIM?(AIM.n+(up===undefined?0:1))/5:placed()?null:pl/10;L.classList.toggle('rest',part===null);L.style.setProperty('--p',(part||0)*100+'%')}
+function rank(up){const pl=getv('pl',0),b=$('#rt');b.innerHTML=AIM?`<span>${AIM.n+1} of 5</span>`:placed()?'':getv('hello',0)||pl?`<span>${Math.min(10,up===undefined?pl+1:pl)} of 10</span>`:'';const L=$('#ln'),part=AIM?(AIM.n+(up===undefined?0:1))/5:placed()?null:pl/10;L.classList.toggle('rest',part===null);L.style.setProperty('--p',(part||0)*100+'%')}
 const skip=()=>{const f=FI;if(f.k==='s')met.add(f.id);if(f.day)setv('day',{n:today(),hit:false});if(f.k==='e')met.add(f.id);if(f.k==='p'||f.k==='v')met.add(f.z.i);setv('fn',getv('fn',0)+1);FI=PEND=null;home()},passOf=()=>FI?.replay?null:skip;
 function deal(){const f=FI,me=run;hint=used=0;busyF=false;
  if(f.k==='e'){passed=false;endgame(f.id);tight();return}
@@ -602,7 +616,7 @@ function deal(){const f=FI,me=run;hint=used=0;busyF=false;
 const goalOr=(t,c)=>{const y=t===`Find the move for ${SIDE[c]}.`;y?goal(c):task(t)}; // the label says it, so the sentence is not needed
 const goal=c=>{$('#tk').innerHTML=turnTag(c,SIDE[c]+' to move');tag();oneLine()},back1=f=>f.again?'This one came back. ':'';
 const arrive=(before,after,m,off,go)=>{show(before);setTimeout(()=>{if(off())return;show(after,m);say(m.san);go()},420)}; // you see and hear their move at the same time
-function dealPuzzle(f){const z=f.z,x=new Chess(z.f),o=play(x,z.m[0]),c=x.turn();frame('','');goal(c);turnTo(c);pn(`<p class="msg" id="ms" aria-live="polite">${AIM?`${SK[AIM.k].n}, ${AIM.n+1} of 5`:back1(f)||(placed()?'':'Find the best move.')}</p>`);
+function dealPuzzle(f){const z=f.z,x=new Chess(z.f),o=play(x,z.m[0]),c=x.turn();frame('','');goal(c);turnTo(c);pn(`<p class="msg" id="ms" aria-live="polite">${back1(f)||(placed()?'':'Find the best move.')}</p>`);
  solve({g:x,last:o,line:z.m.slice(1),all:true,strict:true,skip:passOf(),done:r=>{const q=r.miss?2:used||r.think>12000?1:0,old=level(),pl=getv('pl',0),e=1/(1+10**((z.r-old)/400)),s=q===2?0:used?.7:1;
   if(f.replay){if(q<2)st.pz[z.i]={...st.pz[z.i],due:0}}else{mark(z,q);setv('level',Math.round(Math.max(600,Math.min(3200,old+(placed()?20:[400,330,280,230,190,160,130,110,90,80][pl]*(q===0&&r.think<8000&&pl<4?1.25:1))*(s-e)))))}
   const[nm,tx]=whyOf(z,x.fen());settle({ok:q<2,how:r.how,name:r.alt?'':nm,text:r.alt?`${num(r.m)} is as good as ${r.best}. Both are right.`:tx,moves:r.moves,ex:r.ex,hard:z.r-old>=120,quick:!used&&r.think<6000,old})}})}
@@ -611,17 +625,23 @@ function dealPuzzle(f){const z=f.z,x=new Chess(z.f),o=play(x,z.m[0]),c=x.turn();
 // a stronger player starts further ahead: nobody at 2000 needs to begin with one move
 const seeN=()=>{const x=getv('see',{n:1}),b=level()<1300?1:level()<1700?2:level()<2100?3:4;return Math.max(1,Math.min(4,x.b?x.n:Math.max(x.n||1,b)))},askAt=n=>n+(n%2?0:1);
 const seeing=all=>{for(let n=seeN();n>0;n--){const a=askAt(n),l=all.filter(z=>!st.pz[z.i]&&!met.has(z.i)&&z.m.length>a&&z.m.length<11&&z.m[a].slice(2,4)!==z.m[a-1].slice(2,4)&&z.T.every(t=>t!=='castling'&&t!=='enPassant'));const z=near(l,level()-100-(n-1)*50);if(z)return{k:'v',z,n}}return null};
+// The pieces stay still, or are hidden, and you play in your head: two taps, and each tap is answered.
+// `g` is the position in your head, `seen` the moves since the one on the board
+const TWO='Tap two squares: where your piece is, then where it goes.',TWO2='Tap two squares: where your piece is after these moves, then where it goes.';
+const inHead=(g,seen,say,mine=g.turn())=>{const me=g.turn(),own=me===mine,w=own?'Your':'Their',fate=s=>{let at=s,t;for(const m of seen){if(m.color===me){if(m.from===at)at=m.to,t=m.piece}else if(m.to===at&&m.captured)return`${w} ${PIECE[m.captured]} on ${at} was taken. Tap another piece.`}return t&&`${w} ${PIECE[t]} has left ${s}. Tap the square it is on now.`};
+ B.onPick=s=>say(`${w} ${PIECE[g.get(s).type]} on ${s}. Now tap where it goes.`);B.onMiss=(s,to)=>say(to?`${w} ${PIECE[g.get(s).type]} can’t go from ${s} to ${to}. Tap ${own?'your':'their'} piece again.`:fate(s)||`${own?'You':'They'} have no piece on ${s}. Tap where ${own?'your':'their'} piece is.`)};
 function dealSee(f,me){const z=f.z,n=f.n,a=askAt(n),from=a-n,L=z.m.slice(a),g=new Chess(z.f);let lm=null;for(let i=0;i<from;i++)lm=play(g,z.m[i]);const still=g.fen(),h=new Chess(still),seen=z.m.slice(from,a).map(u=>play(h,u)),last1=seen.at(-1),g0=h.fen(),want=play(new Chess(g0),L[0]);
  const mine=h.turn(),names=sanLine(still,z.m.slice(from,a));let missed=0,moved=false,gone=false;const off=()=>me!==run||gone;hint=used=0;frame('','');goal(mine);VOX=true;ready();turnTo(mine);show(g,lm);B.frozen=true;setTimeout(warm,600);
- let back=0;const line=()=>{const e=$('#ms');e.className='msg pic';e.innerHTML=`Picture <b>${esc(names)}</b>${n<3?', then play.':''}`;e.style.fontSize='';let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&f>12)e.style.fontSize=(f-=.5)+'px'},msg=t=>{clearTimeout(back);const e=$('#ms');e.className='msg';e.style.fontSize='';e.textContent=t},brief=t=>{msg(t);back=setTimeout(()=>{if(!off()&&!moved&&$('#ms'))line()},2600)};
- pn('<p class="msg" id="ms" aria-live="polite"></p>');line();
+  const msg=(t,soft)=>{const e=$('#ms');e.className='msg'+(soft?' soft':'');e.textContent=t};
+  $('.play').classList.add('see');pn(`<p class="msg pic" id="mv">Play <b>${esc(names)}</b> in your head.</p><p class="msg soft" id="ms" aria-live="polite">${n>1?TWO2:TWO}</p>`);
+  {const e=$('#mv');let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&f>12)e.style.fontSize=(f-=.5)+'px'}
  (async()=>{for(const m of seen){if(off()||moved)return;if(voice())speak(m.san,true);await gap(250)}})();
  // the pieces catch up with the words
- const catchUp=async()=>{if(moved)return;moved=true;clearTimeout(back);stop();hush();VOX=false;B.frozen=false;const t=new Chess(still);for(const[i,u]of z.m.slice(from,a).entries()){const m=play(t,u);show(t,m);say(m.san,true);await wait(i<n-1?620:380);if(off())return}};
+ const catchUp=async()=>{if(moved)return;moved=true;stop();hush();VOX=false;B.onPick=B.onMiss=null;$('#mv').innerHTML=`<b>${esc(names)}</b>`;B.frozen=false;const t=new Chess(still);for(const[i,u]of z.m.slice(from,a).entries()){const m=play(t,u);show(t,m);say(m.san,true);await wait(i<n-1?620:380);if(off())return}};
  // from here it is a position like any other
  const plain=async t=>{busyF=true;await catchUp();if(off())return;msg(t);solve({g:h,last:last1,ok:[want.san],line:L,strict:true,still:true,missed,skip:passOf(),done:r=>fin(r,false)})};
  askRow(()=>null,passOf()&&(()=>{gone=true;skip()}));$('#hi').onclick=()=>{$('#hi').disabled=true;plain('Now find your move.')};
- B.onMiss=(s,to)=>{if(moved)return;const p=g.get(s),q=h.get(s);if(!to&&p?.color===mine&&q?.color!==mine)brief(q?'That piece was taken. Picture the board after the '+(n>1?'moves.':'move.'):'That piece has moved. Tap the square it is on now.');else if(to)brief('That move is not possible after '+num(last1)+'.')};
+ inHead(h,seen,t=>msg(t));
  ask(h,async m=>{busyF=true;const t=new Chess(g0);t.move(m.san);const same=sameMove(m,L[0]);if(!same&&!t.isCheckmate()){stop();msg('Checking…');const w=await weigh(g0,want.san,m.san,600,L);if(off())return;if(!w.mates){missed=1;msg(`Not ${num(m).split('\u00a0')[1]||m.san}. Watch the ${n>1?'pieces':'piece'}, then try again.`);await wait(700);if(off())return;return plain('Try another move.')}}
   await catchUp();if(off())return;show(t,m);fin({m,alt:!same,best:num(want),wrong:0,moves:sanLine(g0,L,7),ex:exOf(last1,g0,L,{alt:!same,m})},true)});
  const fin=(r,clean)=>{const wrong=r.wrong,ok=!r.shown&&wrong<2,s=getv('see',{n:1,s:0}),c=clean?(s.s||0)+1:wrong?Math.min(0,s.s||0)-1:0;setv('see',{n:Math.max(1,Math.min(4,n+(c>=2?1:c<=-2?-1:0))),s:Math.abs(c)>=2?0:c,b:1});const sl={...getv('sl',{})};sl.calc=((sl.calc||'')+(clean?1:0)).slice(-10);setv('sl',sl);st.pz[z.i]={t:Date.now(),due:ok?0:today()+1,...(z.b?{b:z.b}:{})};
@@ -645,7 +665,7 @@ function settle(x){const rp=!!FI?.replay,n=getv('fn',0)+(rp?0:1),pl=getv('pl',0)
  raise();label('');task(h);const rest=tally.n===12&&!now&&!over&&!rp,offer=(now||over)&&atRisk(),steps=!!x.ex;
  pn(`<p>${x.name&&!now&&!over?`<strong>${esc(x.name)}.</strong> `:''}${esc(text||'')}</p>${x.moves&&!now?`<p class="moves">${x.how==='shown'?'<b>Answer:</b> ':''}${esc(x.moves)}</p>${x.when?`<p class="soft small when">${esc(x.when)}</p>`:''}`:''}${rest?'<p class="soft">That’s 12 positions. A good moment for a break, or to <button class="lnk" id="gm">warm up for a game</button>.</p>':offer?'<p class="soft">Safari can delete your rating if you stay away for a week. <button class="lnk" id="kr">Keep my rating</button></p>':''}${x.extra||''}${steps&&!rest&&!offer&&!now?tryLine():''}<div class="row">${steps?STEPS2:''}<button class="main" id="nx">${rp&&AGAIN?'Done':now?'Continue':'Next'}</button></div>`);
  $('.play').classList.add(x.ok?'won':'lost');$('.play').classList.toggle('said',x.ok&&!now&&!over);oneLine();rank(first||rp?0:level()-(x.old||level()));if(rest)$('#gm').onclick=()=>{FI=null;go('warm')};if($('#kr'))$('#kr').onclick=openKeep;if(now&&!/Firefox/.test(UA))navigator.storage?.persist?.().catch(()=>{});FI=null;busyF=false;const walkIt=()=>{if(x.ex)explore({...x.ex,first:true})};if(rp){save();$('#nx').onclick=()=>AGAIN?go('recent'):home();tight();walkIt();return}PEND=null;$('#nx').onclick=home;tight();save();more();walkIt();
- if(AIM)AIM.ok+=x.ok?1:0;if(AIM&&++AIM.n>4){const k=AIM.k,ok5=AIM.ok;$('#nx').textContent='See result';$('#nx').onclick=()=>{stop();bar(null);task(`You got ${ok5} of 5 right.`);pn(`<p>All five were about ${SK[k].n.toLowerCase()}.</p><div class="row"><button id="mx">All kinds of puzzles</button><button class="main" id="nx">Five more</button></div>`);$('#mx').onclick=()=>go('home');$('#nx').onclick=()=>{aim(k);home()};tight()}}prep()}
+ if(AIM)AIM.ok+=x.ok?1:0;if(AIM&&++AIM.n>4){const k=AIM.k,ok5=AIM.ok;$('#nx').textContent='See result';$('#nx').onclick=()=>{stop();bar(null);$('#rt').innerHTML='';task(`You got ${ok5} of 5 right.`);pn(`<p>All five were about ${SK[k].n.toLowerCase()}.</p><div class="row"><button id="mx">All kinds of puzzles</button><button class="main" id="nx">Five more</button></div>`);$('#mx').onclick=()=>go('home');$('#nx').onclick=()=>{aim(k);home()};tight()}}prep()}
 const aim=k=>{if(k)more(skl(k));AIM=k?{k,n:0,ok:0}:null;FI=NXT=null};
 // the page never scrolls for one more line of text
 function tight(){const e=$('.feed');if(!e)return;const L=['t1','t2','t3','t4'];e.classList.remove(...L);for(const c of['',...L]){if(c)e.classList.add(c);const n=$('#pn');if(box.scrollHeight<=box.clientHeight&&(!e.classList.contains('raised')||n.scrollHeight<=n.clientHeight))return}}
