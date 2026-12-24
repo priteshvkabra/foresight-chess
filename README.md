@@ -24,11 +24,19 @@ Pieces land with the sound of wood on wood. Championship games can be heard move
 
 ## How it is built
 
-Plain HTML, CSS and JavaScript. No build step, no server, no keys. The chess engine runs in the visitor's browser, so hosting stays free. Progress is saved in the browser.
+Plain HTML, CSS and JavaScript. No framework, no build step, no server, no keys. The chess engine runs in the visitor's browser, so hosting stays free. Progress is saved in the browser.
 
 ## Run it on Vercel
 
 Import this repository, choose the framework "Other", leave the build command empty, and deploy.
+
+## Tests
+
+`npm install`, `npx playwright install chromium webkit`, then `npm test`. Every puzzle and game is replayed, and the app is played in the engines of Chrome and Safari. GitHub runs the same on every push.
+
+## Licence
+
+The code is free under the [GNU GPL, version 3](LICENSE), like the engine it uses. What is borrowed keeps its own licence, listed below.
 
 ## Credits
 

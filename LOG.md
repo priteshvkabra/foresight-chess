@@ -108,3 +108,13 @@
   - **Top bar.** On inner screens the back arrow stands where the logo is on a tab, so everything fits on a phone.
   - **Checked.** Settings and back from ten kinds of screen, also while the computer was thinking, with the phone's back button, and straight from an address. The top bar at 11 sizes. Every address again, the first visit, offline, an update from 36, damaged data, random taps at five sizes.
   - **Not checked.** Real phones.
+- 2026-12-24 (foresight-39): A full review of the code, and everything it found.
+  - **Promotion.** A pawn on the last row can become a queen, rook, bishop or knight, chosen on the board. Before, 208 puzzles could not be solved.
+  - **Another right move** stays on the board and says why it counts. Before, the screen went back to "Black to move". A lesson keeps its explanation then too.
+  - **No empty page.** When the app, a screen or a file does not arrive, the page says so and offers Try again. Full storage is said, not hidden. The app opens again on iOS 16.0 to 16.3.
+  - **Report a problem**, in Settings: an email that is already filled in.
+  - **The private link** brings the mistakes from your own games too.
+  - **Security.** No script inside the page, and the policy no longer allows any.
+  - **Less code.** Old code and about 100 unused style rules are gone. Tests are in the repository and run on every push. The code is under GPLv3.
+  - **Checked.** Every position replayed. Chrome and Safari engines: 55 screens at six sizes, the first visit, answers, Settings, mistakes, no connection, full storage. Screens compared pixel by pixel with 38: only the ones that were meant to change did.
+  - **Not checked.** Real phones.

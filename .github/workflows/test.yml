@@ -1,0 +1,19 @@
+# Free for public repositories. Runs on every push, so a mistake is found before or right after a release
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm run data
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node tests/app.mjs chromium
+      - run: node tests/app.mjs webkit

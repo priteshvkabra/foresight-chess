@@ -1,0 +1,13 @@
+{
+ "name": "foresight-chess-tests",
+ "private": true,
+ "description": "Only for the tests. The app itself has no dependencies and no build step.",
+ "type": "module",
+ "scripts": {
+  "data": "node tests/data.mjs",
+  "test": "node tests/data.mjs && node tests/app.mjs"
+ },
+ "devDependencies": {
+  "playwright": "1.63.0"
+ }
+}
