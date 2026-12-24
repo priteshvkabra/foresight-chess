@@ -182,8 +182,8 @@ header{padding-block:calc(4px + env(safe-area-inset-top,0px)) 4px!important;min-
 .live #rt{display:flex;align-items:baseline;gap:8px;margin-left:auto;color:var(--ink);text-decoration:none;font-size:20px;font-variant-numeric:tabular-nums;order:3}.live #rt:empty{display:none}#rt b{font-weight:600;letter-spacing:-.01em}#rt i{font-style:normal;font-size:15px;font-weight:500;order:-1;animation:rise .5s ease-out}#rt .up{color:var(--good)}#rt .dn{color:var(--soft)}@keyframes rise{from{opacity:0;transform:translateY(8px)}}
 .live #ln{display:block;height:3px;background:linear-gradient(var(--go),var(--go)) 0/var(--p,0%) 100% no-repeat,var(--line);transition:background-size .7s cubic-bezier(.2,.8,.2,1)}
 .feed .head{min-height:58px;align-content:center}.feed #lb{min-height:1.35em;color:var(--soft)}.feed .head h2{font-size:26px!important;letter-spacing:-.02em}.feed.won #lb{color:var(--good);font-weight:500}.feed #pn{min-height:74px}.feed .msg{margin:0}.feed .moves{font-size:15px;color:var(--soft)}.feed #ac:empty{display:none}
-.feed.won .board{animation:won .55s ease-out}@keyframes won{0%{box-shadow:0 0 0 0 var(--go)}60%{box-shadow:0 0 0 7px color-mix(in srgb,var(--go) 35%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
-@media(prefers-reduced-motion:reduce){.feed.won .board,#rt i{animation:none}.live #ln{transition:none}}
+.play.won .board{animation:won .55s ease-out}@keyframes won{0%{box-shadow:0 0 0 0 var(--go)}60%{box-shadow:0 0 0 7px color-mix(in srgb,var(--go) 35%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+@media(prefers-reduced-motion:reduce){.play.won .board,#rt i{animation:none}.live #ln{transition:none}}
 .feed #sh{display:none}.feed .when{margin:0}.feed.t1 .when{display:none}.play.feed.t2{row-gap:8px!important}.feed.t2 #pn{min-height:0;gap:4px}.feed.t3 .moves{font-size:13px;line-height:1.25}.feed.t3 #pn{line-height:1.25!important}.feed.t3 details,.feed.t4 .moves{display:none}.feed.t4 #px{min-height:0;flex:1 1 0}.feed.t4 #pn{flex:1 1 0;min-height:0;overflow:auto}.feed .bdw{flex:none}@media(max-width:640px){.play.feed #pn{flex:1 1 auto}}
 .skel .board{background:repeating-conic-gradient(var(--dk) 0 25%,var(--lt) 0 50%) 0 0/25% 25%}[data-sub] .skel{display:none}.feed .head h2,.feed #lb{white-space:nowrap}.feed #lb{height:20px;line-height:20px}.feed .head h2{height:32px;line-height:32px!important}.feed .head{height:58px;min-height:0;flex:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -224,7 +224,7 @@ header{padding-block:calc(4px + env(safe-area-inset-top,0px)) 4px!important;min-
 .turn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px 0 7px;border-radius:10px;font-size:21px;line-height:1;letter-spacing:-.015em;vertical-align:top}.turn svg{width:28px;height:28px;flex:none}.turn.b{background:#1d1d1f;color:#fff;box-shadow:inset 0 0 0 1.5px #1d1d1f}.turn.w{background:#fff;color:#1d1d1f;box-shadow:inset 0 0 0 1.5px #c9c9cf}.turn.b svg{filter:drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .4px #fff)}:root[data-mode=dark] .turn.b{box-shadow:inset 0 0 0 1.5px #6e6e75}
 .feed:not(.long) .head h2{line-height:34px!important;height:36px;overflow:visible}.feed:not(.long) .head{height:38px}
 @media(max-width:640px){.play.feed:not(.long) .head h2{font-size:24px!important}.play.feed:not(.long) #bd{width:min(100%,max(200px,calc(100cqh - 196px)))!important}}
-@media(max-width:374px){.logo{font-size:18px!important;gap:7px}.logo::before{width:27px;height:27px;border-radius:7px}.sub .logo::before{display:none}.live #rt i{display:none}}
+@media(max-width:374px){.logo{font-size:18px!important;gap:7px}.logo::before{width:27px;height:27px;border-radius:7px}.live #rt i{display:none}}
 @media(max-width:640px) and (max-height:600px){.feed:not(.long) .head{height:34px}.feed:not(.long) .head h2{height:32px;line-height:32px!important;font-size:21px!important}.turn{height:32px;font-size:18px}.turn svg{width:25px;height:25px}.play.feed:not(.long) #bd{width:min(100%,max(180px,calc(100cqh - 164px)))!important}}
 .logo{padding:6px 0!important}
 @media(min-width:641px){.feed:not(.long) .head h2{height:46px;line-height:44px!important}.turn{height:44px;font-size:26px;padding:0 17px 0 9px;gap:9px;border-radius:12px}.turn svg{width:35px;height:35px}}
@@ -232,8 +232,8 @@ header{padding-block:calc(4px + env(safe-area-inset-top,0px)) 4px!important;min-
 .live #ln.rest{background:linear-gradient(var(--line),var(--line)) 0 0/100% 1px no-repeat}
 .line{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:54px;padding:0;background:none!important;border-radius:0;text-align:left}.line .ico1{display:flex;align-items:center;gap:9px;color:var(--soft)}.line.warn{color:var(--bad)}.sure{display:grid;gap:8px;padding:18px 0}.sure .row{margin-top:8px}.sure button{flex:1;background:var(--bg)}.setts{gap:18px!important}.setts ol.today a{min-height:54px!important;padding-block:0!important}
 /* lesson screens carry three tools: the name stays, the logo steps aside on phones */
-@media(max-width:640px){body.inplay:not(.live):not(.still) .logo::before{display:none}body.inplay:not(.live) #tl{margin-right:-12px;gap:0}}
-@media(max-width:374px){body.inplay:not(.live):not(.still) .logo{font-size:17px!important}body.inplay:not(.live) #tl button{width:40px}}
+@media(max-width:640px){body.inplay:not(.live) #tl{margin-right:-12px;gap:0}}
+@media(max-width:374px){body.inplay:not(.live) #tl button{width:40px}}
 
 /* where you are on the left, who you are on the right */
 .ctx{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:28px}.ctx #tg{flex:none;line-height:0}.ctx .turn{height:28px;font-size:14px;font-weight:600;padding:0 10px 0 5px;gap:4px;border-radius:8px}.ctx .turn svg{width:21px;height:21px}.feed:not(.long) .ctx{display:none}.feed.long .head{height:64px}
@@ -247,7 +247,7 @@ header{padding-block:calc(4px + env(safe-area-inset-top,0px)) 4px!important;min-
 @media(max-width:640px) and (max-height:600px){.habits{gap:16px}.play.tip .head{padding-top:4cqh!important;padding-bottom:0}.habits span{font-size:16px}.habits strong{font-size:19px}}
 @media(max-width:640px) and (max-height:600px){.gms #pgn{min-height:44px!important;height:44px}.gms{gap:8px!important}.gms .soft{font-size:15px;line-height:1.4}}
 /* green when you got it, so it reads at a glance */
-.feed.said #tk{color:var(--good)}.moves b{font-weight:600;color:var(--ink)}
+.play.said #tk{color:var(--good)}.moves b{font-weight:600;color:var(--ink)}
 /* Path: six skills, strongest first, so the picture is clear before you read a word */
 .bars{display:grid;gap:10px}.bars p{margin:0}.bars ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}.bars li{display:grid;grid-template-columns:7.4em 1fr 4em;align-items:center;gap:12px;line-height:1.25}.bars i{height:8px;border-radius:4px;background:linear-gradient(var(--go),var(--go)) 0/var(--p) 100% no-repeat var(--fill)}.bars b{font-weight:400;color:var(--soft);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.bars .low span,.bars .low b{font-weight:600;color:var(--ink)}.bars .low i{background-image:linear-gradient(var(--arrow),var(--arrow))}
 .home.climb.c1 .bars ul{gap:9px}.home.climb.c2 .bars ul,.home.climb.c3 .bars ul{gap:6px}.home.climb.c3 .bars,.home.climb.c4 .bars{font-size:15px;gap:6px}.home.climb.c4 .bars ul{gap:3px}
@@ -279,3 +279,7 @@ body.after .tabs{display:none!important}.play.raised{overflow-y:clip}.play.raise
 #xp{display:grid;gap:8px}#xp.old .moves{opacity:.45}
 #pn.n1 .when{display:none}#pn.n2{font-size:15px!important;line-height:1.32!important;gap:4px!important}#pn.n2 .small,#pn.n2 .moves{font-size:14px;line-height:1.3}
 #pn.n3 .small{display:none}
+/* one frame for every board: the same top bar, the same height above the board */
+#eye,#flp{display:none!important}
+.play:not(.feed):not(.nob) .head h2{min-height:36px;display:flex;align-items:center}@media(max-width:640px) and (max-height:600px){.play:not(.feed):not(.nob) .head h2,.play.puz:not(.feed):not(.nob) .head h2{min-height:32px;line-height:1.2}}@media(min-width:641px){.play:not(.feed):not(.nob) .head h2{min-height:44px}}
+#ta2{flex:0 1 auto!important}@media(max-width:374px){#ac:has(#ta2){gap:6px}#ac .step:has(~#ta2){flex-basis:44px;min-width:44px}#ac #ta2{padding-inline:10px;font-size:15px}}

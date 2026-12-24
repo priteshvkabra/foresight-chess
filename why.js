@@ -115,7 +115,7 @@ const MATE={two:()=>'Two checks at once, and the king has nowhere to go.',boxed:
 // `only`: for quiet moves, what Stockfish found about the next best move. [kind, that move, their reply]
 // gives {k: what was proven, t: the sentence}
 export function why(fen,line,T=[],only){const w=proof(fen,line,T);if(w.t||!only)return w;try{const g=new Chess(fen),num=(m,g)=>`${g.moveNumber()}${m.color==='w'?'.':'…'} ${m.san}`,k=only[0],a=mv(only[1]),h=new Chess(fen),x=h.move(a),alt=num(x,g),y=only[2]&&h.move(mv(only[2]));
- return{k:'only',t:k==='W'?`This is the only move that wins. After ${alt} they hold${y?` with ${y.san}`:''}.`:k==='D'?`This is the only move that saves the game. After ${alt} you lose${y?` to ${y.san}`:''}.`:`The next best move was ${alt}${y?`, but then ${y.san} is a strong answer`:', but it is much weaker'}.`}}catch{return{t:''}}}
+ return{k:'only',t:k==='W'?`This is the only move that wins. After ${alt} they hold${y?` with ${y.san}`:''}.`:k==='D'?`This is the only move that saves the game. After ${alt} you lose${y?` to ${y.san}`:''}.`:k==='G'?`${num(new Chess(fen).move(mv(line[0])),g)} ${only[3]===only[4]?`is a little better than ${alt}, the next best move`:`leaves ${only[3]}. The next best move, ${alt}, leaves ${only[4]}`}.`:`The next best move was ${alt}${y?`, but then ${y.san} is a strong answer`:', but it is much weaker'}.`}}catch{return{t:''}}}
 function proof(fen,line,T){let F;try{F=facts(fen,line,T)}catch{return{t:''}}
  const{res,mate,sac,ms}=F,a=[];
  if(res.k==='mate'){if(sac)a.push(`You give up your ${N[sac.p]}.`);a.push(MATE[mate.k](mate));return{k:mate.k==='boxed'?'boxed':mate.k==='two'?'double':T.some(t=>/backRankMate|patternMate/.test(t))?'label':'mate',t:a.join(' ')}}
