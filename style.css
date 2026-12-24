@@ -29,7 +29,7 @@ summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax
 .pc{transition:transform .2s ease-out,opacity .25s}.drag .pc.held{transition:none}.arrow{stroke:var(--arrow);stroke-width:6;stroke-linecap:round;opacity:.75}.ahead{fill:var(--arrow);opacity:.85}
 .tools{display:flex;gap:8px;margin-top:10px;align-items:center}.tools button{padding:0 12px;white-space:nowrap}.tools form{flex:1}.tools input{min-height:44px;padding:8px 12px}
 .say{font-weight:600;letter-spacing:-.02em;line-height:1.1;min-height:1.1em}
-.msg{min-height:1.55em}.good{color:var(--good)}.bad{color:var(--bad)}
+.msg{min-height:1.55em}#lst:empty{display:none}.good{color:var(--good)}.bad{color:var(--bad)}
 .steps{margin:0;padding:0;list-style:none}.steps li{padding:10px 0}.steps li+li{border-top:1px solid var(--line)}
 .moves{color:var(--soft);}.answer{background:var(--fill);border-radius:20px;padding:20px 22px;display:grid;gap:10px}
 

@@ -134,3 +134,8 @@
   - If an ad blocker stops the count, the app opens as always. Without this fix it could have said "Foresight Chess did not load".
   - **Checked.** All tests in the engines of Chrome and Safari, with three new ones for the count.
   - **Not checked.** Real phones. The count itself can only be seen working after it is switched on at Vercel and the version is live.
+- 2026-12-25 (foresight-42): The hint in the blind game can be read again.
+  - On an iPhone in Safari, "Tap two squares: where your piece is, then where it goes." was half hidden behind the buttons once a blind game had started. An empty line was kept free above it, and this screen never fitted its text to the space. Found while recording a video on a shorter screen.
+  - **New test.** Games that have started, with a message on screen, at all eight sizes. Until now the tests only opened these screens.
+  - **Checked.** The hint at 12 screen sizes in both engines. 188 states one tap further than before at four phone sizes: no other fault.
+  - **Not checked.** Real phones.

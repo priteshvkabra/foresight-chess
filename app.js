@@ -167,11 +167,13 @@ function blind(id){const me=++run;const g=new Chess();let elo=1400,side='w';
  pn(`<p>The pieces are hidden. You hear and read each move. If you lose track, peek for two seconds.</p><div class="stack tight"><span class="small soft">Opponent</span><div class="seg" id="elo">${[[1400,'Easy'],[1700,'Medium'],[2000,'Hard']].map(([e,t],i)=>`<button data-e="${e}" aria-pressed="${!i}">${t}</button>`).join('')}</div></div><div class="row"><button id="b">Play Black</button><button class="main" id="w">Play White</button></div>`);
  const start=s=>{bare(false);document.body.classList.add('opts');task('Your move.');side=s;if(s==='b')B.flip('b');look(2);let looks=0,mine='',over3=false;
   pn(`<p class="msg" id="lst" aria-live="polite"></p><p class="msg" id="ms" aria-live="polite">${TWO}</p><div class="row"><button id="pk">Peek</button><button id="re">Resign</button></div>`);
+  // the text is fitted once, to the longest it can get, so its size does not change from move to move
+  const lst=t=>{$('#lst').textContent=t;if(box.scrollHeight>box.clientHeight)snug()},note=t=>{$('#ms').textContent=t;if(box.scrollHeight>box.clientHeight)snug()};lst('Black played 20… Nxe5+.');snug();lst('');
   $('#pk').onclick=async()=>{looks++;look(0);await wait(2000);if(me===run&&$('#pk'))look(2)};
   const end=t=>{over3=true;stop();look(0);finish(id);task(t+'.');ending(id,`<p>${Math.ceil(g.history().length/2)} moves, ${looks} ${looks===1?'peek':'peeks'}.</p>`,g.history().length?PLAYER:'');if(g.history().length)stepper(g.history(),g.history().length)};
   $('#re').onclick=()=>end('You resigned');const o=()=>({mate:g.turn()===side?'Checkmate. You lost':'Checkmate. You won',stalemate:'Stalemate',draw:'Draw'})[over(g)];
-  const reply=async()=>{stop();if(o())return end(o());let r;try{r=await think(g.fen(),{ms:300,elo})}catch{if(me===run&&!over3)$('#ms').textContent='Stockfish didn’t load. Check your connection and reload.';return}await gap(150);if(me!==run||over3)return;const k=g.move({from:r.best.slice(0,2),to:r.best.slice(2,4),promotion:r.best[4]});show(g,k);B.marks([]);$('#lst').textContent=`${SIDE[k.color]} played ${num(k)}.`;say(k.san);if(o())return end(o());turn()};
-  const turn=()=>{ask(g,m=>{mine=m.san;$('#ms').textContent='';say(m.san);g.move(m.san);show(g,m);B.marks([]);reply()});inHead(g,g.history({verbose:true}),t=>$('#ms').textContent=t)};s==='w'?turn():reply()};
+  const reply=async()=>{stop();if(o())return end(o());let r;try{r=await think(g.fen(),{ms:300,elo})}catch{if(me===run&&!over3)note('Stockfish didn’t load. Check your connection and reload.');return}await gap(150);if(me!==run||over3)return;const k=g.move({from:r.best.slice(0,2),to:r.best.slice(2,4),promotion:r.best[4]});show(g,k);B.marks([]);lst(`${SIDE[k.color]} played ${num(k)}.`);say(k.san);if(o())return end(o());turn()};
+  const turn=()=>{ask(g,m=>{mine=m.san;$('#ms').textContent='';say(m.san);g.move(m.san);show(g,m);B.marks([]);reply()});inHead(g,g.history({verbose:true}),note)};s==='w'?turn():reply()};
  $('#elo').onclick=e=>{const v=e.target.dataset.e;if(!v)return;elo=+v;for(const x of $('#elo').children)x.setAttribute('aria-pressed',x===e.target)};$('#w').onclick=()=>start('w');$('#b').onclick=()=>start('b')}
 
 // ---------- a full game against Stockfish, at your strength. The bar can be hidden with one tap, for a game like a real one. Afterwards you fix the moves that cost you
@@ -303,7 +305,7 @@ let under=null; // the address of the screen under Settings
 $('#bk',SET).onclick=e=>{e.preventDefault();go(location.hash==='#about'?under??'puzzles':'about')};
 // ---------- report a problem: an email that the player writes and sends. It already holds the version, the screen and the last puzzle, and nothing is sent by itself
 const MAIL=['priteshvijaykabra+foresight','gmail.com'].join('@');let lastPz='';
-const VER=41; // the same number as in sw.js, the tests check it
+const VER=42; // the same number as in sw.js, the tests check it
 function report(){const info=[`Version ${VER}`,`Screen #${under||'puzzles'}`,lastPz&&`Puzzle ${lastPz}`,LAST&&`Error: ${LAST}`,UA].filter(Boolean).join('\n'),q=encodeURIComponent;
  pageS(`<section class="home deep"><a class="back" href="#about">‹ Settings</a><div class="stack tight"><h1>Report a problem</h1><p class="soft">Tell us what went wrong. A screenshot helps.</p></div><p class="soft">No mail app? Write to <strong>${MAIL.replace('@','<wbr>@')}</strong></p><a class="cta" id="ml" href="mailto:${MAIL.replace('+','%2B')}?subject=${q('Foresight Chess: a problem')}&body=${q('What went wrong:\n\n\n\nPlease keep these lines. They help us find the problem.\n'+info)}">Write an email</a></section>`)}
 // ---------- how to use it

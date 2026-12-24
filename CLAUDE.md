@@ -324,6 +324,7 @@ Until foresight-31 four pieces of code ran puzzles and six ran a set of them. Ev
 ## Traps
 
 - Opening every screen is not an audit. "Keep my progress" was cut in half behind "Start fresh?", and "Play Stockfish" on Last minute tips: both appear only after taps. Tap through at random at every size, and check every state for text that is cut, covered or tight in its button. Then look at the pictures: the text once lay under the buttons and every test passed.
+- A screen that changes its text after it has opened must fit it again (`snug()`), and fit it once to the longest text it can get, so the size does not change from move to move. The blind game did neither, and its hint was half hidden on an iPhone.
 
 - `fit()` goes back to the roomiest layout when even the tightest one is more than a quarter too tall. So a new row on a list screen can add much more scroll than its own height: Games did that when "Your mistakes" came. Test every list with all its rows (`c1` to `c4` must really save space).
 - Under the board on the puzzle screen there is room for one line. Anything longer pushes the buttons down (`#px`), it must never have a fixed height: two lines once slid under Skip and Hint.
