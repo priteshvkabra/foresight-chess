@@ -301,7 +301,7 @@ let under=null; // the address of the screen under Settings
 $('#bk',SET).onclick=e=>{e.preventDefault();go(location.hash==='#about'?under??'puzzles':'about')};
 // ---------- report a problem: an email that the player writes and sends. It already holds the version, the screen and the last puzzle, and nothing is sent by itself
 const MAIL=['priteshvijaykabra+foresight','gmail.com'].join('@');let lastPz='';
-const VER=39; // the same number as in sw.js, the tests check it
+const VER=40; // the same number as in sw.js, the tests check it
 function report(){const info=[`Version ${VER}`,`Screen #${under||'puzzles'}`,lastPz&&`Puzzle ${lastPz}`,LAST&&`Error: ${LAST}`,UA].filter(Boolean).join('\n'),q=encodeURIComponent;
  pageS(`<section class="home deep"><a class="back" href="#about">‹ Settings</a><div class="stack tight"><h1>Report a problem</h1><p class="soft">Tell us what went wrong. A screenshot helps.</p></div><p class="soft">No mail app? Write to <strong>${MAIL.replace('@','<wbr>@')}</strong></p><a class="cta" id="ml" href="mailto:${MAIL.replace('+','%2B')}?subject=${q('Foresight Chess: a problem')}&body=${q('What went wrong:\n\n\n\nPlease keep these lines. They help us find the problem.\n'+info)}">Write an email</a></section>`)}
 // ---------- how to use it

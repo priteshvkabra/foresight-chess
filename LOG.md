@@ -119,3 +119,4 @@
   - **Less code.** Old code and about 100 unused style rules are gone. Tests are in the repository and run on every push. The code is under GPLv3.
   - **Checked.** Every position replayed. Chrome and Safari engines: 55 screens at seven sizes, one with a very wide font, the first visit, answers, Settings, mistakes, no connection, full storage. Screens compared pixel by pixel with 38: only the ones that were meant to change did.
   - **Not checked.** Real phones.
+- 2026-12-24 (foresight-40): A Settings address opened directly no longer keeps "Foresight Chess did not load" hidden behind it. Found on the live site right after 39. A test looks for it now. **Not checked.** Real phones.

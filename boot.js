@@ -9,7 +9,7 @@ if(location.search==='?keep'){
 (function(){
  var OLD=!(window.CSS&&CSS.supports&&CSS.supports('height','1cqh')),shown=false;
  function say(){
-  var a=document.getElementById('app');if(shown||!a||a.firstElementChild)return;shown=true;
+  var a=document.getElementById('app'),s=document.getElementById('set');if(shown||!a||a.firstElementChild||s&&!s.hidden)return;shown=true; // Settings has a layer of its own
   a.innerHTML='<section class="home deep"><div class="stack tight"><h1>'+(OLD?'This browser is too old':'Foresight Chess did not load')+'</h1><p class="soft">'+(OLD?'Update your phone or your browser, then open Foresight Chess again.':'Check your connection, then try again.')+'</p></div><button class="cta" id="again">Try again</button></section>';
   document.getElementById('again').onclick=function(){location.reload()};
  }

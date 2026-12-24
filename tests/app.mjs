@@ -63,6 +63,8 @@ async function run(kind,name){const b=await kind.launch();console.log(`\n${name}
 
  // when something does not arrive
  p=await open(b,393,650);await p.route('**/why.js',r=>r.abort());await p.reload();await wait(1500);check('the app did not load: it says so',await text(p,'#app h1')==='Foresight Chess did not load',await text(p,'#app'));await p.unroute('**/why.js');await p.click('#again');await wait(1500);check('and Try again works',await text(p,'#app h1')==='Get better at chess');await p.context().close();
+ // a Settings address opened directly is not an app that did not load
+ p=await open(b,393,650,player());await p.clock.install();await p.goto(URL0+'?x#report');await p.clock.runFor(20000);check('a Settings address opened directly',await text(p,'#set h1')==='Report a problem'&&!await p.evaluate(()=>!!document.querySelector('#app').firstElementChild));await p.context().close();
  // offline
  if(name==='chromium'){p=await open(b,393,650,player(),{serviceWorkers:'allow'});await p.waitForFunction(async()=>{const k=(await caches.keys()).find(x=>x.startsWith('foresight-'));return k&&(await(await caches.open(k)).keys()).length>28},null,{timeout:60000});await wait(1500);await p.context().setOffline(true);const no=[];for(const x of['','lessons','games','progress','mistakes','about','m-1892-4-read','l-e-lucena','op-italian']){await p.goto(URL0+'#'+x);await p.reload();await wait(900);if(!await p.evaluate(()=>!!document.querySelector('#set:not([hidden]) h1,#app>*')))no.push(x)}check('works offline',!no.length,no.join());await p.context().close()}
  await b.close()}
