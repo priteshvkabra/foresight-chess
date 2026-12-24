@@ -188,6 +188,7 @@ The phone's own font: San Francisco on Apple, Inter, Segoe UI or Roboto elsewher
 - **Another right move:** when two moves are as good, the position after yours stays on the board: "40. f8=Q# is as good as 40. f8=R#. Both are right."
 - **Turn label:** on every board where you play a side, and the only place that says which side you are. Word, colour and king say the same thing. Two sizes: "Black to move" as the title when the task is to find the move, and a small "Black" at the top right when the title says something else. `ask()` puts it there, so a new screen gets it by itself; `goalOr()` turns "Find the move for White." into the big label, so no screen says it twice. Where you play both sides (title games), it shows only while you try your own moves, and then all the time. After an answer there is no label: it named the other side, right after you had played White. Check all boards after any change to a title: exactly one label where you play a side. Not on screens where you play both sides. Tried and dropped: "You're White. Your move." (too much to read) and a king in a round chip (nobody knew what it meant).
 - **Top bar:** the logo and the name lead. Nothing beside them is bigger. On the right only the three dots (every screen) and the speaker (every board): two more icons, discs and flip, were on some screens and not on others, so they went.
+- **The app name on inner screens** is there in full or not at all. With a wide font (some Android phones, large text) it did not fit beside "1 of 5" and was cut.
 - **Above the board:** the same height on every lesson screen (`hold()`), one line for the title.
 - **The arrow** always means the best move, or their best reply. In your own games it once pointed at your mistake.
 - **Cards:** grey fill, 20px corners, no border, no shadow.
@@ -307,7 +308,7 @@ Until foresight-31 four pieces of code ran puzzles and six ran a set of them. Ev
 
 ## Before every release
 
-1. Raise the version in `sw.js` (`const V`) and `app.js` (`const VER`). Without this, offline visitors can get a mix of old and new files. Then `npm install` once and `npm test`: every position is replayed, and the app is played in the engines of Chrome and Safari at six sizes, with the real security headers. GitHub runs the same on every push. It does not replace steps 2 to 4.
+1. Raise the version in `sw.js` (`const V`) and `app.js` (`const VER`). Without this, offline visitors can get a mix of old and new files. Then `npm install` once and `npm test`: every position is replayed, and the app is played in the engines of Chrome and Safari at seven sizes, one with a very wide font, with the real security headers. GitHub runs the same on every push. It does not replace steps 2 to 4.
 2. Play as a new visitor: the welcome page, every row and back, the first puzzle (also with a wrong move first), ten more, the rating, then two more.
 3. Play as a returning visitor: the app opens on a puzzle, and Progress shows the rating.
 4. Check 320x568, 375x553, 393x650, 844x390, a tablet and a desktop size, in light and dark, with the longest answers too: no scroll on the four tabs of a phone held upright, nothing cut off, the board in the same place in every state, no console errors.

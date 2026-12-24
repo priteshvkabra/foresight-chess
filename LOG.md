@@ -115,6 +115,7 @@
   - **Report a problem**, in Settings: an email that is already filled in.
   - **The private link** brings the mistakes from your own games too.
   - **Security.** No script inside the page, and the policy no longer allows any.
+  - **Top bar.** With a wide font the app name could be cut on small phones. Now it is there in full or not at all.
   - **Less code.** Old code and about 100 unused style rules are gone. Tests are in the repository and run on every push. The code is under GPLv3.
-  - **Checked.** Every position replayed. Chrome and Safari engines: 55 screens at six sizes, the first visit, answers, Settings, mistakes, no connection, full storage. Screens compared pixel by pixel with 38: only the ones that were meant to change did.
+  - **Checked.** Every position replayed. Chrome and Safari engines: 55 screens at seven sizes, one with a very wide font, the first visit, answers, Settings, mistakes, no connection, full storage. Screens compared pixel by pixel with 38: only the ones that were meant to change did.
   - **Not checked.** Real phones.
