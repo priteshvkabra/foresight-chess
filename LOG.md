@@ -83,3 +83,11 @@
   - **Fixed.** Cut buttons: "Keep my progress" in Settings, "Play Stockfish" on Last minute tips. On tablets the Games title was not in line with its cards.
   - **Checked.** The whole first visit, with a wrong move first, at ten sizes from 320x568 to 1280x800, light and dark: board does not move, nothing cut. Random taps at eight sizes: no errors. The play-throughs of 29 to 33 again. Offline, sound, damaged data, hostile pasted games.
   - **Not checked.** Real phones. Whether new visitors understand it and come back: only real people can tell.
+- 2026-12-24 (foresight-35): Home, so people can see what they get before they give it their time. From Pritesh, as a new visitor: "it just feels like 10 puzzles and my rating, with no option to go back and forth".
+  - **Home for new people.** What is here: puzzles at your level, a chess computer, a game you lost, championship matches, openings and endings. All open without a rating.
+  - **Home with a rating** is the old Path page, with one button: Next puzzle. The word Path is gone. **Learn** is a tab; it was two taps under Path.
+  - **Two kinds of screen.** The four tabs have the menu. Every other screen has the back arrow. The puzzle screen had a menu that vanished after a move. A puzzle you leave waits for you.
+  - **Simpler inside.** The separate first screen, result screen, first-visit mode and the menu that hides itself are removed. The puzzle screen follows the same layout rule as lessons, so nothing has to be pinned when the answer comes.
+  - **Fixed.** Games said "at your strength" to people without a rating.
+  - **Checked.** The whole first visit at nine sizes, light and dark: every row and back, a wrong move, ten puzzles, leaving in the middle, the phone's own back button, old addresses. Picture the move, big matches, lessons, a full game with Stockfish, endings, own mistakes, sound, offline, private link, Start fresh, the iPhone Home Screen copy (simulated). A real version 34 updating to 35 keeps the rating. Progress arriving late inside Claude. Random taps at four sizes.
+  - **Not checked.** Real phones. Whether new people understand it. "Keep your progress" scrolls 54px at 320x568.

@@ -33,19 +33,20 @@ How to work with Pritesh:
 
 ## What the visitor sees
 
-1. **The first screen is a puzzle, not a page about puzzles** (`hello()`). "Get better at chess", one quiet line, "A few puzzles a day, picked for you.", then Morphy's last move at the opera: "White can checkmate in one move." Skip and Hint like everywhere. A visitor understands the app by using it, not by reading. "Here is the first one", "Free, no sign-up" and a note about the bar and the arrow were tried and dropped: Pritesh found them too explicit, and they said what the screen shows anyway. The puzzle does not count for the rating. No menu yet.
-2. **The first ten** are ordinary puzzles on Home, with the menu. The rating forms quietly: no counter, no progress line, no announcement. Path says "6 more puzzles to see it." It used to be "Solve 10 puzzles. See where you stand.", then "1 of 10": an entrance test. People thought the app was for one visit.
-3. **After the tenth** (`reveal()`): the rating, then what else is here: play Stockfish, fix a game you lost, follow a championship game. One button: More puzzles. This is the only time we show around, because now they have seen enough to want more. No strongest skill: ten puzzles are too few to say it honestly.
-4. **Home, from then on.** One position at a time, picked for them. A label says whose move it is: "Black to move" on black, "White to move" on white, with that side's king. The other side's last move is played on the board first, so no text describes it. Under the board: only where a special position comes from. The idea's name is shown only after they move, because the name gives the answer away.
+1. **Home, for someone new** (`welcome()`). "Get better at chess", "For people who play, but never trained.", then what is here: puzzles at your level with a small board, play a chess computer, fix a game you lost, championship matches, openings and endings. Each is one tap away and works without a rating. One button: Try a puzzle. **Why:** version 34 opened straight on a puzzle. It was calm, but Pritesh said it felt like "10 puzzles to know my rating, with no way to go back and forth". People decide what to give their time to when they can see what they get.
+2. **The first puzzle** is one move from checkmate and does not count (`hello()`). The first ten form the rating quietly: no counter on the puzzle. Home says "8 more puzzles to see your rating." once they have begun.
+3. **After the tenth**, Next goes to Home, and the rating stands there with one button: Next puzzle. No separate result screen.
+4. **Puzzles** (`feed()`, at `#puzzles`). One position at a time, picked for them. Leave with the back arrow and the same position waits for you. A label says whose move it is: "Black to move" on black, "White to move" on white, with that side's king. The other side's last move is played on the board first, so no text describes it. Under the board: only where a special position comes from. The idea's name is shown only after they move, because the name gives the answer away.
    **Why was I wrong?** A move that is not the best stays on the board. The bar beside it drops, one or two sentences say what it cost, and the arrow is their best reply. Play it, or anything else, for as long as you like, then "Try again". After every answer the board stays open the same way. "Try again" gives the same position with the answer hidden, as often as you like, and never changes the rating.
-   **The same on every position:** Skip and Hint before you move, ‹ › Try again and Next after. Puzzles, big matches, Picture the move and endings on Home, every set of lesson positions, and your own mistakes. An ending lesson has only Hint: there is nothing to skip to. A skipped position counts as nothing. Pritesh noticed at once that one position offered things another did not. Nothing moves on by itself: a right answer used to jump ahead after a second, and hid the bar.
-   **Everything on Home is near your level**, today's position too (`DEEP`), and Picture the move starts with one to four moves by level.
-5. **Path.** The rating, how far to the next level (up to 3000), then the six skills as bars, strongest first: how many of your last ten of each you got right first time. The weakest is last, bold and orange, and the one button practises it. The bars replaced a ladder of levels (3000, 2200, 2000) that said very little. Before the first ten puzzles: "Find my puzzle rating". Recent positions: play any of them again, the missed ones first. A replay never changes the rating.
+   **The same on every position:** Skip and Hint before you move, ‹ › Try again and Next after. Puzzles, big matches, Picture the move and endings among the puzzles, every set of lesson positions, and your own mistakes. An ending lesson has only Hint: there is nothing to skip to. A skipped position counts as nothing. Pritesh noticed at once that one position offered things another did not. Nothing moves on by itself: a right answer used to jump ahead after a second, and hid the bar.
+   **Every puzzle is near your level**, today's position too (`DEEP`), and Picture the move starts with one to four moves by level.
+5. **Home, with a rating** (`home()`). The rating, how far to the next level (up to 3000), then the six skills as bars, strongest first: how many of your last ten of each you got right first time. The weakest is last, bold and orange, and the first row practises it. Recent positions: play any of them again, the missed ones first. A replay never changes the rating. The button is always Next puzzle. This was a tab called Path, a word that told nobody anything.
+   **Learn** (`lessons()`): the six skills, openings, strategy and foundations. It was "Pick a topic yourself", two taps under Path.
 6. **Games.** Two groups. Play: warm up (three quick puzzles, then "Last minute tips"), play Stockfish, or go to Chess.com. Learn from games: championship matches, a game you lost, your mistakes.
-   **Play Stockfish** (`stockfish()`) replaced a sample game: your own moves teach more. No clock. The bar is on, and one small icon beside the White or Black label hides or shows it, like the theme icon: filled is on, outline is off. The choice is remembered. It starts at the exact number shown on Path, 300 less for Easier and 300 more for Harder, and moves 100 after every win or loss. Below 1320, which is as weak as Stockfish goes, it sometimes picks the best of only four moves. In 80 test games between settings, each one beat the one 300 below it. Not tested against people. The game is saved after every move. **The same row as after the game:** ‹ and › to look back, Undo (your move and the reply), and a red Resign that asks once. A win with Undo does not make Stockfish stronger. Then "Find my mistakes".
+   **Play Stockfish** (`stockfish()`) replaced a sample game: your own moves teach more. No clock. The bar is on, and one small icon beside the White or Black label hides or shows it, like the theme icon: filled is on, outline is off. The choice is remembered. It starts at the exact number shown on Home, 300 less for Easier and 300 more for Harder, and moves 100 after every win or loss. Below 1320, which is as weak as Stockfish goes, it sometimes picks the best of only four moves. In 80 test games between settings, each one beat the one 300 below it. Not tested against people. The game is saved after every move. **The same row as after the game:** ‹ and › to look back, Undo (your move and the reply), and a red Resign that asks once. A win with Undo does not make Stockfish stronger. Then "Find my mistakes".
    **Your mistakes** (`mistakes()`): every move that cost you in your own games, with its board and the reason you gave. Tap one to find the better move. It replaced a chart that said "Rushed 1", which nobody could do anything with.
    Fix a game: pick a lost game with a Chess.com username (`#pick`, public site only), or paste one (`#paste`, with the steps to copy it, this device first), and fix the moves that cost the most. A game left halfway can be picked up again.
-   **Championship matches** (first under Learn from games. They were five taps away, under Path and Pick a topic, where nobody looks for games): "Read or listen" can play and speak a whole game by itself. Play a move of your own there and it stays (`mine()` in `mRead()`, through `slip()`): "The game went 4. e5", what your move does, the bar, the arrow, then "Back to the game". Only three outcomes: what it cost, "Your move is fine too.", or "stronger than Lasker's", and that only after a longer look. In 35 positions checked with full Stockfish all 9 "stronger" were right. A fourth, "a little stronger", was wrong in 2 of 5 and went. Play by ear stays strict: the task is the move you heard. The section keeps its name: "visualisation" and "notation" are trainer words. "Play by ear" is the whole game too: the first 10 moves, then "Play on" or "Stop here", and it remembers where you stopped. Lists and titles give full names (`FULL`), labels beside a board only last names.
+   **Championship matches** (first under Learn from games. They were five taps away, where nobody looks for games): "Read or listen" can play and speak a whole game by itself. Play a move of your own there and it stays (`mine()` in `mRead()`, through `slip()`): "The game went 4. e5", what your move does, the bar, the arrow, then "Back to the game". Only three outcomes: what it cost, "Your move is fine too.", or "stronger than Lasker's", and that only after a longer look. In 35 positions checked with full Stockfish all 9 "stronger" were right. A fourth, "a little stronger", was wrong in 2 of 5 and went. Play by ear stays strict: the task is the move you heard. The section keeps its name: "visualisation" and "notation" are trainer words. "Play by ear" is the whole game too: the first 10 moves, then "Play on" or "Stop here", and it remembers where you stopped. Lists and titles give full names (`FULL`), labels beside a board only last names.
 7. **Settings.** Only what has no better place: appearance (one tap: light, dark, auto), how it works, about and credits, start fresh (public site only). Sound is the speaker on the board. Openings are chosen under Openings. No "test me again": the rating corrects itself with every puzzle.
 
 8. **Keep your progress.** Under Settings, and offered on an iPhone when the rating first appears or reaches a new level. On an iPhone: two taps to put the app on the Home Screen, and the rating comes along. Anywhere: a private link that brings it back.
@@ -59,12 +60,12 @@ How to work with Pritesh:
 - Never like school: no steps, lessons to complete, grades or minutes. A list of steps with "8 min" made it feel like homework.
 - Never make anyone feel dumb. A miss says "You missed this one.", not "Wrong". But say it plainly: "Tricky one", "Not this time" and "Clean." failed, because Pritesh had to ask what they meant.
 - The end of anything must be about what the person just did, not a general tip. "Review done" with an all-purpose line felt weird right after their own game.
-- The puzzle rating is shown on Path, once after the first ten, and when it passes a level. Nowhere else, and we never explain our scale on screen: "about 200 below Lichess" was our bookkeeping, not the visitor's.
+- The puzzle rating is shown on Home, and on the puzzle screen only when it passes a level. Nowhere else, and we never explain our scale on screen: "about 200 below Lichess" was our bookkeeping, not the visitor's.
 - A number must lead to an action. A rating with no button under it is useless.
-- No empty space that waits for something. The gap under the board that filled up after a move felt weird. Now the board is as wide as the text, title, board and buttons sit together, and on a phone the result takes the place of the buttons and the menu. The board itself never moves, not by a pixel.
+- No empty space that waits for something. The gap under the board that filled up after a move felt weird. Now the board is as wide as the text, title, board and buttons sit together, and on a phone the result takes the place of the buttons. The board itself never moves, not by a pixel.
 - No unnecessary scroll on any screen size. Nothing moves or jumps between positions.
 - On phones: main button at the bottom, 20px side margins, one shared edge for title, board and button.
-- Top bar the same on every screen. Back arrow beside the name, except on the four main tabs.
+- Top bar the same on every screen. **Two kinds of screen:** the four tabs (Home, Learn, Games, Settings) have the menu and no arrow. Everything else has the back arrow, and on phones no menu. The puzzle screen once had a menu that vanished after a move, and then there was no way out.
 - All text must be fully visible: nothing cut off, nothing covered by something beside it, hints inside text boxes included. A text box gets its own line, never a button beside it. The first username box failed this.
 - Simple words. No em dashes. Say "puzzle rating", and never claim it is a game rating.
 - Free for everyone: no server, no keys, no paid service.
@@ -156,9 +157,9 @@ The phone's own font: San Francisco on Apple, Inter, Segoe UI or Roboto elsewher
 
 ### Layout
 - 20px at the sides on phones, more if the screen has a notch. Title, board and button share that edge.
-- Phones: title, board, text, button at the bottom, then four tabs.
+- Phones: title, board, text, button. Tabs only on the four main screens.
 - Desktop and tablets on their side: board left, text and button right, menu in the top bar.
-- **One block.** Title, board, text and buttons stay together. Spare space goes around them, never between, on phones and on tablets held upright. The order is always text, then buttons. Only with the board at the left (computers, a phone on its side) do the buttons of Home come right under the title, so Next stays in one place.
+- **One block.** Title, board, text and buttons stay together. Spare space goes around them, never between, on phones and on tablets held upright. The order is always text, then buttons. Only with the board at the left (computers, a phone on its side) do the buttons of the puzzle screen come right under the title, so Next stays in one place.
 - **Load first, then show** (`gate()`). A tap keeps the old screen until the new one can be drawn whole. Only after a third of a second does the old one fade a little. Never open an empty screen and fill it.
 - Text blocks stop at 62 characters wide.
 - All lesson boards have the same size, on every screen of the same phone. Between a heading and its card: 8px. Between groups: 16 to 22px.
@@ -180,14 +181,13 @@ The phone's own font: San Francisco on Apple, Inter, Segoe UI or Roboto elsewher
 - **The arrow** always means the best move, or their best reply. In your own games it once pointed at your mistake.
 - **Cards:** grey fill, 20px corners, no border, no shadow.
 - **Board:** 10px corners. The mover's side is at the bottom. The last move is yellow.
-- **Bar under the top bar:** only when there is an end to reach: a set of three or five. Home has no end, so it shows a plain hairline.
 - **Last minute tips:** always the same two habits, so they stick: checks, captures and threats, the opponent's first and then yours (every trainer), and loose pieces (Nunn). "What does your opponent want?" was a third one, until Pritesh saw that we look at their move for exactly those checks, captures and threats. Each is the saying trainers use, because that is what comes back in a game, with one full sentence that says what to do. Dropped: half phrases as explanations, a rotating tip above a list that said the same, writing your own tip, and "Two losses in a row? Stop for today", which nobody understood there.
 - **Rows:** a row says a thing once. No label and button with the same words. The whole row is the button.
 - **Icons:** thin outlines, one line weight, drawn in the code.
 - **Theme:** one icon, one tap: dark, light, system.
 
 ### Motion
-- Only when it means something: a soft glow on a right answer, the progress line filling, and the other side's move being played, so it is clear what just happened. Nothing else slides or fades between positions.
+- Only when it means something: a soft glow on a right answer, and the other side's move being played, so it is clear what just happened. Nothing else slides or fades between positions.
 - Turned off for people who ask their phone for less motion.
 
 ### Words
@@ -240,13 +240,13 @@ Plain HTML, CSS and JavaScript modules. No framework, no build step. Vercel serv
 
 ### How the next position is picked
 
-`home()` calls `choose()`, then `deal()`, and `settle()` shows the result.
+`feed()` calls `choose()`, then `deal()`, and `settle()` shows the result.
 
 - First ten: puzzles across all six skills (tactics, checkmates, attack, defence, endings, calculation), each close to the current rating.
-- After that: today's position first. Then, in every twelve, seven puzzles about 40 points above their strength, so they solve a little under half, two "Picture the move" positions, two moments from big matches and one ending, all near their level. Missed ones come back. No openings and no lesson positions on Home: they ignored the player's level and felt random. They live under "Pick a topic yourself".
+- After that: today's position first. Then, in every twelve, seven puzzles about 40 points above their strength, so they solve a little under half, two "Picture the move" positions, two moments from big matches and one ending, all near their level. Missed ones come back. No openings and no lesson positions there: they ignored the player's level and felt random. They live under Learn.
 - Obvious puzzles (one move, or taking back the piece that just landed) are left out for everyone above beginner level. The warm-up stays easy on purpose: it is there to build confidence.
 - **Scale:** inside the code, ratings stay on the Lichess puzzle scale (600 to 3200). On screen they are 200 lower, through `shown()`, so 3000 is the very top. Never print `level()` directly. We do not explain this on screen; About says it is not a game rating and may be lower than on other sites.
-- **Picture the move** (`seeing()`, `dealSee()`): the next one to four moves are written below the board and said, and the pieces stay still until the answer. The title is the turn label, like everywhere else: it was once replaced by the moves, and Pritesh missed it at once. This is where notation and blind chess are built, on Home, because nobody goes looking for them. 100 to 250 points easier than the player's level, the more moves the easier. The rating never changes; the result counts for Seeing ahead. The voice here follows the ring switch.
+- **Picture the move** (`seeing()`, `dealSee()`): the next one to four moves are written below the board and said, and the pieces stay still until the answer. The title is the turn label, like everywhere else: it was once replaced by the moves, and Pritesh missed it at once. This is where notation and blind chess are built, among the puzzles, because nobody goes looking for them. 100 to 250 points easier than the player's level, the more moves the easier. The rating never changes; the result counts for Seeing ahead. The voice here follows the ring switch.
 - Openings: one at a time, with one button. The rest are behind "See all openings".
 - The following position is prepared while the current result is on screen (`prep()`), so there is no wait.
 
@@ -261,8 +261,8 @@ Until foresight-31 four pieces of code ran puzzles and six ran a set of them. Ev
 
 - `solve()` runs every position, everywhere: the other side's move, Skip and Hint (`askRow()`), a wrong move and its reason, the arrow after two misses.
 - `series()` runs every set: one position after the other. A screen only says which positions, and what to say after each.
-- `answer()` is the answer on every lesson screen, `settle()` on Home. Same headline (`LINE`), same moves line, same buttons (`explore()`).
-- `matchText()` says who played a move from a big match and why it works, on Home and in lessons.
+- `answer()` is the answer on every lesson screen, `settle()` on the puzzle screen. Same headline (`LINE`), same moves line, same buttons (`explore()`).
+- `matchText()` says who played a move from a big match and why it works, among the puzzles and in lessons.
 - Only an ending against the engine (`endgame()`) and "Pick two moves" (`calc()`) are different exercises with their own code. The part of Picture the move before the pieces move is its own too; after that it is `solve()`.
 
 ### Judging a move
@@ -273,7 +273,7 @@ Until foresight-31 four pieces of code ran puzzles and six ran a set of them. Ev
 - **Endings:** a move that throws the result away is caught at once (`spoils`), checked with a second, longer look, and you try again.
 - All 624 daily and title-match positions, and all 147 moves in Play like a champion, have a reason, and a line of about seven half moves (`+d12` in `data/only.json`). The last 155 reasons come from full Stockfish comparing the move with the next best one. It agreed that the listed move is best in every one.
 - If the engine does not load: no bar, and a wrong move goes back by itself, as before.
-- Lesson screens: `hold()` keeps the space above the board, `snug()` makes the text fit below it, on Home `tight()`. Their last resort is `fewer()`: fewer moves in the line of moves, which has five at most. ‹ and › walk the whole line.
+- Lesson screens: `hold()` keeps the space above the board, `snug()` makes the text fit below it, on the puzzle screen `tight()`. Their last resort is `fewer()`: fewer moves in the line of moves, which has five at most. ‹ and › walk the whole line.
 
 ## Decisions, and why
 
@@ -295,10 +295,10 @@ Until foresight-31 four pieces of code ran puzzles and six ran a set of them. Ev
 ## Before every release
 
 1. Raise the cache version in `sw.js` (`const V`). Without this, offline visitors can get a mix of old and new files.
-2. Play as a new visitor: the first puzzle (also with a wrong move first), ten more, the rating, then two more.
-3. Play as a returning visitor: the rating is still there and a position shows at once.
+2. Play as a new visitor: Home, every row and back, the first puzzle (also with a wrong move first), ten more, the rating, then two more.
+3. Play as a returning visitor: Home shows the rating, and Next puzzle opens at once.
 4. Check 320x568, 375x553, 393x753, 844x390 and a desktop size, in light and dark: no scroll on Home, nothing cut off, no console errors.
-5. Copy changed app files to the Claude copy. Leave its `index.html` head alone, it is different. Never clear its database.
+5. Copy changed app files to the Claude copy. Its `index.html` is different: change only what the menu needs, never the head. Never clear its database.
 6. Show Pritesh, and ask before pushing.
 7. Add one dated line to `LOG.md`: what changed, what was checked, what was not.
 
@@ -307,9 +307,11 @@ Until foresight-31 four pieces of code ran puzzles and six ran a set of them. Ev
 - Opening every screen is not an audit. "Keep my progress" was cut in half behind "Start fresh?", and "Play Stockfish" on Last minute tips: both appear only after taps. Tap through at random at every size, and check every state for text that is cut, covered or tight in its button. Then look at the pictures: the text once lay under the buttons and every test passed.
 
 - `fit()` goes back to the roomiest layout when even the tightest one is more than a quarter too tall. So a new row on a list screen can add much more scroll than its own height: Games did that when "Your mistakes" came. Test every list with all its rows (`c1` to `c4` must really save space).
-- Under the board on Home there is room for one line. Anything longer pushes the buttons down (`#px`), it must never have a fixed height: two lines once slid under Skip and Hint.
-- `data-first` hides the menu and the speaker for a new visitor. Inside Claude the progress can arrive late, so `frame()` clears it on every screen.
-- `fit()` hides small text on list screens to avoid scrolling (classes `c1` to `c5`). It once hid the meanings of the chess terms on taller phones, though not on the size used for testing. Give a list the class `terms` when its small text must always show, and test at 393x753 too.
+- Under the board on the puzzle screen there is room for one line. Anything longer pushes the buttons down (`#px`), it must never have a fixed height: two lines once slid under Skip and Hint.
+- Inside Claude the progress arrives a moment late. `home()` waits for it (`KNOWN`), or a returning player would see the page for new people first.
+- Old addresses must keep working: `#path` and unknown ones open Home. `#home` was the puzzle screen until foresight-34.
+- A test that only asks "does it overlap?" passes when the text is missing. Ask also "is it there?".
+- `fit()` hides small text on list screens to avoid scrolling (classes `c1` to `c4`). It once hid the meanings of the chess terms on taller phones, though not on the size used for testing. Give a list the class `terms` when its small text must always show, and test at 393x753 too.
 - Icon and preview addresses are full `https://foresight-chess.vercel.app` links. If the address changes, change them all in `index.html`. On a local copy the browser blocks these images; that is expected.
 - `sw.js` must not store `og.png`. When the banner changes, raise `?v=` on its address in `index.html`, or WhatsApp keeps showing the old one.
 - iPhones cut web sound when you leave the app, and may still report it as running. `voice.js` treats the sound as lost after every return and rebuilds it on the next touch.

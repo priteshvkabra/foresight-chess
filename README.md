@@ -8,11 +8,11 @@ By Pritesh Vijay Kabra.
 
 ## What it does
 
-- **Opens on a position.** No lessons to choose. You play a move, then see what the idea was called
+- **See what is here first.** Home shows it all: puzzles, a chess computer, your lost games, championship matches, openings and endings. No sign-up, nothing to finish first
 - **One number.** Your puzzle rating moves as you play, up to 3000. It is not a game rating
 - **A mix that fits you.** Mostly puzzles at your strength, with today's position, moves from big matches, endings against the engine, and the ones you missed
 - **Look back.** Recent positions, the missed ones first. Play any of them again
-- **Path.** Your rating, six skills from strongest to weakest, and one button to practise the weakest
+- **Home.** Your rating, six skills from strongest to weakest, the next puzzle, and practice for the weakest
 - **The reason, every time.** After each puzzle: what the move does in that exact position
 - **Your progress is yours.** Saved on your device. A private link brings it back on any phone or computer
 - **32,031 puzzles.** Picked a little above your level. Only the ones near you are downloaded, and they work offline
