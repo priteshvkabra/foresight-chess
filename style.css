@@ -199,10 +199,10 @@ header{padding-block:calc(4px + env(safe-area-inset-top,0px)) 4px!important;min-
 /* green when you got it, so it reads at a glance */
 .play.said #tk{color:var(--good)}.moves b{font-weight:600;color:var(--ink)}
 /* Progress: six skills, strongest first, so the picture is clear before you read a word */
-.bars{display:grid;gap:10px}.bars p{margin:0}.bars ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}.bars li{display:grid;grid-template-columns:7.3em 1fr 4.2em;align-items:center;gap:12px;line-height:1.25}.bars i{height:8px;border-radius:4px;background:linear-gradient(var(--go),var(--go)) 0/var(--p) 100% no-repeat var(--fill)}.bars b{font-weight:400;color:var(--soft);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.bars .low span,.bars .low b{font-weight:600;color:var(--ink)}.bars .low i{background-image:linear-gradient(var(--arrow),var(--arrow))}
-.home.climb.c1 .bars ul{gap:9px}.home.climb.c2 .bars ul,.home.climb.c3 .bars ul{gap:6px}.home.climb.c3 .bars,.home.climb.c4 .bars{gap:6px}.home.climb.c4 .bars ul{gap:3px}
+.bars{display:grid;gap:10px}.bars p{margin:0}.bars ul{list-style:none;margin:0;padding:0}.bars li>*{display:grid;grid-template-columns:7.3em 1fr 4.2em;align-items:center;gap:12px;line-height:1.25;min-height:var(--row,44px);color:inherit;text-decoration:none}.bars li>a{grid-template-columns:7.3em 1fr 4.2em .5em}.bars li>a::after{content:'›';color:var(--soft);text-align:right}@media(max-width:340px){.bars li>*{gap:8px!important}}.bars i{height:8px;border-radius:4px;background:linear-gradient(var(--go),var(--go)) 0/var(--p) 100% no-repeat var(--fill)}.bars b{font-weight:400;color:var(--soft);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.bars .low span,.bars .low b{font-weight:600;color:var(--ink)}.bars .low i{background-image:linear-gradient(var(--arrow),var(--arrow))}
+.home.climb.c2{--row:40px}.home.climb.c3{--row:34px}.home.climb.c4{--row:32px}.bars{gap:2px}
 /* a phone on its side: rating and button left, skills and lists right, no scroll */
-@media(max-height:500px) and (orientation:landscape){.home.climb:has(.bars){display:grid;grid-template-columns:1fr 1.3fr;grid-template-rows:auto auto 1fr;gap:12px 48px;min-height:0;max-width:none;align-items:start}.home.climb:has(.bars)>.stack{grid-area:1/1}.home.climb:has(.bars)>.cta{grid-area:2/1;margin:0}.home.climb:has(.bars)>.bars{grid-area:1/2/3/3}.home.climb:has(.bars)>.today{grid-area:3/1/4/3;display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.home.climb .bars ul{gap:4px}.home.climb .bars{gap:6px}.home.climb:has(.bars)>.today li{border:0}}
+@media(max-height:500px) and (orientation:landscape){.home.climb:has(.bars){display:grid;grid-template-columns:1fr 1.3fr;grid-template-rows:auto auto 1fr;gap:12px 48px;min-height:0;max-width:none;align-items:start}.home.climb:has(.bars)>.stack{grid-area:1/1}.home.climb:has(.bars)>.cta{grid-area:2/1;margin:0}.home.climb:has(.bars)>.bars{grid-area:1/2/3/3}.home.climb:has(.bars)>.today{grid-area:3/1/4/3}.home.climb:has(.bars)>.today li{border:0}}
 /* keep your progress */
 .inl{width:1.25em;height:1.25em;vertical-align:-.25em;fill:none;stroke:var(--tint);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.keepv input,.gms1 input{font:inherit;min-height:50px;min-width:0;flex:1;border:0;border-radius:14px;background:var(--fill);color:var(--ink);padding:0 16px}.keepv #ke:empty{display:none}.keepv #kb{flex:none}.kin summary{color:var(--tint);min-height:44px;display:flex;align-items:center;list-style:none;cursor:pointer}.kin summary::-webkit-details-marker{display:none}.kin .row{margin-top:4px}
 /* The puzzle screen. Before a move: title, board, one line for hints, buttons, held together as one block. No empty space waiting for an explanation */
@@ -259,7 +259,7 @@ h1,.say,.res .head h2,.nob .head h2,.tip .head h2,.rvw .head h2{font-size:var(--
 /* marks, not text: the name, the arrows on buttons, the letters on the board */
 .logo{font-size:22px}@media(max-width:374px){.logo{font-size:18px}}@media(min-width:3000px){.logo{font-size:36px}}.step{font-size:26px}.cl,.cd{font-size:10px}
 /* the tightest step on small phones: space goes first, then the one line you can do without */
-@media(max-width:640px){.home.climb.c4{gap:3px}.home.climb.c4 .bars li{line-height:1.15}.home.deep.c4 ol.today a{padding-block:2px;min-height:40px}.deep.terms.c4 .two2 small{line-height:1.25}.game.c4 .tight>p:last-child{display:none}.home.deep.c4{gap:6px}.home.climb.c4 .bars ul{gap:2px}.gms.c4 .stack{gap:5px}}
+@media(max-width:640px){.home.climb.c4{gap:3px}.home.deep.c4 ol.today a{padding-block:2px;min-height:40px}.deep.terms.c4 .two2 small{line-height:1.25}.game.c4 .tight>p:last-child{display:none}.home.deep.c4{gap:6px}.gms.c4 .stack{gap:5px}}
 .gms h1{grid-column:1/-1}@media(min-width:641px) and (orientation:landscape){.gms{row-gap:24px}}@media(max-height:500px) and (orientation:landscape){.play.nob .head{padding-top:2px}.gms{row-gap:10px}}
 @media(max-width:640px){.home.deep.c4:has(.sk6) .h3{display:none}}@media(max-height:500px) and (orientation:landscape){.play.feed.lesson{align-items:start;grid-template-rows:auto 1fr}.play.nob .steps li{padding:7px 0}}
 /* the picture card: its three lines fill exactly the space kept for them */
@@ -341,3 +341,16 @@ button:disabled{opacity:.35;cursor:default}
 /* Settings starts where every other page starts, and a phone on its side has the same page width everywhere */
 @media(min-width:641px) and (orientation:portrait){#set main{padding-top:12px}}
 @media(max-height:500px) and (orientation:landscape){#set main{padding-top:8px}header{min-height:54px}.gms{max-width:640px!important;width:100%;margin-inline:auto!important}}
+/* ---------- computers and tablets on their side: the top bar, the board and the text share the same two edges, and the board uses the height there is */
+@media(min-width:641px) and (min-height:501px) and (orientation:landscape){
+ :root{--t:clamp(260px,34vw,400px);--g:56px;--b:min(100dvh - 57px - 60px,100vw - 72px - var(--g) - var(--t));--f:calc(var(--b) + var(--g) + var(--t))}
+ header{width:var(--f)!important;max-width:none!important;margin-inline:auto!important;padding-inline:0!important}
+ .logo{padding-left:0!important}
+ main{max-width:none!important;padding:20px 0 40px!important}
+ .play.lesson:not(.nob){width:var(--f)!important;height:var(--b);margin-inline:auto!important;grid-template-columns:var(--b) var(--t)!important;gap:0 var(--g)!important;padding:0!important}
+ /* the text stands beside the middle of the board and starts at one place on every screen. The space above it gives way when a screen has more to say */
+ .play.lesson:not(.nob){grid-template-areas:'b .' 'b h' 'b p'!important;grid-template-rows:minmax(0,calc(var(--b)*.3)) auto minmax(min-content,1fr)!important}.play:not(.nob) #px{margin-top:14px}
+ .play.feed .ctx{display:none!important}
+ /* the box for typing a move stands in the text column, on the line where the board ends */
+ .play:not(.nob) .bdw{position:relative;height:0;align-self:start}.play:not(.nob) .tools:has(input){position:absolute;left:calc(100% + var(--g));top:var(--b);translate:0 -100%;width:var(--t)!important;margin:0!important}.play:has(.tools input) #px{padding-bottom:64px}
+}

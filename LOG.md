@@ -139,3 +139,11 @@
   - **New test.** Games that have started, with a message on screen, at all eight sizes. Until now the tests only opened these screens.
   - **Checked.** The hint at 12 screen sizes in both engines. 188 states one tap further than before at four phone sizes: no other fault.
   - **Not checked.** Real phones.
+- 2026-12-25 (foresight-43): The Mac, as tidy as the phone, and practise what you like.
+  - **Practise any skill.** Under Progress every skill can be tapped. Before, only the weakest one had a button. On a phone on its side, the count beside "Your mistakes" stood in the middle of the row. Now it stands at the right.
+  - **One frame on a computer.** The logo, the board and the text now share the same edges. The board stood up to 85px to the right of the logo.
+  - **The text stands beside the middle of the board**, at one height on every screen. At the top, the right side looked empty.
+  - **A bigger board.** It uses the height of the window: 579px instead of 512px on Pritesh's Mac.
+  - The box for typing a move stands beside the board, on the line where the board ends. The list of moves gets shorter in a low window, so nothing scrolls.
+  - **Checked.** 53 screens at seven computer sizes, and two in the engine of Safari. 80 screens on phones and upright tablets compared with 42: only Progress changed. Three new tests. Also checked again: no keys in the history, no other address contacted, no cookies, code hidden in a pasted game does not run, damaged progress still opens.
+  - **Not checked.** Real phones.
