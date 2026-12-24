@@ -1,8 +1,8 @@
 # Foresight Chess
 
-How far could you go in chess? Solve 10 puzzles and see where you stand. After that, every position is picked for you. Free, no ads.
+Get better at chess, a few puzzles a day. Each one is picked for your level, and each answer is explained. Free, no ads.
 
-For people who already play, and wonder how far they could go.
+For people who already know the moves but never trained.
 
 By Pritesh Vijay Kabra.
 

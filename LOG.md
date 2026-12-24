@@ -74,3 +74,12 @@
   - **Fixed.** A list one row too tall fell back to its roomiest layout. Long answers could run under the buttons on small Android phones.
   - **Checked.** 45 screens at 11 sizes for covered, cut, overlapping or small text, taps under 40px and scroll, light and dark. The full play-throughs of 30, 31 and 32 again. Left: 2px of scroll on Path and Games at 320x568, and lists scroll with the phone on its side.
   - **Not checked.** Real phones.
+- 2026-12-24 (foresight-34): The first visit, rebuilt. It asked for ten puzzles before giving anything, like an entrance test, and sounded like a quiz you take once.
+  - **First screen.** A real puzzle, playable at once: Morphy's last move. One headline, one quiet line. Wrong moves are explained there too. It does not count for the rating.
+  - **First ten.** No counter, no progress line. The rating forms quietly. After the tenth: the rating, and three things beyond puzzles.
+  - **Banner, link text and README** say "Get better, a few puzzles a day" instead of "How far could you go? Solve 10 puzzles".
+  - **Load first, then show.** A tap keeps the old screen until the new one is ready, instead of opening an empty one.
+  - **Layout.** Menu labels 13 to 15px. Title, board, text and buttons are one block on phones and upright tablets; spare space goes around them. On a computer Next is on the same row as the other buttons.
+  - **Fixed.** Cut buttons: "Keep my progress" in Settings, "Play Stockfish" on Last minute tips. On tablets the Games title was not in line with its cards.
+  - **Checked.** The whole first visit, with a wrong move first, at ten sizes from 320x568 to 1280x800, light and dark: board does not move, nothing cut. Random taps at eight sizes: no errors. The play-throughs of 29 to 33 again. Offline, sound, damaged data, hostile pasted games.
+  - **Not checked.** Real phones. Whether new visitors understand it and come back: only real people can tell.

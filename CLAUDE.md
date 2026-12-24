@@ -33,9 +33,9 @@ How to work with Pritesh:
 
 ## What the visitor sees
 
-1. **Landing.** "How far could you go in chess? Solve 10 puzzles. See where you stand." One button: Start puzzle 1. The board shows Morphy's last move at the opera, with an arrow, so it is clear what a puzzle asks. No menu until they start.
-2. **Ten puzzles.** "1 of 10" at the top. The rating moves fast at first, then settles.
-3. **The answer.** "Your puzzle rating: 1420". No strongest skill: ten puzzles are too few to say it honestly.
+1. **The first screen is a puzzle, not a page about puzzles** (`hello()`). "Get better at chess", one quiet line, "A few puzzles a day, picked for you.", then Morphy's last move at the opera: "White can checkmate in one move." Skip and Hint like everywhere. A visitor understands the app by using it, not by reading. "Here is the first one", "Free, no sign-up" and a note about the bar and the arrow were tried and dropped: Pritesh found them too explicit, and they said what the screen shows anyway. The puzzle does not count for the rating. No menu yet.
+2. **The first ten** are ordinary puzzles on Home, with the menu. The rating forms quietly: no counter, no progress line, no announcement. Path says "6 more puzzles to see it." It used to be "Solve 10 puzzles. See where you stand.", then "1 of 10": an entrance test. People thought the app was for one visit.
+3. **After the tenth** (`reveal()`): the rating, then what else is here: play Stockfish, fix a game you lost, follow a championship game. One button: More puzzles. This is the only time we show around, because now they have seen enough to want more. No strongest skill: ten puzzles are too few to say it honestly.
 4. **Home, from then on.** One position at a time, picked for them. A label says whose move it is: "Black to move" on black, "White to move" on white, with that side's king. The other side's last move is played on the board first, so no text describes it. Under the board: only where a special position comes from. The idea's name is shown only after they move, because the name gives the answer away.
    **Why was I wrong?** A move that is not the best stays on the board. The bar beside it drops, one or two sentences say what it cost, and the arrow is their best reply. Play it, or anything else, for as long as you like, then "Try again". After every answer the board stays open the same way. "Try again" gives the same position with the answer hidden, as often as you like, and never changes the rating.
    **The same on every position:** Skip and Hint before you move, ‹ › Try again and Next after. Puzzles, big matches, Picture the move and endings on Home, every set of lesson positions, and your own mistakes. An ending lesson has only Hint: there is nothing to skip to. A skipped position counts as nothing. Pritesh noticed at once that one position offered things another did not. Nothing moves on by itself: a right answer used to jump ahead after a second, and hid the bar.
@@ -143,7 +143,7 @@ The phone's own font: San Francisco on Apple, Inter, Segoe UI or Roboto elsewher
 
 | Name | Job | iPhone | Short phone (600px or less) | Computer |
 |---|---|---|---|---|
-| `--f-tab` | Menu labels | 13 | 13 | 17 |
+| `--f-tab` | Menu labels | 15 | 15 | 17 |
 | `--f-s` | Second lines, labels, lines of moves | 16 | 15 | 16 |
 | `--f-b` | Everything you read or tap | 18 | 17 | 18 |
 | `--f-h` | The task, the side to move | 22 | 20 | 28 |
@@ -158,6 +158,8 @@ The phone's own font: San Francisco on Apple, Inter, Segoe UI or Roboto elsewher
 - 20px at the sides on phones, more if the screen has a notch. Title, board and button share that edge.
 - Phones: title, board, text, button at the bottom, then four tabs.
 - Desktop and tablets on their side: board left, text and button right, menu in the top bar.
+- **One block.** Title, board, text and buttons stay together. Spare space goes around them, never between, on phones and on tablets held upright. The order is always text, then buttons. Only with the board at the left (computers, a phone on its side) do the buttons of Home come right under the title, so Next stays in one place.
+- **Load first, then show** (`gate()`). A tap keeps the old screen until the new one can be drawn whole. Only after a third of a second does the old one fade a little. Never open an empty screen and fill it.
 - Text blocks stop at 62 characters wide.
 - All lesson boards have the same size, on every screen of the same phone. Between a heading and its card: 8px. Between groups: 16 to 22px.
 - White space is part of the design. Bigger text is paid for with fewer words and rows, never with a crowded screen.
@@ -169,7 +171,7 @@ The phone's own font: San Francisco on Apple, Inter, Segoe UI or Roboto elsewher
 - **‹ and ›** (`explore()`): along the best line, and past its end › plays the engine's best move. The arrow is always the move › would play. Going back onto the line brings the first text back.
 - **The moves box** (`sheet()`): the moves played, two to a row. It shows what was played, never an empty next row: with room for one row, that was all Pritesh saw. Swipe it, or tap a move to see that moment. During play `peek()` does it, and the green button is "Back to your move". After a game `explore()` does it. Same box and same ‹ › everywhere.
 - **Playing in your head** (`inHead()`): on every board where the pieces stay still or are hidden, the screen says "Tap two squares: where your piece is, then where it goes." and every tap gets an answer: which piece you picked, that it has left that square, or that it can't go there. The moves to picture always stay in view: the first version replaced them with the message.
-- **Counting a set:** "3 of 5" stands in the top bar, like "3 of 10" for the first ten. "Defending, 3 of 5" under the board read like a score. `nth()` does it for every set, always left of the speaker. A label beside the board never carries a count: "Play like Magnus Carlsen: 1 of 5" broke over two lines.
+- **Counting a set:** "3 of 5" stands in the top bar. "Defending, 3 of 5" under the board read like a score. `nth()` does it for every set, always left of the speaker. A label beside the board never carries a count: "Play like Magnus Carlsen: 1 of 5" broke over two lines.
 - **Tap targets:** at least 44px high.
 - **Speaker:** top right, on every screen with a board. It shows what can really be heard, not just the setting: crossed out when the sound is off, and when an iPhone has cut it.
 - **Turn label:** on every board where you play a side, and the only place that says which side you are. Word, colour and king say the same thing. Two sizes: "Black to move" as the title when the task is to find the move, and a small "Black" at the top right when the title says something else. `ask()` puts it there, so a new screen gets it by itself; `goalOr()` turns "Find the move for White." into the big label, so no screen says it twice. Where you play both sides (title games), it shows only while you try your own moves, and then all the time. After an answer there is no label: it named the other side, right after you had played White. Check all boards after any change to a title: exactly one label where you play a side. Not on screens where you play both sides. Tried and dropped: "You're White. Your move." (too much to read) and a king in a round chip (nobody knew what it meant).
@@ -178,7 +180,7 @@ The phone's own font: San Francisco on Apple, Inter, Segoe UI or Roboto elsewher
 - **The arrow** always means the best move, or their best reply. In your own games it once pointed at your mistake.
 - **Cards:** grey fill, 20px corners, no border, no shadow.
 - **Board:** 10px corners. The mover's side is at the bottom. The last move is yellow.
-- **Bar under the top bar:** only when there is an end to reach: the first ten, or a set of five. Home has no end, so it shows a plain hairline.
+- **Bar under the top bar:** only when there is an end to reach: a set of three or five. Home has no end, so it shows a plain hairline.
 - **Last minute tips:** always the same two habits, so they stick: checks, captures and threats, the opponent's first and then yours (every trainer), and loose pieces (Nunn). "What does your opponent want?" was a third one, until Pritesh saw that we look at their move for exactly those checks, captures and threats. Each is the saying trainers use, because that is what comes back in a game, with one full sentence that says what to do. Dropped: half phrases as explanations, a rotating tip above a list that said the same, writing your own tip, and "Two losses in a row? Stop for today", which nobody understood there.
 - **Rows:** a row says a thing once. No label and button with the same words. The whole row is the button.
 - **Icons:** thin outlines, one line weight, drawn in the code.
@@ -204,13 +206,12 @@ The phone's own font: San Francisco on Apple, Inter, Segoe UI or Roboto elsewher
 | Wrong first, then right | Found it on the second try. |
 | More slips, then right | You got there in the end. |
 | Needed the answer | You missed this one. (and the moves below start with "Answer:") |
-| Tenth puzzle | Your puzzle rating: 1420 |
 | Next level | Your puzzle rating passed 1800. |
 - Moves carry their number: 12. Nf3, 12… Nc6.
 
 ### Logo and banner
 - A cream pawn (#eceee0) in front of a lighter green queen (#4f8a62), on green (#2f6b43).
-- Banner 1200x630: logo left, words right. "Free chess training", "Foresight Chess", "How far could you go?"
+- Banner 1200x630: logo left, words right. "Foresight Chess", "Get better, a few puzzles a day". The link title says "training at your level". The words must promise a habit, never a single test.
 
 ## How it is built
 
@@ -285,7 +286,7 @@ Until foresight-31 four pieces of code ran puzzles and six ran a set of them. Ev
 | No bar before the first move | Pritesh asked for a bar while solving. Shown from the start it gives the puzzle away, so it comes with the first move and stays |
 | Name: Foresight Chess | Foresight is seeing what is coming, the main skill in chess. "Chess" makes it clear to everyone |
 | Logo: a pawn in front of a queen | What you are, and what you could become |
-| Line: "How far could you go?" | The app can answer it today: the rating and the path to 3000. "Just a game, or something more?" asked a question it could not answer yet. Bring it back with "Is chess for me?" |
+| Line: "Get better, a few puzzles a day" | "How far could you go? Solve 10 puzzles" sounded like a quiz you do once. People who keep coming back are the point, so the line says what you get and how often. "Just a game, or something more?" can come with "Is chess for me?" |
 | Knocks, not a talking voice | "Knight takes f3" is one more thing to decode, and words joined from clips sound slow and odd. Two voices failed Pritesh's test, one of them Indian English. Phone voices differ too much between iPhones. Any new voice must be whole recorded moves, and he hears samples first |
 | Moves sound like wood, from real recordings | The first knock was made in code from three tones. Pritesh heard music, not chess. He picked this one ("A") out of four samples. It is mixed from Kenney's Impact Sounds, public domain (CC0). Never copy the sound files of Chess.com or Lichess |
 | Single word clips are fine on listening screens | Pritesh said so on 23 December 2026. All moves of all 23 games can be said with them, so a new game needs no new recording |
@@ -294,7 +295,7 @@ Until foresight-31 four pieces of code ran puzzles and six ran a set of them. Ev
 ## Before every release
 
 1. Raise the cache version in `sw.js` (`const V`). Without this, offline visitors can get a mix of old and new files.
-2. Play as a new visitor: landing, ten puzzles, the answer, then two more.
+2. Play as a new visitor: the first puzzle (also with a wrong move first), ten more, the rating, then two more.
 3. Play as a returning visitor: the rating is still there and a position shows at once.
 4. Check 320x568, 375x553, 393x753, 844x390 and a desktop size, in light and dark: no scroll on Home, nothing cut off, no console errors.
 5. Copy changed app files to the Claude copy. Leave its `index.html` head alone, it is different. Never clear its database.
@@ -303,7 +304,9 @@ Until foresight-31 four pieces of code ran puzzles and six ran a set of them. Ev
 
 ## Traps
 
-- `fit()` goes back to the roomiest layout when even the tightest one does not fit. So a new row on a list screen can add much more scroll than its own height: Games did that when "Your mistakes" came. Test every list with all its rows (`c1` to `c4` must really save space).
+- Opening every screen is not an audit. "Keep my progress" was cut in half behind "Start fresh?", and "Play Stockfish" on Last minute tips: both appear only after taps. Tap through at random at every size, and check every state for text that is cut, covered or tight in its button. Then look at the pictures: the text once lay under the buttons and every test passed.
+
+- `fit()` goes back to the roomiest layout when even the tightest one is more than a quarter too tall. So a new row on a list screen can add much more scroll than its own height: Games did that when "Your mistakes" came. Test every list with all its rows (`c1` to `c4` must really save space).
 - Under the board on Home there is room for one line. Anything longer pushes the buttons down (`#px`), it must never have a fixed height: two lines once slid under Skip and Hint.
 - `data-first` hides the menu and the speaker for a new visitor. Inside Claude the progress can arrive late, so `frame()` clears it on every screen.
 - `fit()` hides small text on list screens to avoid scrolling (classes `c1` to `c5`). It once hid the meanings of the chess terms on taller phones, though not on the size used for testing. Give a list the class `terms` when its small text must always show, and test at 393x753 too.
