@@ -325,7 +325,7 @@ button:disabled{opacity:.35;cursor:default}
 
 /* ---------- one frame for every screen. Nothing above decides where a board stands, how big it is, or how wide a page is.
    Above a board: one line for the label, one for the task. Both always have their height, so no text can push the board. A label that needs two lines is too long: shorten it */
-.play:not(.feed) .ctx{height:28px}.play #lb{white-space:nowrap}
+.play:not(.feed) .ctx{height:28px}.play #lb,.play:not(.feed,.nob,.rvw,.tip,.res) #tk{white-space:nowrap}
 /* phones held upright. Lessons and puzzles stand at the same height as soon as the phone is tall enough for the label line */
 @media(max-width:640px) and (orientation:portrait){.play:not(.feed){--w:min(100cqw,max(210px,100cqh - 284px));--up:max(0px,min(44px,100cqh - var(--w) - 340px));padding-top:var(--up)}.play:not(.feed) #bd{width:var(--w)!important}}
 /* tablets and computers: puzzles keep the label line too, empty, so their title and board stand where they do in a lesson */

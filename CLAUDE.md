@@ -174,7 +174,7 @@ The phone's own font: San Francisco on Apple, Inter, Segoe UI or Roboto elsewher
 - **One frame for every screen** (the last block of `style.css`). It alone decides where a board stands, how big it is and how wide a page is. Never size or place a board for a single screen: that is how twelve rules came about, and on a tall phone the boards stood at three different heights. Found by the owner on 24 December 2026, because every test compared a board only with itself.
   - Phones upright: every lesson board has one place and one size, puzzles have one, and from about 780px of height both are the same place. On shorter phones lessons need a line more above the board, so theirs starts 40px lower.
   - Tablets and computers: puzzles and lessons share one board, one text column and one title height. Every page is one column of 600px with the same left edge.
-  - **Above a board: one line for the label, one for the task, always at full height.** Text can never push a board. A label that is too long loses its last part by itself (`name1()`), so put the important words first. A task that needs two lines on a small phone is too long.
+  - **Above a board: one line for the label, one for the task, always at full height.** Text can never push a board. A label that is too long loses its last part by itself (`name1()`), so put the important words first. The task gets a little smaller before it would break (`oneLine()`), which only happens with a wide font. One that is long with a normal font is too long.
   - When a lesson has too much text for its board, `snug()` takes away space, then size down to `--f-s`, then the last sentence. The board keeps its size.
 - Between a heading and its card: 8px. Between groups: 16 to 22px.
 - White space is part of the design. Bigger text is paid for with fewer words and rows, never with a crowded screen.
@@ -312,7 +312,7 @@ Until foresight-31 four pieces of code ran puzzles and six ran a set of them. Ev
 
 ## Before every release
 
-1. Raise the version in `sw.js` (`const V`) and `app.js` (`const VER`). Without this, offline visitors can get a mix of old and new files. Then `npm install` once and `npm test`: every position is replayed, and the app is played in the engines of Chrome and Safari at seven sizes, one with a very wide font, with the real security headers. GitHub runs the same on every push. It does not replace steps 2 to 4.
+1. Raise the version in `sw.js` (`const V`) and `app.js` (`const VER`). Without this, offline visitors can get a mix of old and new files. Then `npm install` once and `npm test`: every position is replayed, and the app is played in the engines of Chrome and Safari at eight sizes, two with a very wide font, with the real security headers. GitHub runs the same on every push. It does not replace steps 2 to 4.
 2. Play as a new visitor: the welcome page, every row and back, the first puzzle (also with a wrong move first), ten more, the rating, then two more.
 3. Play as a returning visitor: the app opens on a puzzle, and Progress shows the rating.
 4. Check 320x568, 375x553, 393x650, 844x390, a tablet and a desktop size, in light and dark, with the longest answers too: no scroll on the four tabs of a phone held upright, nothing cut off, the board in the same place in every state, no console errors.
