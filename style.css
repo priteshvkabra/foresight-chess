@@ -44,7 +44,7 @@ summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax
 @media(min-width:1800px){header,main{max-width:1500px}button{min-height:50px;border-radius:25px}}
 @media(min-width:3000px){header,main{max-width:2400px}.seg{max-width:680px}button,button.main,.seg button,input,.tools input{min-height:76px;border-radius:38px;padding-inline:34px}textarea{min-height:170px;border-radius:24px}.today,.group{border-radius:34px;padding:0 36px!important}summary{padding:30px 0}}
 @media(max-width:350px){nav a{padding:11px 5px;}}
-.link{padding-inline:0}#bk,#tl{display:none}#tl button{background:none;padding:0;width:44px;min-height:44px;color:var(--soft);display:grid;place-items:center}#tl svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.inplay #tl{display:flex;order:4}.inplay nav{margin-left:auto}#eye,#flp{display:none!important}.play{grid-template-areas:'b h' 'b p';grid-template-rows:auto 1fr}#px{grid-area:p;display:grid;gap:20px;align-content:start}.play #pn{grid-area:auto}
+.link{padding-inline:0}#bk,#tl{display:none}#tl button{background:none;padding:0;width:44px;min-height:44px;color:var(--soft);display:grid;place-items:center}#tl svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.inplay #tl{display:flex;order:4}.inplay header nav{margin-left:auto}#eye,#flp{display:none!important}.play{grid-template-areas:'b h' 'b p';grid-template-rows:auto 1fr}#px{grid-area:p;display:grid;gap:20px;align-content:start}.play #pn{grid-area:auto}
 #ac{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#ac:empty{display:none}#ac .row{display:contents}.nob .say:not(.mid){text-align:center;padding:28px 0 8px}.nob .msg{text-align:center}.step{min-width:52px;padding:0;line-height:1}.mid{line-height:1.35}
 .nob .bdw{display:none}.play.nob{grid-template-columns:minmax(0,1fr);grid-template-areas:'h' 'p';max-width:560px;margin-inline:auto}
 @media(max-width:640px){summary{grid-template-columns:minmax(0,1fr) auto}summary p{grid-column:1/-1!important}}ol.today{list-style:none;margin:0}ol.today a{justify-content:flex-start;gap:14px;align-items:center}ol.today a span:nth-child(2){flex:1;color:inherit;white-space:normal}ol.today b{font-weight:500;color:var(--soft);width:18px;text-align:center}.loop a{color:var(--soft)}.loop .cur a{color:var(--ink);font-weight:600}.loop .cur b{color:var(--tint)}
@@ -77,7 +77,7 @@ ol.say3s{list-style:none;margin:0}.say3s li+li{border-top:1px solid var(--line)}
 main{padding-top:12px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .home #bd{display:none}.home .top{display:block}.home{gap:20px}
 .lesson:not(.play){gap:20px;grid-template-columns:minmax(0,1fr)}#pgn{min-height:112px}
-.inplay .logo,.inplay nav{display:none}.inplay #bk{display:block;padding:12px 8px 12px 0;color:var(--tint);white-space:nowrap}.inplay #tl{margin-left:auto;margin-right:-10px;gap:2px}#eye,#flp{display:grid!important}.still #eye,.still #flp,.noboard #eye,.noboard #flp{display:none!important}
+.inplay .logo{display:none}.inplay #bk{display:block;padding:12px 8px 12px 0;color:var(--tint);white-space:nowrap}.inplay #tl{margin-left:auto;margin-right:-10px;gap:2px}#eye,#flp{display:grid!important}.still #eye,.still #flp,.noboard #eye,.noboard #flp{display:none!important}
 .inplay header{padding-block:calc(2px + env(safe-area-inset-top,0px)) 2px}.inplay main{padding-top:4px;padding-bottom:0}
 .play,.play.nob{display:flex;flex-direction:column;align-items:stretch;gap:14px;max-width:600px;margin-inline:auto;min-height:100cqh}
 .play .head{order:-1;gap:4px}.play #lb{line-height:1.35}.play .head h2{line-height:1.2}.play.nob .head{padding-top:16px;gap:8px}.play.res .head{padding-top:max(24px,22cqh)}
@@ -136,7 +136,7 @@ main{padding-top:12px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px)
 .set .ico1{width:52px;height:44px;padding:0;display:grid;place-items:center;border-radius:22px}.ico1 svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .road{display:flex;gap:4px;margin:2px 0 8px}.road i{flex:1;height:4px;border-radius:4px;background:var(--line)}.road i.on{background:var(--go)}
 .tabs{display:none}
-@media(max-width:640px){header nav{display:none}.tabs{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);background:var(--bg);padding:0 8px env(safe-area-inset-bottom,0px);z-index:5}.tabs a{display:grid;justify-items:center;align-content:center;gap:2px;height:58px;padding:0;font-weight:500;color:var(--soft)}.tabs a.on{color:var(--tint)}.tabs svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.inplay .tabs{display:none}
+@media(max-width:640px){header nav{display:none}.tabs{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);background:var(--bg);padding:0 8px env(safe-area-inset-bottom,0px);z-index:5}.tabs a{display:grid;justify-items:center;align-content:center;gap:2px;height:50px;padding:0;font-weight:500;line-height:1.2;color:var(--soft)}.tabs a.on{color:var(--tint)}.tabs svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.sub .tabs{display:none}
 body:not(.inplay) main{padding-bottom:14px}
 .home .top,.home .top.new{gap:14px}body:not(.inplay) header{padding-block:calc(4px + env(safe-area-inset-top,0px)) 4px}body:not(.inplay) main{padding-top:6px}#pgn{min-height:96px!important}
 .home.deep{min-height:100%;align-content:start}.home.deep>.cta{order:9;position:sticky;bottom:0;box-shadow:0 0 0 14px var(--bg),-30px 0 0 14px var(--bg),30px 0 0 14px var(--bg)}}
@@ -155,7 +155,7 @@ header{padding-block:calc(4px + env(safe-area-inset-top,0px)) 4px!important;min-
 .feed .head{min-height:58px;align-content:center}.feed #lb{min-height:1.35em;color:var(--soft)}.feed .head h2{letter-spacing:-.02em}.feed.won #lb{color:var(--good);font-weight:500}.feed #pn{min-height:74px}.feed .msg{margin:0}.feed .moves{color:var(--soft)}.feed #ac:empty{display:none}
 .play.won .board{animation:won .55s ease-out}@keyframes won{0%{box-shadow:0 0 0 0 var(--go)}60%{box-shadow:0 0 0 7px color-mix(in srgb,var(--go) 35%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
 @media(prefers-reduced-motion:reduce){.play.won .board,#rt i{animation:none}}
-.feed #sh{display:none}.feed .when{margin:0}.feed.t1 .when{display:none}.play.feed.t2{row-gap:8px!important}.feed.t2 #pn{min-height:0;gap:4px}.feed.t3 .moves{line-height:1.25}.feed.t3 #pn{line-height:1.25!important}.feed.t3 details,.feed.t4 .moves{display:none}.feed.t4 #px{min-height:0;flex:1 1 0}.feed.t4 #pn{flex:1 1 0;min-height:0;overflow:auto}.feed .bdw{flex:none}@media(max-width:640px){.play.feed #pn{flex:1 1 auto}}
+.feed #sh{display:none}.feed .when{margin:0}.feed.t1 .when{display:none}.play.feed.t2{row-gap:8px!important}.feed.t2 #pn{min-height:0;gap:4px}.feed.t3 .moves{line-height:1.25}.feed.t3 #pn{line-height:1.25!important}.feed.t3 details,.feed.t4 .moves{display:none}.feed .bdw{flex:none}@media(max-width:640px){.play.feed #pn{flex:1 1 auto}}
 .feed .head h2,.feed #lb{white-space:nowrap}.feed #lb{height:20px;line-height:20px}.feed .head h2{height:32px;line-height:32px!important}.feed .head{height:58px;min-height:0;flex:none}
 .home.deep.c4.climb .stack.tight>p.soft{display:block}.climb .stack.tight{gap:6px}.home.climb{display:flex;flex-direction:column;min-height:100cqh}.home.climb>.cta{margin-top:auto}.home.climb.c3 .far{display:none}.climb .big{line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 @media(min-width:641px) and (min-height:501px) and (orientation:landscape){.play.feed.lesson{max-width:none!important;grid-template-columns:min(60%,calc(100cqh - 56px)) min(400px,34%);grid-template-rows:minmax(0,1fr) minmax(0,1fr);grid-template-areas:none;justify-content:center;align-items:stretch;gap:14px 56px;min-height:0}.play.feed .bdw{grid-column:1;grid-row:1/3;align-self:center}.play.feed #bd{width:100%!important}.play.feed .head{grid-column:2;grid-row:1;align-self:end}.play.feed #px{grid-column:2;grid-row:2;align-self:start}.feed #pn{min-height:140px}.feed #ac .main{min-width:88px}}
@@ -171,7 +171,7 @@ header{padding-block:calc(4px + env(safe-area-inset-top,0px)) 4px!important;min-
 
 
 /* speaker, top right on every screen with a board. Crossed out whenever you can't hear it */
-#snd{color:var(--ink)}#snd.mute{color:var(--soft)}
+#snd,#gr{color:var(--soft)}
 /* one line above the board, so the board can be bigger. What just happened sits below it */
 .feed:not(.long) #lb{display:none}.feed:not(.long) .head{height:34px}
 @media(max-width:640px){.play.feed:not(.long){gap:8px}.play.feed:not(.long) #bd{width:min(100%,max(200px,calc(100cqh - 192px)))!important}.feed:not(.long) #ac{padding:4px 0 8px}.feed:not(.long) #px{gap:8px}}
@@ -198,8 +198,8 @@ header{padding-block:calc(4px + env(safe-area-inset-top,0px)) 4px!important;min-
 
 .line{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:54px;padding:0;background:none!important;border-radius:0;text-align:left}.line .ico1{display:flex;align-items:center;gap:9px;color:var(--soft)}.line.warn{color:var(--bad)}.sure{display:grid;gap:8px;padding:18px 0}.sure .row{margin-top:8px}.sure button{flex:1 1 auto;background:var(--bg)}.setts{gap:18px!important}.setts ol.today a{min-height:54px!important;padding-block:0!important}
 /* lesson screens carry three tools: the name stays, the logo steps aside on phones */
-@media(max-width:640px){body.inplay #tl{margin-right:-12px;gap:0}}
-@media(max-width:374px){body.inplay #tl button{width:40px}}
+@media(max-width:640px){body.inplay #tl,body.tab #tl{margin-right:-12px;gap:0}}
+@media(max-width:374px){body.inplay #tl button,#gr{width:40px}}
 /* where you are on the left, who you are on the right */
 .ctx{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:28px}.ctx #tg{flex:none;line-height:0}.ctx .turn{height:28px;font-weight:600;padding:0 10px 0 5px;gap:4px;border-radius:8px}.ctx .turn svg{width:21px;height:21px}.feed:not(.long) .ctx{display:none}.feed.long .head{height:64px}
 .play.puz .head h2{line-height:36px;min-height:36px}
@@ -213,7 +213,7 @@ header{padding-block:calc(4px + env(safe-area-inset-top,0px)) 4px!important;min-
 @media(max-width:640px) and (max-height:600px){.gms #pgn{min-height:44px!important;height:44px}.gms{gap:8px!important}.gms .soft{line-height:1.4}}
 /* green when you got it, so it reads at a glance */
 .play.said #tk{color:var(--good)}.moves b{font-weight:600;color:var(--ink)}
-/* Path: six skills, strongest first, so the picture is clear before you read a word */
+/* Progress: six skills, strongest first, so the picture is clear before you read a word */
 .bars{display:grid;gap:10px}.bars p{margin:0}.bars ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}.bars li{display:grid;grid-template-columns:7.3em 1fr 4.2em;align-items:center;gap:12px;line-height:1.25}.bars i{height:8px;border-radius:4px;background:linear-gradient(var(--go),var(--go)) 0/var(--p) 100% no-repeat var(--fill)}.bars b{font-weight:400;color:var(--soft);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.bars .low span,.bars .low b{font-weight:600;color:var(--ink)}.bars .low i{background-image:linear-gradient(var(--arrow),var(--arrow))}
 .home.climb.c1 .bars ul{gap:9px}.home.climb.c2 .bars ul,.home.climb.c3 .bars ul{gap:6px}.home.climb.c3 .bars,.home.climb.c4 .bars{gap:6px}.home.climb.c4 .bars ul{gap:3px}
 /* a phone on its side: rating and button left, skills and lists right, no scroll */
@@ -221,9 +221,9 @@ header{padding-block:calc(4px + env(safe-area-inset-top,0px)) 4px!important;min-
 /* keep your progress */
 .inl{width:1.25em;height:1.25em;vertical-align:-.25em;fill:none;stroke:var(--tint);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.keepv input,.gms1 input{font:inherit;min-height:50px;min-width:0;flex:1;border:0;border-radius:14px;background:var(--fill);color:var(--ink);padding:0 16px}.keepv #ke:empty{display:none}.keepv #kb{flex:none}.kin summary{color:var(--tint);min-height:44px;display:flex;align-items:center;list-style:none;cursor:pointer}.kin summary::-webkit-details-marker{display:none}.kin .row{margin-top:4px}
 /* The puzzle screen. Before a move: title, board, one line for hints, buttons, held together as one block. No empty space waiting for an explanation */
-@media(max-width:640px) and (orientation:portrait){.play.feed:not(.long){--room:188px;--w:min(100cqw,100cqh - 58px - var(--room));--up:max(0px,min((100cqh - var(--w) - 168px)/2,100cqh - 58px - var(--w) - var(--room)));padding-top:var(--up)!important}.play.feed:not(.long) #bd{width:var(--w)!important}.play.feed:not(.long) #px{flex:1 1 auto;min-height:0}.play.feed:not(.long) #pn{min-height:24px}.play.feed:not(.long):not(.raised) #pn{flex:none!important;align-content:center}.play.feed.see:not(.raised) #pn{min-height:72px;gap:4px;align-content:start}.play.feed:not(.long):not(.raised) .msg{text-align:center;line-height:1.25}
-.play.raised #pn{min-height:0;flex:1 1 auto!important}.play.raised #pn p{text-wrap:pretty}.play.raised.t2 #pn{line-height:1.35}.play.raised #ac{padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}}
-@media(max-width:640px) and (max-height:620px) and (orientation:portrait){.play.feed:not(.long){--room:166px}.play.feed.see:not(.raised) #mv,.play.feed.see:not(.raised) #ms{line-height:1.25;min-height:0}.play.raised.t2 #pn{line-height:1.32;gap:3px}}
+@media(max-width:640px) and (orientation:portrait){.play.feed:not(.long){--room:154px;--w:min(100cqw,100cqh - 44px - var(--room));--up:max(0px,min(84px,(100cqh - var(--w) - 142px)/2,100cqh - var(--w) - 236px));padding-top:var(--up)!important}.play.feed:not(.long) #bd{width:var(--w)!important}.play.feed:not(.long) #px{flex:1 1 auto;min-height:0}.play.feed:not(.long) #pn{min-height:24px}.play.feed:not(.long):not(.raised) #pn{flex:none!important;align-content:center}.play.feed.see:not(.raised) #pn{min-height:72px;gap:4px;align-content:start}.play.feed:not(.long):not(.raised) .msg{text-align:center;line-height:1.25}
+.play.raised #pn{min-height:0;flex:1 1 auto!important}.play.raised #pn p{text-wrap:pretty}.play.raised.t2 #pn{line-height:1.3}.play.raised #ac{padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}}
+@media(max-width:640px) and (max-height:620px) and (orientation:portrait){.play.feed:not(.long){--room:142px}.play.feed.see:not(.raised) #mv,.play.feed.see:not(.raised) #ms{line-height:1.25;min-height:0}.play.raised.t2 #pn{line-height:1.32;gap:3px}}
 @media(orientation:landscape){.feed:not(.long) #ac{order:-1}}@media(min-width:641px),(orientation:landscape){.feed:not(.long) #pn{min-height:0}}
 /* tablets upright: the same order as on a phone, text and then buttons */
 @media(min-width:641px) and (orientation:portrait){.play.feed:not(.long) #pn{flex:none!important;min-height:120px}.play.feed:not(.long):has(#sk) #pn{min-height:0;text-align:center}}
@@ -239,7 +239,7 @@ header{padding-block:calc(4px + env(safe-area-inset-top,0px)) 4px!important;min-
 .msg.pic{white-space:nowrap;text-wrap:nowrap}.msg.pic b{font-weight:600}
 /* who is better: an upright bar in the empty margin beside the board, so it takes no room and moves nothing */
 .ev{position:absolute;left:-14px;top:0;bottom:0;width:8px;border-radius:4px;overflow:hidden;background:#1d1d1f;box-shadow:0 0 0 1px color-mix(in srgb,var(--soft) 60%,var(--bg));pointer-events:none}.ev i{position:absolute;inset:auto 0 0;height:var(--e);background:#fff;transition:height .5s ease-out}.board[data-side=b] .ev i{inset:0 0 auto}
-@media(min-width:1000px){.ev{left:-22px;width:12px;border-radius:6px}}
+@media(min-width:1200px){.ev{left:-22px;width:12px;border-radius:6px}}
 #xp{display:grid;gap:8px}#xp.old .moves{opacity:.45}
 #pn.n1 .when{display:none}#pn.n2{line-height:1.32!important;gap:4px!important}#pn.n2 .small,#pn.n2 .moves{line-height:1.3}
 #pn.n3{line-height:1.28!important;gap:2px!important}#pn.n3 .small{display:none}#px:has(#pn.n3){gap:4px}
@@ -276,14 +276,14 @@ h1,.say,.num,.res .head h2,.nob .head h2,.tip .head h2,.rvw .head h2{font-size:v
 /* marks, not text: the name, the arrows on buttons, the letters on the board */
 .logo{font-size:22px}@media(max-width:374px){.logo{font-size:18px}}@media(min-width:3000px){.logo{font-size:36px}}.step{font-size:26px}.cl,.cd{font-size:10px}
 /* the tightest step on small phones: space goes first, then the one line you can do without */
-@media(max-width:640px){.home.climb.c4{gap:5px}.home.climb.c4 .bars li{line-height:1.15}.home.deep.c4 ol.today a{padding-block:2px;min-height:40px}.home.deep.c4 h1:not(.big){font-size:var(--f-h)}.deep.terms.c4 .two2 small{line-height:1.25}.game.c4 .tight>p:last-child{display:none}.home.deep.c4{gap:6px}.home.climb.c4 .bars ul{gap:2px}.gms.c4 .stack{gap:5px}}
+@media(max-width:640px){.home.climb.c4{gap:3px}.home.climb.c4 .bars li{line-height:1.15}.home.deep.c4 ol.today a{padding-block:2px;min-height:40px}.deep.terms.c4 .two2 small{line-height:1.25}.game.c4 .tight>p:last-child{display:none}.home.deep.c4{gap:6px}.home.climb.c4 .bars ul{gap:2px}.gms.c4 .stack{gap:5px}}
 @media(max-width:640px) and (max-height:600px){.play.plan:has(.pts) #bd{width:min(100%,max(180px,calc(100cqh - 384px)))}}
 .gms h1{grid-column:1/-1}@media(min-width:641px) and (orientation:landscape){.gms{row-gap:24px}}@media(max-height:500px) and (orientation:landscape){.play.nob .head{padding-top:2px}.gms{row-gap:10px}}
 @media(max-width:640px){.home.deep.c4:has(.sk6) h3{display:none}}@media(max-height:500px) and (orientation:landscape){.play.feed.lesson{align-items:start;grid-template-rows:auto 1fr}.play.nob .steps li{padding:7px 0}}
 /* the picture card: its three lines fill exactly the space kept for them */
 .see:not(.raised) #mv{line-height:1.25;min-height:0}.see:not(.raised) #ms{line-height:1.28!important}
 .inplay #rt{pointer-events:none}
-/* the count of a set: beside the speaker on a phone, beside the name on a computer, the same on Home and in lessons */
+/* the count of a set: beside the speaker on a phone, beside the name on a computer, the same in practice sets and in lessons */
 .inplay:has(#rt:not(:empty)) #tl{margin-left:4px}@media(min-width:641px){.inplay header nav{order:2;margin-left:auto}.inplay #tl,.inplay:has(#rt:not(:empty)) #tl{margin-left:12px}.inplay:has(#rt:not(:empty)) .logo{margin-right:0}.inplay:has(#rt:not(:empty)) header nav{margin-left:0}.inplay header #rt{margin:0 auto 0 18px}}
 /* one block on every phone screen: title, board, text and buttons stay together, and spare space goes around them, never between.
    The board keeps its place when the answer comes: `--up` is the same before and after, and leaves room for the longest answer */
@@ -311,9 +311,31 @@ h1,.say,.num,.res .head h2,.nob .head h2,.tip .head h2,.rvw .head h2{font-size:v
 
 
 
-/* Home for someone new: what is here, each a tap away */
+/* The welcome page: what is here, each a tap away */
 .hero{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center;background:var(--fill);border-radius:20px;padding:14px;color:inherit;text-decoration:none}.hero>svg{width:100%;height:auto;display:block;border-radius:8px}.hero strong{display:block;font-size:var(--f-b);line-height:1.25}.hero small{display:block;margin-top:4px;color:var(--soft);line-height:1.35}
 .tabs{grid-template-columns:repeat(4,1fr)}
 @media(min-width:641px){.home.climb>.cta{margin-top:8px!important}}@media(max-width:640px) and (max-height:600px){.hero{grid-template-columns:76px 1fr;padding:10px 12px;gap:12px}#app .hi h1{font-size:var(--f-t)}}@media(max-width:340px){.hi .stack>.soft{font-size:var(--f-s)}}
 @media(max-width:380px){.hi .stack>.soft{font-size:var(--f-s)}}
 @media(max-height:500px) and (orientation:landscape){.home.hi{display:grid;grid-template-columns:1fr 1.2fr;grid-template-rows:auto auto 1fr;gap:10px 40px;min-height:0;max-width:none;align-content:start}.hi>.stack{grid-area:1/1}.hi>.hero{grid-area:2/1;grid-template-columns:76px 1fr;padding:10px 12px}.hi>.cta{grid-area:3/1;align-self:start}.hi>.today{grid-area:1/2/4/3;align-self:start}}
+
+/* Two kinds of screen (setBars in app.js). A tab: the tab bar, no arrow. Everything else, `sub`: the back arrow, no tab bar. Top right: three dots for Settings on all four tabs, always in the corner, and the speaker on every screen with a board */
+.sub header nav{display:none}#gr{display:none;width:44px;height:44px;place-items:center;border-radius:10px}.tab #tl{display:flex;order:4;margin-left:12px}.tab #gr{display:grid}.tab:not(.inplay) #snd{display:none}
+.inplay:not(.sub) #ac{padding-bottom:8px!important}
+/* The puzzle screen on a phone: title, board, up to four lines and the buttons, between the top bar and the tab bar. The board is as wide as the text, from an iPhone in Safari (393x650) up */
+@media(max-width:640px){header{padding-block:calc(2px + env(safe-area-inset-top,0px)) 2px!important;min-height:48px}}
+@media(max-width:640px) and (orientation:portrait){.inplay main:has(.feed){padding-top:2px}.play.feed:not(.long) .head,.play.feed:not(.long) .head h2{height:36px}.play.feed:not(.long) #px{gap:4px}.play.feed #ac{padding-top:2px}.play.feed.raised #pn{max-height:170px}}
+@media(max-width:640px) and (max-height:700px) and (orientation:portrait){.play.feed #ac button{min-height:46px}}
+@media(max-width:640px) and (max-height:600px) and (orientation:portrait){.play.feed:not(.long) .head,.play.feed:not(.long) .head h2{height:34px}.play.feed #ac button{min-height:44px}}
+/* very narrow phones */
+@media(max-width:300px){.logo{font-size:16px}.tabs{padding-inline:2px}#ac{gap:4px!important}#ac .step{flex:0 0 34px!important}.play #pv,.play #fw{width:34px!important}#ac button,#ac #ta2{padding-inline:6px!important}}
+/* a small phone on its side: board left, text right, and the menu in the top bar, like every other phone on its side */
+@media(max-width:640px) and (orientation:landscape){.tabs{display:none}body:not(.sub) header nav{display:flex}body:not(.sub) .logo{font-size:0;gap:0}.play:not(.nob){display:grid!important;grid-template-areas:'b h' 'b p'!important;grid-template-columns:auto minmax(0,1fr)!important;grid-template-rows:auto 1fr;min-height:0;max-width:none;align-items:start}.play:not(.nob) .head{order:0;max-width:none}.play:not(.nob) .bdw{width:min(50cqw,100cqh)}#app .play:not(.nob) #bd{width:100%!important}#app .play:not(.nob) #ac{position:static;padding:0!important;flex-wrap:wrap;gap:6px}#app .play:not(.nob) #ac button{min-height:44px;flex:0 0 auto!important}}
+/* the main button stands at the bottom on every phone screen */
+@media(max-width:640px) and (orientation:portrait){.home.deep:has(>.cta){display:flex;flex-direction:column;min-height:100cqh}.home.deep>.cta{margin-top:auto}.home.deep:has(>.cta)>*{flex:none}}
+/* before the first answers the bars are empty and take the whole line */
+.bars b:empty{display:none}.bars ul:not(:has(b:not(:empty))) i{grid-column:2/4}
+@media(max-width:300px){#ac button{flex:1 1 auto!important}#ac .step{flex:0 0 34px!important}.hi .hero small{display:none}.hi .hero{grid-template-columns:56px 1fr;padding:8px 12px}}
+/* a phone on its side: the buttons of a lesson are always in reach, however long the text */
+@media(max-height:500px) and (orientation:landscape){.play:not(.feed):not(.nob) #ac:not(:empty){position:sticky;bottom:0;background:var(--bg);padding:6px 0}}
+#gr svg{stroke-width:3.2}
+@media(max-width:640px) and (max-height:600px){.home.climb.c4 .stack.tight{gap:2px}.home.climb.c4 .big{font-size:calc(var(--f-n)*.6)}}

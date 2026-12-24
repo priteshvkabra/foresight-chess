@@ -1235,7 +1235,7 @@ export const THEMES={
   "No pawns in front means every check matters. Bring one more piece than there are defenders."
  ],
  "kingsideAttack": [
-  "Kingside attack",
+  "Attack the king",
   "Count your attackers and their defenders. If you have more, look for a way to open their king."
  ],
  "sacrifice": [

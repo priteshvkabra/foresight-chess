@@ -8,17 +8,17 @@ By Pritesh Vijay Kabra.
 
 ## What it does
 
-- **See what is here first.** Home shows it all: puzzles, a chess computer, your lost games, championship matches, openings and endings. No sign-up, nothing to finish first
+- **Opens on a puzzle.** Next brings the next one in the same place. No sign-up, nothing to finish first
 - **One number.** Your puzzle rating moves as you play, up to 3000. It is not a game rating
 - **A mix that fits you.** Mostly puzzles at your strength, with today's position, moves from big matches, endings against the engine, and the ones you missed
-- **Look back.** Recent positions, the missed ones first. Play any of them again
-- **Home.** Your rating, six skills from strongest to weakest, the next puzzle, and practice for the weakest
+- **Progress.** Your rating, six skills from strongest to weakest, and one button to practise the weakest
+- **Your mistakes.** One page for everything you missed: puzzles, lessons and your own games
 - **The reason, every time.** After each puzzle: what the move does in that exact position
 - **Your progress is yours.** Saved on your device. A private link brings it back on any phone or computer
 - **32,031 puzzles.** Picked a little above your level. Only the ones near you are downloaded, and they work offline
-- **Games.** Warm up before you play. After it, pick a lost game with your Chess.com username, or paste one, and fix the moves that cost you
+- **Games.** Warm up, play the computer, or fix a game you lost, with your Chess.com username or a pasted game
 - **Picture the move.** Now and then a move is written and the pieces stay still. See the board in your head, then answer
-- **Practice by topic.** Six skills, 20 openings in depth and 47 short ones, strategy, endings, and 23 title games from 1892 to 2026
+- **Practice by topic.** Six skills, 20 openings in depth and 47 short ones, strategy, endings, and 23 championship games from 1892 to 2026
 
 Pieces land with the sound of wood on wood. Championship games can be heard move by move, from start to finish. Works offline once opened.
 
