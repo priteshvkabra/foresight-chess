@@ -103,3 +103,8 @@
   - **Fixed.** Solving one lesson set before the first ten puzzles gave a rating. A mistake from your own game counted as fixed after a wrong try. The speaker was missing on the first warm up position.
   - **Checked.** The puzzle screen in every state at ten sizes, and long answers at 16 sizes: board in the same place, nothing cut or covered. Every address at up to 11 sizes, light and dark on an iPhone size. The first visit through eleven puzzles, a player with 30 puzzles, every kind of mistake, a practice set, a game against the computer. An update from 36 keeps the rating. Offline, a simulated iPhone, late progress inside Claude, damaged data, random taps at five sizes.
   - **Not checked.** Real phones. Whether new people understand it. The welcome page scrolls a little on a very small phone held sideways.
+- 2026-12-24 (foresight-38): Settings on every screen. The three dots stand at the top right of inner screens too.
+  - **Your place is kept.** Settings opens on top of the screen you came from. Back returns to the same move, in a puzzle, a practice set, a lesson or a game. A game that is being read aloud pauses.
+  - **Top bar.** On inner screens the back arrow stands where the logo is on a tab, so everything fits on a phone.
+  - **Checked.** Settings and back from ten kinds of screen, also while the computer was thinking, with the phone's back button, and straight from an address. The top bar at 11 sizes. Every address again, the first visit, offline, an update from 36, damaged data, random taps at five sizes.
+  - **Not checked.** Real phones.

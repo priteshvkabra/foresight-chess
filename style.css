@@ -198,8 +198,8 @@ header{padding-block:calc(4px + env(safe-area-inset-top,0px)) 4px!important;min-
 
 .line{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:54px;padding:0;background:none!important;border-radius:0;text-align:left}.line .ico1{display:flex;align-items:center;gap:9px;color:var(--soft)}.line.warn{color:var(--bad)}.sure{display:grid;gap:8px;padding:18px 0}.sure .row{margin-top:8px}.sure button{flex:1 1 auto;background:var(--bg)}.setts{gap:18px!important}.setts ol.today a{min-height:54px!important;padding-block:0!important}
 /* lesson screens carry three tools: the name stays, the logo steps aside on phones */
-@media(max-width:640px){body.inplay #tl,body.tab #tl{margin-right:-12px;gap:0}}
-@media(max-width:374px){body.inplay #tl button,#gr{width:40px}}
+@media(max-width:640px){#tl{margin-right:-12px!important;gap:0}}
+@media(max-width:374px){body.inplay #tl button{width:40px}}
 /* where you are on the left, who you are on the right */
 .ctx{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:28px}.ctx #tg{flex:none;line-height:0}.ctx .turn{height:28px;font-weight:600;padding:0 10px 0 5px;gap:4px;border-radius:8px}.ctx .turn svg{width:21px;height:21px}.feed:not(.long) .ctx{display:none}.feed.long .head{height:64px}
 .play.puz .head h2{line-height:36px;min-height:36px}
@@ -318,8 +318,8 @@ h1,.say,.num,.res .head h2,.nob .head h2,.tip .head h2,.rvw .head h2{font-size:v
 @media(max-width:380px){.hi .stack>.soft{font-size:var(--f-s)}}
 @media(max-height:500px) and (orientation:landscape){.home.hi{display:grid;grid-template-columns:1fr 1.2fr;grid-template-rows:auto auto 1fr;gap:10px 40px;min-height:0;max-width:none;align-content:start}.hi>.stack{grid-area:1/1}.hi>.hero{grid-area:2/1;grid-template-columns:76px 1fr;padding:10px 12px}.hi>.cta{grid-area:3/1;align-self:start}.hi>.today{grid-area:1/2/4/3;align-self:start}}
 
-/* Two kinds of screen (setBars in app.js). A tab: the tab bar, no arrow. Everything else, `sub`: the back arrow, no tab bar. Top right: three dots for Settings on all four tabs, always in the corner, and the speaker on every screen with a board */
-.sub header nav{display:none}#gr{display:none;width:44px;height:44px;place-items:center;border-radius:10px}.tab #tl{display:flex;order:4;margin-left:12px}.tab #gr{display:grid}.tab:not(.inplay) #snd{display:none}
+/* Two kinds of screen (setBars in app.js). A tab: the tab bar, no arrow. Everything else, `sub`: the back arrow, no tab bar. Top right: three dots for Settings on every screen, always in the corner, and the speaker beside them on every screen with a board */
+.sub header nav{display:none}#tl{display:flex;order:4;margin-left:12px}#tl #gr{display:grid;width:44px;height:44px;place-items:center;border-radius:10px}body:not(.inplay) #snd{display:none!important}@media(max-width:374px){#tl #gr{width:40px}}
 .inplay:not(.sub) #ac{padding-bottom:8px!important}
 /* The puzzle screen on a phone: title, board, up to four lines and the buttons, between the top bar and the tab bar. The board is as wide as the text, from an iPhone in Safari (393x650) up */
 @media(max-width:640px){header{padding-block:calc(2px + env(safe-area-inset-top,0px)) 2px!important;min-height:48px}}
@@ -329,7 +329,7 @@ h1,.say,.num,.res .head h2,.nob .head h2,.tip .head h2,.rvw .head h2{font-size:v
 /* very narrow phones */
 @media(max-width:300px){.logo{font-size:16px}.tabs{padding-inline:2px}#ac{gap:4px!important}#ac .step{flex:0 0 34px!important}.play #pv,.play #fw{width:34px!important}#ac button,#ac #ta2{padding-inline:6px!important}}
 /* a small phone on its side: board left, text right, and the menu in the top bar, like every other phone on its side */
-@media(max-width:640px) and (orientation:landscape){.tabs{display:none}body:not(.sub) header nav{display:flex}body:not(.sub) .logo{font-size:0;gap:0}.play:not(.nob){display:grid!important;grid-template-areas:'b h' 'b p'!important;grid-template-columns:auto minmax(0,1fr)!important;grid-template-rows:auto 1fr;min-height:0;max-width:none;align-items:start}.play:not(.nob) .head{order:0;max-width:none}.play:not(.nob) .bdw{width:min(50cqw,100cqh)}#app .play:not(.nob) #bd{width:100%!important}#app .play:not(.nob) #ac{position:static;padding:0!important;flex-wrap:wrap;gap:6px}#app .play:not(.nob) #ac button{min-height:44px;flex:0 0 auto!important}}
+@media(max-width:640px) and (orientation:landscape){.tabs{display:none}body:not(.sub) header nav{display:flex}body:not(.sub)>.bar0 .logo{font-size:0;gap:0}.play:not(.nob){display:grid!important;grid-template-areas:'b h' 'b p'!important;grid-template-columns:auto minmax(0,1fr)!important;grid-template-rows:auto 1fr;min-height:0;max-width:none;align-items:start}.play:not(.nob) .head{order:0;max-width:none}.play:not(.nob) .bdw{width:min(50cqw,100cqh)}#app .play:not(.nob) #bd{width:100%!important}#app .play:not(.nob) #ac{position:static;padding:0!important;flex-wrap:wrap;gap:6px}#app .play:not(.nob) #ac button{min-height:44px;flex:0 0 auto!important}}
 /* the main button stands at the bottom on every phone screen */
 @media(max-width:640px) and (orientation:portrait){.home.deep:has(>.cta){display:flex;flex-direction:column;min-height:100cqh}.home.deep>.cta{margin-top:auto}.home.deep:has(>.cta)>*{flex:none}}
 /* before the first answers the bars are empty and take the whole line */
@@ -339,3 +339,9 @@ h1,.say,.num,.res .head h2,.nob .head h2,.tip .head h2,.rvw .head h2{font-size:v
 @media(max-height:500px) and (orientation:landscape){.play:not(.feed):not(.nob) #ac:not(:empty){position:sticky;bottom:0;background:var(--bg);padding:6px 0}}
 #gr svg{stroke-width:3.2}
 @media(max-width:640px) and (max-height:600px){.home.climb.c4 .stack.tight{gap:2px}.home.climb.c4 .big{font-size:calc(var(--f-n)*.6)}}
+/* on an inner screen the back arrow stands where the logo is on a tab, so the name, the count, the speaker and the dots fit on every phone */
+.sub .logo::before{display:none}.sub #bk{margin-right:0}
+@media(max-width:340px){.inplay.sub>.bar0 .logo{font-size:16px}}@media(max-width:300px){.sub:has(#rt:not(:empty))>.bar0 .logo{font-size:0}}@media(min-width:641px) and (max-width:760px){header nav a{padding-inline:8px}}
+/* Settings lies on top of the screen you came from */
+#set{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;background:var(--bg)}
+@media(max-width:640px){#set main{padding-top:6px;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}}
