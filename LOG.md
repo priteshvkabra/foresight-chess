@@ -119,4 +119,11 @@
   - **Less code.** Old code and about 100 unused style rules are gone. Tests are in the repository and run on every push. The code is under GPLv3.
   - **Checked.** Every position replayed. Chrome and Safari engines: 55 screens at seven sizes, one with a very wide font, the first visit, answers, Settings, mistakes, no connection, full storage. Screens compared pixel by pixel with 38: only the ones that were meant to change did.
   - **Not checked.** Real phones.
-- 2026-12-24 (foresight-40): A Settings address opened directly no longer keeps "Foresight Chess did not load" hidden behind it. Found on the live site right after 39. A test looks for it now. **Not checked.** Real phones.
+- 2026-12-24 (foresight-40): One frame for every screen.
+  - **Boards.** Every lesson board stands at one place with one size, on every device. Before, they stood at three heights on a tall phone, in up to eight sizes on a small one, and puzzles and lessons used two layouts on a computer. Twelve rules became one.
+  - **Labels** above a board are always one line. Long ones lose their last part, never the board its place.
+  - **Pages** start at the same edge on tablets and computers, in one column. The top bar has one height, the three dots one place.
+  - **Shorter words:** Championship moments, Opposite bishops, Rook from the side.
+  - A Settings address opened directly no longer keeps "Foresight Chess did not load" hidden behind it.
+  - **Checked.** All 495 addresses in the app at 320x568 and 393x650: 426 boards, one place, one size, nothing cut or covered. 45 screens at six device sizes, before and after. The tests now compare screens with each other.
+  - **Not checked.** Real phones.

@@ -167,11 +167,16 @@ The phone's own font: San Francisco on Apple, Inter, Segoe UI or Roboto elsewher
 - Phones: title, board, text, button. Tabs only on the four main screens.
 - **The puzzle screen on a phone** is measured, not guessed: `--room` in `style.css` is the space under the board, four lines and the buttons. At 393x650, an iPhone in Safari, the board is still as wide as the text.
 - **Text that does not fit is never cut or covered.** `tight()` and `snug()` go in this order: the hint line, smaller spacing, fewer moves in the line, no line of moves, then whole sentences from the end of the reason (`shorter()`).
-- Desktop and tablets on their side: board left, text and button right, menu in the top bar.
+- Desktop and tablets on their side: board left, text and button right from the top of the board, menu in the top bar. Long lists scroll there too: two columns moved the title of some pages to another place.
 - **One block.** Title, board, text and buttons stay together. Spare space goes around them, never between, on phones and on tablets held upright. The order is always text, then buttons. Only with the board at the left (computers, a phone on its side) do the buttons of the puzzle screen come right under the title, so Next stays in one place.
 - **Load first, then show** (`gate()`). A tap keeps the old screen until the new one can be drawn whole. Only after a third of a second does the old one fade a little. Never open an empty screen and fill it.
 - Text blocks stop at 62 characters wide.
-- All lesson boards have the same size, on every screen of the same phone. Between a heading and its card: 8px. Between groups: 16 to 22px.
+- **One frame for every screen** (the last block of `style.css`). It alone decides where a board stands, how big it is and how wide a page is. Never size or place a board for a single screen: that is how twelve rules came about, and on a tall phone the boards stood at three different heights. Found by the owner on 24 December 2026, because every test compared a board only with itself.
+  - Phones upright: every lesson board has one place and one size, puzzles have one, and from about 780px of height both are the same place. On shorter phones lessons need a line more above the board, so theirs starts 40px lower.
+  - Tablets and computers: puzzles and lessons share one board, one text column and one title height. Every page is one column of 600px with the same left edge.
+  - **Above a board: one line for the label, one for the task, always at full height.** Text can never push a board. A label that is too long loses its last part by itself (`name1()`), so put the important words first. A task that needs two lines on a small phone is too long.
+  - When a lesson has too much text for its board, `snug()` takes away space, then size down to `--f-s`, then the last sentence. The board keeps its size.
+- Between a heading and its card: 8px. Between groups: 16 to 22px.
 - White space is part of the design. Bigger text is paid for with fewer words and rows, never with a crowded screen.
 
 ### Parts
@@ -189,7 +194,6 @@ The phone's own font: San Francisco on Apple, Inter, Segoe UI or Roboto elsewher
 - **Turn label:** on every board where you play a side, and the only place that says which side you are. Word, colour and king say the same thing. Two sizes: "Black to move" as the title when the task is to find the move, and a small "Black" at the top right when the title says something else. `ask()` puts it there, so a new screen gets it by itself; `goalOr()` turns "Find the move for White." into the big label, so no screen says it twice. Where you play both sides (title games), it shows only while you try your own moves, and then all the time. After an answer there is no label: it named the other side, right after you had played White. Check all boards after any change to a title: exactly one label where you play a side. Not on screens where you play both sides. Tried and dropped: "You're White. Your move." (too much to read) and a king in a round chip (nobody knew what it meant).
 - **Top bar:** the logo and the name lead. Nothing beside them is bigger. On the right only the three dots (every screen) and the speaker (every board): two more icons, discs and flip, were on some screens and not on others, so they went.
 - **The app name on inner screens** is there in full or not at all. With a wide font (some Android phones, large text) it did not fit beside "1 of 5" and was cut.
-- **Above the board:** the same height on every lesson screen (`hold()`), one line for the title.
 - **The arrow** always means the best move, or their best reply. In your own games it once pointed at your mistake.
 - **Cards:** grey fill, 20px corners, no border, no shadow.
 - **Board:** 10px corners. The mover's side is at the bottom. The last move is yellow.
@@ -325,7 +329,7 @@ Until foresight-31 four pieces of code ran puzzles and six ran a set of them. Ev
 - Inside Claude the progress arrives a moment late. `whenKnown()` waits for it, or a returning player would see the page for new people first.
 - Settings pages must never touch `run`, `view`, `B` or `app`: the lesson below is still running. `under` is its address, and `route()` only takes the layer away when you return to it.
 - `#home` and unknown addresses open the puzzles. No code for older versions: only `kyun-v1` is kept.
-- A test that only asks "does it overlap?" passes when the text is missing. Ask also "is it there?".
+- A test that only asks "does it overlap?" passes when the text is missing. Ask also "is it there?". And one that looks at each screen alone never sees that two screens differ: `tests/app.mjs` compares every board and every page title across screens.
 - `fit()` hides small text on list screens to avoid scrolling (classes `c1` to `c4`). It once hid the meanings of the chess terms on taller phones, though not on the size used for testing. Give a list the class `terms` when its small text must always show, and test at 393x753 too.
 - Icon and preview addresses are full `https://foresight-chess.vercel.app` links. If the address changes, change them all in `index.html`. On a local copy the browser blocks these images; that is expected.
 - `sw.js` must not store `og.png`. When the banner changes, raise `?v=` on its address in `index.html`, or WhatsApp keeps showing the old one.

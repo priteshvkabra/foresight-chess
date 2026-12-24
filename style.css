@@ -79,7 +79,7 @@ main{padding-top:12px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px)
 .inplay header{padding-block:calc(2px + env(safe-area-inset-top,0px)) 2px}.inplay main{padding-top:4px;padding-bottom:0}
 .play,.play.nob{display:flex;flex-direction:column;align-items:stretch;gap:14px;max-width:600px;margin-inline:auto;min-height:100cqh}
 .play .head{order:-1;gap:4px}.play #lb{line-height:1.35}.play .head h2{line-height:1.2}.play.nob .head{padding-top:16px;gap:8px}.play.res .head{padding-top:max(24px,22cqh)}
-.play .bdw{width:100%}.play #bd,.play .tools{width:min(100%,max(232px,calc(100cqh - 284px)));margin-inline:auto}.play.plan #bd{width:min(100%,max(232px,calc(100cqh - 326px)))}
+.play .bdw{width:100%}.play #bd,.play .tools{width:min(100%,max(232px,calc(100cqh - 284px)));margin-inline:auto}
 .play .tools{display:none}.opts .play .tools{display:flex}.play .tools button{display:none}
 #px{flex:1;display:flex;flex-direction:column;gap:10px}.play #pn{flex:1;gap:8px;line-height:1.45;align-content:start}
 #ac{position:sticky;bottom:0;background:var(--bg);padding:8px 0 max(14px,env(safe-area-inset-bottom,0px));flex-wrap:nowrap}#ac:empty{display:none}#ac button,#ac .cta{flex:1 1 0;padding-inline:14px;min-height:50px;border-radius:25px;justify-content:center;white-space:nowrap}#ac .main,#ac .cta{flex:2 1 0}#ac .step{flex:0 0 52px;padding:0}#ac #ct.moves{display:none}
@@ -89,7 +89,7 @@ main{padding-top:12px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px)
 @media(min-width:641px) and (max-width:960px) and (orientation:portrait){.home #bd{display:block;width:100%;max-width:420px;margin:auto}}
 @media(max-width:640px) and (max-height:760px){.wide{display:none}}
 @media(max-width:640px) and (max-height:700px){.home{gap:16px}ol.today a{padding:11px 0;min-height:46px}}
-@media(max-width:640px) and (max-height:600px){.home{gap:12px}ol.today a{padding:7px 0;min-height:42px}.deep .cta,.deep>button{min-height:44px}#pgn{min-height:78px}.play{gap:8px!important}.play #pn{line-height:1.35;gap:5px}#px{gap:6px}#ac{padding:2px 0 max(6px,env(safe-area-inset-bottom,0px))}#ac button,#ac .cta{min-height:44px}#ac .picks button{min-height:38px}.play #bd{width:min(100%,max(210px,calc(100cqh - 276px)))}.play.plan #bd{width:min(100%,max(220px,calc(100cqh - 312px)))}}
+@media(max-width:640px) and (max-height:600px){.home{gap:12px}ol.today a{padding:7px 0;min-height:42px}.deep .cta,.deep>button{min-height:44px}#pgn{min-height:78px}.play{gap:8px!important}.play #pn{line-height:1.35;gap:5px}#px{gap:6px}#ac{padding:2px 0 max(6px,env(safe-area-inset-bottom,0px))}#ac button,#ac .cta{min-height:44px}#ac .picks button{min-height:38px}}
 @media(max-width:365px){nav a{padding-inline:7px;}#ac button,#ac .cta{padding-inline:8px;}#ac .picks button{padding-inline:4px}}
 @media(max-width:350px){#ac .step{flex:0 0 42px}#ac button{padding-inline:6px}.two{flex-wrap:wrap}}
 /* ---------- scoresheet, position pictures */
@@ -114,7 +114,6 @@ main{padding-top:12px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px)
 @media(max-width:640px) and (max-height:700px){.deep{gap:14px!important}.deep ol.today a{padding:8px 0}.meet+.soft{display:none}#pgn{min-height:100px!important}.pics .mini{width:58px;height:58px}}
 @media(max-width:640px) and (max-height:600px){.pics .mini{width:50px;height:50px}}
 @media(max-width:350px){#ac .step{flex:0 0 42px!important}#ac button{padding-inline:6px!important}}
-@media(max-width:640px){.play.plan:has(.pts) #bd{width:min(100%,max(190px,calc(100cqh - 376px)))}.play.plan:has(#elo) #bd{width:min(100%,max(210px,calc(100cqh - 330px)))}}
 .pts li{padding:6px 0;text-wrap:pretty}
 @media(max-width:640px),(max-width:960px) and (orientation:portrait){.play .pts li{padding:5px 0}}
 @media(max-height:500px) and (orientation:landscape){header{padding-block:2px}main{padding-top:8px;padding-bottom:12px}.play #bd{width:min(100%,max(220px,calc(100cqh - 4px)))!important}.play .tools{display:none}.play.lesson{gap:10px 32px;grid-template-columns:auto minmax(0,1fr);align-items:start}.play .bdw{width:min(50cqw,100cqh)}#px{gap:10px}.play #pn{gap:6px}}
@@ -142,8 +141,6 @@ body:not(.inplay) header{padding-block:calc(4px + env(safe-area-inset-top,0px)) 
 .home.deep.c1 #pgn{min-height:72px!important}.home.deep.c2 .steps li{padding-block:6px}.home.deep.c3{gap:9px}.home.deep.c3 ol.today a{padding:4px 0;min-height:40px}.home.deep.c3 #pgn{min-height:56px!important}.home.deep.c4:not(.terms) .stack.tight>p.soft{display:none}
 .lesson.c1{gap:12px!important}.lesson.c1 .stack{gap:10px}.lesson.c1 #pgn{min-height:70px!important}.lesson.c2 .steps li{padding-block:3px}.lesson.c3 .answer{display:none}.lesson.c4 #pgn{min-height:52px!important}.home.c4 .cta{min-height:44px}
 
-@media(min-width:641px) and (min-height:501px) and (orientation:landscape){.play #bd,.play .tools{width:min(100%,calc(100cqh - 74px))!important}}
-@media(min-width:900px){.home.deep.c3{max-width:920px}.home.deep.c3 ol.today{columns:2;column-gap:44px}.home.deep.c3 ol.today li{break-inside:avoid}}
 #rt{display:none}
 header{padding-block:calc(4px + env(safe-area-inset-top,0px)) 4px!important;min-height:52px;gap:0!important}.logo{display:block!important;padding:10px 0;margin-right:auto}#bk{display:none!important}.sub #bk{display:grid!important;place-items:center;width:40px;height:44px;padding:0!important;margin:0 2px 0 -12px;color:var(--ink)!important}#bk svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.sub a.back{display:none}
 .inplay #rt{display:flex;align-items:baseline;gap:8px;margin-left:auto;color:var(--ink);text-decoration:none;font-variant-numeric:tabular-nums;order:3}.inplay #rt:empty{display:none}#rt b{font-weight:600;letter-spacing:-.01em}#rt i{font-style:normal;font-weight:500;order:-1;animation:rise .5s ease-out}
@@ -154,12 +151,10 @@ header{padding-block:calc(4px + env(safe-area-inset-top,0px)) 4px!important;min-
 .feed #sh{display:none}.feed .when{margin:0}.feed.t1 .when{display:none}.play.feed.t2{row-gap:8px!important}.feed.t2 #pn{min-height:0;gap:4px}.feed.t3 .moves{line-height:1.25}.feed.t3 #pn{line-height:1.25!important}.feed.t3 details,.feed.t4 .moves{display:none}.feed .bdw{flex:none}@media(max-width:640px){.play.feed #pn{flex:1 1 auto}}
 .feed .head h2,.feed #lb{white-space:nowrap}.feed #lb{height:20px;line-height:20px}.feed .head h2{height:32px;line-height:32px!important}.feed .head{height:58px;min-height:0;flex:none}
 .home.deep.c4.climb .stack.tight>p.soft{display:block}.climb .stack.tight{gap:6px}.home.climb{display:flex;flex-direction:column;min-height:100cqh}.home.climb>.cta{margin-top:auto}.climb .big{line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-@media(min-width:641px) and (min-height:501px) and (orientation:landscape){.play.feed.lesson{max-width:none!important;grid-template-columns:min(60%,calc(100cqh - 56px)) min(400px,34%);grid-template-rows:minmax(0,1fr) minmax(0,1fr);grid-template-areas:none;justify-content:center;align-items:stretch;gap:14px 56px;min-height:0}.play.feed .bdw{grid-column:1;grid-row:1/3;align-self:center}.play.feed #bd{width:100%!important}.play.feed .head{grid-column:2;grid-row:1;align-self:end}.play.feed #px{grid-column:2;grid-row:2;align-self:start}.feed #pn{min-height:140px}.feed #ac .main{min-width:88px}}
 .tabs{grid-template-columns:repeat(4,1fr)!important}
-@media(max-width:640px){.play.feed{gap:10px}.play.feed #bd{width:min(100%,max(200px,calc(100cqh - 236px)))!important}.feed #ac{padding-bottom:12px}}
-@media(max-width:640px) and (max-height:600px){.feed .head{height:50px}.feed .head h2{height:28px;line-height:28px!important}.feed #pn{min-height:56px}.play.feed #bd{width:min(100%,max(180px,calc(100cqh - 192px)))!important}}
+@media(max-width:640px){.play.feed{gap:10px}.feed #ac{padding-bottom:12px}}
+@media(max-width:640px) and (max-height:600px){.feed .head{height:50px}.feed .head h2{height:28px;line-height:28px!important}.feed #pn{min-height:56px}}
 @media(min-width:641px){.inplay #rt{order:1;margin-left:18px;margin-right:auto}.feed #px{gap:18px}.feed #ac{position:static}}
-@media(min-width:641px) and (orientation:landscape){.play.feed.lesson{align-items:center}}
 .logo{white-space:nowrap}
 #rt span{color:var(--soft)}
 
@@ -167,8 +162,8 @@ header{padding-block:calc(4px + env(safe-area-inset-top,0px)) 4px!important;min-
 #snd,#gr{color:var(--soft)}
 /* one line above the board, so the board can be bigger. What just happened sits below it */
 .feed:not(.long) #lb{display:none}.feed:not(.long) .head{height:34px}
-@media(max-width:640px){.play.feed:not(.long){gap:8px}.play.feed:not(.long) #bd{width:min(100%,max(200px,calc(100cqh - 192px)))!important}.feed:not(.long) #ac{padding:4px 0 8px}.feed:not(.long) #px{gap:8px}}
-@media(max-width:640px) and (max-height:600px){.feed:not(.long) .head{height:28px}.play.feed:not(.long) #bd{width:min(100%,max(180px,calc(100cqh - 158px)))!important}}
+@media(max-width:640px){.play.feed:not(.long){gap:8px}.feed:not(.long) #ac{padding:4px 0 8px}.feed:not(.long) #px{gap:8px}}
+@media(max-width:640px) and (max-height:600px){.feed:not(.long) .head{height:28px}}
 @media(min-width:641px){.feed:not(.long) .head{height:auto}}
 .one{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:var(--fill);border-radius:20px;padding:16px}.one .mini{width:132px;height:132px;border-radius:10px}.one strong{font-weight:600;letter-spacing:-.01em}@media(max-width:360px){.one .mini{width:96px;height:96px}}
 .danger{background:var(--bad)!important;color:var(--bg)!important}
@@ -180,9 +175,8 @@ header{padding-block:calc(4px + env(safe-area-inset-top,0px)) 4px!important;min-
 /* whose move: the word, the colour and the king all say the same thing */
 .turn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px 0 7px;border-radius:10px;line-height:1;letter-spacing:-.015em;vertical-align:top}.turn svg{width:28px;height:28px;flex:none}.turn.b{background:#1d1d1f;color:#fff;box-shadow:inset 0 0 0 1.5px #1d1d1f}.turn.w{background:#fff;color:#1d1d1f;box-shadow:inset 0 0 0 1.5px #c9c9cf}.turn.b svg{filter:drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .4px #fff)}:root[data-mode=dark] .turn.b{box-shadow:inset 0 0 0 1.5px #6e6e75}
 .feed:not(.long) .head h2{line-height:34px!important;height:36px;overflow:visible}.feed:not(.long) .head{height:38px}
-@media(max-width:640px){.play.feed:not(.long) #bd{width:min(100%,max(200px,calc(100cqh - 196px)))!important}}
 @media(max-width:374px){.logo{gap:7px}.logo::before{width:27px;height:27px;border-radius:7px}.inplay #rt i{display:none}}
-@media(max-width:640px) and (max-height:600px){.feed:not(.long) .head{height:34px}.feed:not(.long) .head h2{height:32px;line-height:32px!important;}.turn{height:32px;}.turn svg{width:25px;height:25px}.play.feed:not(.long) #bd{width:min(100%,max(180px,calc(100cqh - 164px)))!important}}
+@media(max-width:640px) and (max-height:600px){.feed:not(.long) .head{height:34px}.feed:not(.long) .head h2{height:32px;line-height:32px!important;}.turn{height:32px;}.turn svg{width:25px;height:25px}}
 .logo{padding:6px 0!important}
 @media(min-width:641px){.feed:not(.long) .head h2{height:46px;line-height:44px!important}.turn{height:44px;padding:0 17px 0 9px;gap:9px;border-radius:12px}.turn svg{width:35px;height:35px}}
 /* the bar shows only when there is an end: the first ten, or a set of five. Otherwise a plain hairline */
@@ -194,7 +188,7 @@ header{padding-block:calc(4px + env(safe-area-inset-top,0px)) 4px!important;min-
 /* where you are on the left, who you are on the right */
 .ctx{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:28px}.ctx #tg{flex:none;line-height:0}.ctx .turn{height:28px;font-weight:600;padding:0 10px 0 5px;gap:4px;border-radius:8px}.ctx .turn svg{width:21px;height:21px}.feed:not(.long) .ctx{display:none}.feed.long .head{height:64px}
 .play.puz .head h2{line-height:36px;min-height:36px}
-@media(max-width:640px){.play.puz #bd{width:min(100%,max(210px,calc(100cqh - 284px)))!important}.gms{gap:22px!important}.gms #side:empty{display:none}}
+@media(max-width:640px){.gms{gap:22px!important}.gms #side:empty{display:none}}
 @media(max-width:640px) and (max-height:600px){.gms #pgn{min-height:52px!important}.gms .stack{gap:8px}.gms{gap:12px!important}}
 /* last minute tips: three habits, big enough to remember */
 .play.tip .ctx{display:none}.noboard.inplay #snd{visibility:hidden}
@@ -212,7 +206,7 @@ header{padding-block:calc(4px + env(safe-area-inset-top,0px)) 4px!important;min-
 /* keep your progress */
 .inl{width:1.25em;height:1.25em;vertical-align:-.25em;fill:none;stroke:var(--tint);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.keepv input,.gms1 input{font:inherit;min-height:50px;min-width:0;flex:1;border:0;border-radius:14px;background:var(--fill);color:var(--ink);padding:0 16px}.keepv #ke:empty{display:none}.keepv #kb{flex:none}.kin summary{color:var(--tint);min-height:44px;display:flex;align-items:center;list-style:none;cursor:pointer}.kin summary::-webkit-details-marker{display:none}.kin .row{margin-top:4px}
 /* The puzzle screen. Before a move: title, board, one line for hints, buttons, held together as one block. No empty space waiting for an explanation */
-@media(max-width:640px) and (orientation:portrait){.play.feed:not(.long){--room:154px;--w:min(100cqw,100cqh - 44px - var(--room));--up:max(0px,min(84px,(100cqh - var(--w) - 142px)/2,100cqh - var(--w) - 236px));padding-top:var(--up)!important}.play.feed:not(.long) #bd{width:var(--w)!important}.play.feed:not(.long) #px{flex:1 1 auto;min-height:0}.play.feed:not(.long) #pn{min-height:24px}.play.feed:not(.long):not(.raised) #pn{flex:none!important;align-content:center}.play.feed.see:not(.raised) #pn{min-height:72px;gap:4px;align-content:start}.play.feed:not(.long):not(.raised) .msg{text-align:center;line-height:1.25}
+@media(max-width:640px) and (orientation:portrait){.play.feed:not(.long){--room:154px;--h:100cqh;--w:min(100cqw,var(--h) - 44px - var(--room));--up:max(0px,min(84px,(var(--h) - var(--w) - 142px)/2,var(--h) - var(--w) - 236px));padding-top:var(--up)!important}.sub .play.feed:not(.long){--h:calc(100cqh - 51px)}.play.feed:not(.long) #bd{width:var(--w)!important}.play.feed:not(.long) #px{flex:1 1 auto;min-height:0}.play.feed:not(.long) #pn{min-height:24px}.play.feed:not(.long):not(.raised) #pn{flex:none!important;align-content:center}.play.feed.see:not(.raised) #pn{min-height:72px;gap:4px;align-content:start}.play.feed:not(.long):not(.raised) .msg{text-align:center;line-height:1.25}
 .play.raised #pn{min-height:0;flex:1 1 auto!important}.play.raised #pn p{text-wrap:pretty}.play.raised.t2 #pn{line-height:1.3}.play.raised #ac{padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}}
 @media(max-width:640px) and (max-height:620px) and (orientation:portrait){.play.feed:not(.long){--room:142px}.play.feed.see:not(.raised) #mv,.play.feed.see:not(.raised) #ms{line-height:1.25;min-height:0}.play.raised.t2 #pn{line-height:1.32;gap:3px}}
 @media(orientation:landscape){.feed:not(.long) #ac{order:-1}}@media(min-width:641px),(orientation:landscape){.feed:not(.long) #pn{min-height:0}}
@@ -240,8 +234,6 @@ header{padding-block:calc(4px + env(safe-area-inset-top,0px)) 4px!important;min-
 #ta2{flex:0 1 auto!important}@media(max-width:374px){#ac:has(#ta2){gap:6px}#ac .step:has(~#ta2){flex-basis:44px;min-width:44px}#ac #ta2{padding-inline:10px;}}
 /* against Stockfish: show or hide the bar. Filled when it is on */
 #evb{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:44px;height:44px;margin:-8px -8px -8px auto;display:grid;place-items:center;color:var(--ink)}#evb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}#evb path{fill:currentColor;stroke:none}#evb[aria-pressed=false]{color:var(--soft)}#evb[aria-pressed=false] path{fill:none}#evb:focus-visible{outline:2px solid var(--tint);border-radius:8px}
-/* desktop: the text beside the board never pushes the board, however long it is */
-@media(min-width:641px) and (min-height:501px) and (orientation:landscape){.play.feed #px{height:0;overflow:visible}}
 .play.sf #ms:empty{display:none}#ac .row:has(#ub) #ub,#ac .row:has(#ub) #re{padding-inline:10px}
 @media(min-width:641px),(orientation:landscape){.play.feed.see:not(.long) #pn{min-height:102px;gap:6px}}
 #ac .step:disabled{opacity:.35}
@@ -268,7 +260,6 @@ h1,.say,.res .head h2,.nob .head h2,.tip .head h2,.rvw .head h2{font-size:var(--
 .logo{font-size:22px}@media(max-width:374px){.logo{font-size:18px}}@media(min-width:3000px){.logo{font-size:36px}}.step{font-size:26px}.cl,.cd{font-size:10px}
 /* the tightest step on small phones: space goes first, then the one line you can do without */
 @media(max-width:640px){.home.climb.c4{gap:3px}.home.climb.c4 .bars li{line-height:1.15}.home.deep.c4 ol.today a{padding-block:2px;min-height:40px}.deep.terms.c4 .two2 small{line-height:1.25}.game.c4 .tight>p:last-child{display:none}.home.deep.c4{gap:6px}.home.climb.c4 .bars ul{gap:2px}.gms.c4 .stack{gap:5px}}
-@media(max-width:640px) and (max-height:600px){.play.plan:has(.pts) #bd{width:min(100%,max(180px,calc(100cqh - 384px)))}}
 .gms h1{grid-column:1/-1}@media(min-width:641px) and (orientation:landscape){.gms{row-gap:24px}}@media(max-height:500px) and (orientation:landscape){.play.nob .head{padding-top:2px}.gms{row-gap:10px}}
 @media(max-width:640px){.home.deep.c4:has(.sk6) .h3{display:none}}@media(max-height:500px) and (orientation:landscape){.play.feed.lesson{align-items:start;grid-template-rows:auto 1fr}.play.nob .steps li{padding:7px 0}}
 /* the picture card: its three lines fill exactly the space kept for them */
@@ -277,12 +268,10 @@ h1,.say,.res .head h2,.nob .head h2,.tip .head h2,.rvw .head h2{font-size:var(--
 /* the count of a set: beside the speaker on a phone, beside the name on a computer, the same in practice sets and in lessons */
 .inplay:has(#rt:not(:empty)) #tl{margin-left:4px}@media(min-width:641px){.inplay header nav{order:2;margin-left:auto}.inplay #tl,.inplay:has(#rt:not(:empty)) #tl{margin-left:12px}.inplay:has(#rt:not(:empty)) .logo{margin-right:0}.inplay:has(#rt:not(:empty)) header nav{margin-left:0}.inplay header #rt{margin:0 auto 0 18px}}
 /* one block on every phone screen: title, board, text and buttons stay together, and spare space goes around them, never between.
-   The board keeps its place when the answer comes: `--up` is the same before and after, and leaves room for the longest answer */
-@media(max-width:640px) and (orientation:portrait){.play:not(.feed):not(.nob):not(.plan):not(:has(#sh)){--w:min(100cqw,100cqh - 284px);--up:max(0px,min((100cqh - var(--w) - 188px)/2,100cqh - var(--w) - 308px));padding-top:var(--up)}
-.play:not(.feed):not(.nob):not(:has(#sh)):not(:has(#ac #nx,#ac #ta)) #pn{flex:none}
+   The board stands at one height on every lesson screen, on a tall phone the same as on the puzzle screen, and stays there when the answer comes */
+@media(max-width:640px) and (orientation:portrait){.play:not(.feed):not(.nob):not(:has(#sh)):not(:has(#ac #nx,#ac #ta)) #pn{flex:none}
 }
 #app>*{transition:opacity .2s}#app.wait>*{opacity:.45}
-@media(max-width:640px){.opts .play:has(#typed) #bd{width:min(100%,max(200px,calc(100cqh - 326px)))}}
 
 @media(max-width:340px){.main,.cta{padding-inline:12px}}
 #ac .row:has(#pl){display:flex;flex-wrap:wrap;flex:1 1 100%}#ac .row:has(#pl)>*{flex:1 0 auto!important;padding-inline:14px}
@@ -333,3 +322,22 @@ h1,.say,.res .head h2,.nob .head h2,.tip .head h2,.rvw .head h2{font-size:var(--
 button:disabled{opacity:.35;cursor:default}
 /* a link inside a sentence is seen without its colour */
 .lnk{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+
+/* ---------- one frame for every screen. Nothing above decides where a board stands, how big it is, or how wide a page is.
+   Above a board: one line for the label, one for the task. Both always have their height, so no text can push the board. A label that needs two lines is too long: shorten it */
+.play:not(.feed) .ctx{height:28px}.play #lb{white-space:nowrap}
+/* phones held upright. Lessons and puzzles stand at the same height as soon as the phone is tall enough for the label line */
+@media(max-width:640px) and (orientation:portrait){.play:not(.feed){--w:min(100cqw,max(210px,100cqh - 284px));--up:max(0px,min(44px,100cqh - var(--w) - 340px));padding-top:var(--up)}.play:not(.feed) #bd{width:var(--w)!important}}
+/* tablets and computers: puzzles keep the label line too, empty, so their title and board stand where they do in a lesson */
+@media(min-width:641px) and (min-height:501px){.play.feed .ctx{display:flex!important;visibility:hidden;height:28px}.play:not(.nob) .head{height:auto!important}.play:not(.nob) .head h2{height:44px!important;line-height:1.2!important;display:flex;align-items:center}header{min-height:57px}}
+/* computers and tablets on their side: board left, text right */
+@media(min-width:641px) and (min-height:501px) and (orientation:landscape){.play.lesson:not(.nob){display:grid;max-width:none!important;grid-template-columns:min(60%,calc(100cqh - 56px)) min(400px,34%);grid-template-areas:'b h' 'b p';grid-template-rows:auto 1fr;justify-content:center;align-items:start;gap:14px 56px;min-height:0}.play:not(.nob) #bd{width:100%!important}.play:not(.nob) #px{align-self:stretch}.feed #ac .main{min-width:88px}}
+/* pages: one column, one width, the same left edge as a board on a tablet */
+@media(min-width:641px) and (min-height:501px){.home,.deep,.gms,.play.nob{max-width:600px!important;width:100%;margin-inline:auto!important}.gms{grid-template-columns:minmax(0,1fr)!important}.gms>*{grid-column:1!important;width:100%;max-width:none!important;margin-inline:0!important}}
+#tl{margin-right:-10px!important}
+.play.nob .head{padding-top:0;gap:4px}.cta,button.main{min-height:50px!important}@media(max-width:640px) and (max-height:600px){.cta,button.main{min-height:44px!important}}
+#pn.n2 .pts li{padding-block:3px}#pn.n3 .pts li{padding-block:1px}#lb{flex:1 1 0;min-width:0}
+@media(max-width:640px) and (orientation:portrait){.play:not(.feed) #ac:has(.main){margin-top:auto!important}}
+/* Settings starts where every other page starts, and a phone on its side has the same page width everywhere */
+@media(min-width:641px) and (orientation:portrait){#set main{padding-top:12px}}
+@media(max-height:500px) and (orientation:landscape){#set main{padding-top:8px}header{min-height:54px}.gms{max-width:640px!important;width:100%;margin-inline:auto!important}}
