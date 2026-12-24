@@ -340,6 +340,8 @@ Until foresight-31 four pieces of code ran puzzles and six ran a set of them. Ev
 - `draft` holds a pasted game only until it has been read. It once stayed, and Games started reading the same game again.
 - Never name a property `then` on an object returned from an async function. The browser treats it as a promise and the app hangs.
 
+- An answer from the engine can arrive after the board has moved on. `OWNER` says which position owns the board: `ask()`, `solve()` and closing a wrong move raise it, and a late answer checks it. Anything new that waits for the engine and then draws must check it too.
+
 ## Not proven yet
 
 - Whether people come back on their own the next day. This matters most.

@@ -124,6 +124,7 @@
   - **Labels** above a board are always one line. Long ones lose their last part, never the board its place.
   - **Pages** start at the same edge on tablets and computers, in one column. The top bar has one height, the three dots one place.
   - **Shorter words:** Championship moments, Opposite bishops, Rook from the side.
+  - **Quick taps.** After ‹ or ›, a tap on "Try again" within half a second left the arrow of that position on the next one. Now a late answer is thrown away. Found while recording the video.
   - A Settings address opened directly no longer keeps "Foresight Chess did not load" hidden behind it.
-  - **Checked.** All 495 addresses in the app at 320x568 and 393x650: 426 boards, one place, one size, nothing cut or covered. 45 screens at six device sizes, before and after. The tests now compare screens with each other.
+  - **Checked.** All 495 addresses in the app at 320x568 and 393x650: 426 boards, one place, one size, nothing cut or covered. 45 screens at six device sizes, before and after, and with a very wide font. The tests now compare screens with each other.
   - **Not checked.** Real phones.
