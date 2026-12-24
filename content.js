@@ -1185,28 +1185,6 @@ export const PATH=[
   "rule": "Before every move: what do they want, what can I do, is it safe?"
  }
 ];
-export const CHAPTERS=[
- [
-  "1 to 20: the basics",
-  "Openings, simple endings and easy puzzles."
- ],
- [
-  "21 to 40: win material",
-  "Learn to spot forks, pins and other tricks right away."
- ],
- [
-  "41 to 60: think further ahead",
-  "See three to five moves deep."
- ],
- [
-  "61 to 80: endings",
-  "Win won games and save lost ones."
- ],
- [
-  "81 to 100: champion level",
-  "Hard puzzles and great games."
- ]
-];
 export const THEMES={
  "fork": [
   "Fork",
