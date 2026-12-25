@@ -164,3 +164,13 @@
   - The tests on GitHub run both engines at the same time: the one before was stopped by its time limit.
   - **Checked.** One to four moves at every size, normal and wide letters. The full tests in both engines.
   - **Not checked.** Real phones, other than the owner's iPhone.
+- 2026-12-25 (foresight-46): What a full code review found.
+  - "Light or dark?" and "Picture 4 moves" work again. Since foresight-44 their answer buttons stood in the header.
+  - The six challenges of the French Winawer work again. They got the moves of another game.
+  - Progress could say "You're at the very top" at any rating, after lessons moved it past a level.
+  - A long lesson name lay under "1 of 5". Now it gets smaller letters, then ends in "…".
+  - "Calculate a whole line" explains its steps once, not every time.
+  - Removed: a list saved after every puzzle and never read, two unused lines, the description for Claude in the public page, double ids in the pieces.
+  - A Stockfish that takes too long to start is now closed before a new one starts.
+  - **Checked.** Every file read. 777 screens opened and tapped through three times. 2,191 best lines replayed. The full tests, with new ones for all of the above.
+  - **Not checked.** Real phones, other than the owner's iPhone.

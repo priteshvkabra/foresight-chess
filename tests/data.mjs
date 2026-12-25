@@ -29,6 +29,12 @@ all('opening lines and plans',[...OPENINGS,...MASTERS],l=>void play(l.moves));
 all('endings',ENDINGS,l=>void new Chess(l.fen));
 check('sets that can be opened',Object.keys(STEP).every(i=>/^[cwg]:\d+$/.test(i)));
 
+// the best lines with the longer part the app adds to them, found with the app's own rule. Until foresight-45 the French Winawer ("n:winawer") got the moves of a big match ("n:w"), and its challenges had no working board
+{const keyOf=new Function('return '+read('app.js').match(/const keyOf=(id=>.*?),longer=/)[1])(),O=json('only.json'),MO=json('moments.json');
+ const fromSan=(f,s)=>{const g=new Chess(f),u=[];for(const x of s.replace(/\d+(\.+|…)\s*/g,'').replaceAll('‑','-').trim().split(/\s+/)){const m=g.move(x);u.push(m.from+m.to+(m.promotion||''))}return u};
+ const rows=[...L.short.flatMap(o=>o.ch.map((x,n)=>[`n:${o.id}:${n}`,x.s,x.ok,x.line])),...Object.entries(L.ideas).flatMap(([k,I])=>I.items.map((x,n)=>[`s:${k}:${n}`,x.s,x.ok,x.line])),...Object.entries(L.like).flatMap(([k,l])=>l.map((x,n)=>[`h:${k}:${n}`,x.s,x.ok,x.line])),...DAILY.map((x,n)=>['h:day:'+n,x[2],[x[3]],x[4]]),...MO.items.map((m,n)=>['n:w:'+n,null,null,m.m,m.f])];
+ all('the best line of every lesson, day and big match',rows,([id,s,ok,line,f])=>{const g=f?new Chess(f):new Chess();for(const m of s?s.split(' '):[])g.move(m);const F=g.fen(),u=Array.isArray(line)?line:fromSan(F,line||ok[0]),x=O['+'+keyOf(id)],h=new Chess(F);for(const y of x?[...u,...x.split(' ')]:u)h.move(uci(y))})}
+
 // the release
 const sw=read('sw.js'),app=read('app.js'),V=+sw.match(/foresight-(\d+)/)[1],files=[...sw.split(';')[0].matchAll(/"([^"]+)"/g)].map(x=>x[1]);
 check('same version in sw.js, app.js and style.css',V===+app.match(/const VER=(\d+)/)[1]&&V===+read('style.css').match(/--rel:(\d+)/)[1]);

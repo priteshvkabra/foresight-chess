@@ -1,6 +1,6 @@
 // Why the move works, in this exact position. Every sentence is a fact read off the board with the rules of chess:
 // what is attacked, what is guarded, what cannot move, what the line wins. If nothing can be proven, nothing is said.
-import {Chess} from './chess.js?v=45';
+import {Chess} from './chess.js?v=46';
 const V={p:1,n:3,b:3,r:5,q:9,k:99},N={p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'},no=c=>c==='w'?'b':'w';
 const X=s=>s.charCodeAt(0)-97,Y=s=>+s[1]-1,S=(x,y)=>x>=0&&x<8&&y>=0&&y<8?String.fromCharCode(97+x)+(y+1):null;
 const mv=u=>({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});
@@ -93,7 +93,6 @@ export function facts(fen,line,T=[]){const G=[new Chess(fen)],me=G[0].turn(),ms=
 // a real sacrifice: your piece is taken for less, and you still win
 function sacOf(G,ms,me){for(let i=0;i+1<ms.length;i+=2){const m=ms[i],r=ms[i+1];if(r.captured&&r.to===m.to&&V[m.promotion||m.piece]>=3&&V[m.promotion||m.piece]-(m.captured?V[m.captured]:0)>=2&&!m.promotion){const b=ms[i+2];if(b&&b.to===m.to&&V[r.piece]>=V[m.piece])continue;return{p:m.piece,s:m.to,i}}}return null}
 
-const sq=s=>s;
 function how(f,ms){const their=t=>`their ${N[t]}`;switch(f.k){
  case'fork':return f.t[0]===f.t[1]?`Your ${N[f.p]} on ${f.s} attacks both ${N[f.t[0]]}s at once.`:`Your ${N[f.p]} on ${f.s} attacks the ${N[f.t[0]]} and the ${N[f.t[1]]} at once.`;
  case'skewer':return`Their ${N[f.f]} has to move, and the ${N[f.b]} behind it falls.`;

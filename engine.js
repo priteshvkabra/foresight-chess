@@ -1,6 +1,6 @@
 // Stockfish in a web worker. One request at a time. Scores are for the side to move.
 let w,ready,chain=Promise.resolve(),onLine=()=>{};
-function boot(){return ready??=new Promise((ok,no)=>{const t=setTimeout(()=>{ready=null;no(new Error('slow'))},45000);try{w=new Worker(new URL('engine/stockfish-19-lite-single.js',location.href))}catch(e){no(e);return}
+function boot(){return ready??=new Promise((ok,no)=>{const t=setTimeout(()=>{ready=null;try{w.terminate()}catch{}no(new Error('slow'))},45000);try{w=new Worker(new URL('engine/stockfish-19-lite-single.js',location.href))}catch(e){no(e);return}
  w.onerror=e=>{clearTimeout(t);ready=null;no(new Error(e.message||'engine'))};w.onmessage=e=>{const l=String(e.data);if(l==='uciok'){clearTimeout(t);ok()}onLine(l)};w.postMessage('uci')})}
 export const warm=()=>boot().then(()=>true,()=>false);
 // the best move is always the first move of the line it comes with
