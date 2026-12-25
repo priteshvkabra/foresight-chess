@@ -1,5 +1,5 @@
 // The board: draws a position, takes taps, drags and typed moves, and can hide the pieces.
-import {PIECES} from './pieces.js?v=46';
+import {PIECES} from './pieces.js?v=47';
 const F='abcdefgh',S=45;
 export class Board{
  constructor(el,{onMove,onTap,coords=true}={}){
@@ -16,10 +16,10 @@ export class Board{
  set(fen){this.shut();const n={};fen.split(' ')[0].split('/').forEach((r,i)=>{let x=0;for(const c of r)if(c>0)x+=+c;else n[F[x++]+(8-i)]=c});
   const old=new Map(this.els),next=new Map(),free=[];
   for(const[s,e]of old)if(n[s]===e.c)next.set(s,e);else free.push(e);
-  for(const s in n)if(!next.has(s)){let i=free.findIndex(e=>e.c===n[s]),e=i>=0?free.splice(i,1)[0]:null;if(!e){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','pc');g.dataset.s='';g.innerHTML=PIECES[n[s]];this.p.append(g);e={c:n[s],g}}next.set(s,e)}
+  for(const s in n)if(!next.has(s)){let i=free.findIndex(e=>e.c===n[s]),e=i>=0?free.splice(i,1)[0]:null;if(!e){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','pc');g.innerHTML=PIECES[n[s]];this.p.append(g);e={c:n[s],g}}next.set(s,e)}
   free.forEach(e=>e.g.remove());this.els=next;this.map=n;this.place();this.el.firstChild.setAttribute('aria-label',this.look===2?'Chess board, pieces hidden':'Chess board: '+Object.entries(n).map(([s,c])=>c+' '+s).join(', '))}
  place(){for(const[s,e]of this.els){const[x,y]=this.xy(s);e.g.style.transform=`translate(${x}px,${y}px)`;e.g.setAttribute('class','pc');this.dress(e)}}
- dress(e){e.g.style.opacity=this.look===2?0:1;const want=this.look===1?'disc':'';if(e.g.dataset.s!==want){e.g.dataset.s=want;e.g.innerHTML=want?`<circle cx="22.5" cy="22.5" r="11" fill="${e.c<'a'?'#fff':'#1b161c'}" stroke="#1b161c" stroke-width="1.2"/>`:PIECES[e.c]}}
+ dress(e){e.g.style.opacity=this.look===2?0:1}
  setLook(n){this.look=n;this.place()}
  rect(s,c){const[x,y]=this.xy(s);return`<rect class="${c}" x="${x}" y="${y}" width="45" height="45"/>`}
  marks(l){this.last=l;this.m.innerHTML=l.map(([s,c='mark'])=>this.rect(s,c)).join('')}

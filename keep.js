@@ -1,6 +1,6 @@
 // Your progress as one short piece of text, so it can move to another phone, or from Safari to the Home Screen app.
 // It holds ratings and puzzle numbers only. It travels after the # in a link, which browsers never send to a server.
-import {Chess} from './chess.js?v=46';
+import {Chess} from './chess.js?v=47';
 const DAY=864e5,b64=u=>btoa(Array.from(u,c=>String.fromCharCode(c)).join('')).replaceAll('+','-').replaceAll('/','_').replaceAll('=',''),un64=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0));
 const through=async(u,T,max=4e5)=>{const r=new Blob([u]).stream().pipeThrough(T).getReader(),a=[];let n=0;for(;;){const{done,value}=await r.read();if(done)break;n+=value.length;if(n>max)throw Error('too big');a.push(value)}const o=new Uint8Array(n);let i=0;for(const x of a){o.set(x,i);i+=x.length}return o};
 // days are counted in the player's own time zone, like in app.js

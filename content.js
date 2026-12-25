@@ -1,4 +1,4 @@
-import {LINES} from './openings.js?v=46';
+import {LINES} from './openings.js?v=47';
 // Lessons. Every move list here is legal and engine-checked.
 export const OPENINGS=LINES;
 export const MASTERS=[

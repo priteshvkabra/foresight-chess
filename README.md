@@ -11,7 +11,7 @@ By Pritesh Vijay Kabra.
 - **Opens on a puzzle.** Next brings the next one in the same place. No sign-up, nothing to finish first
 - **One number.** Your puzzle rating moves as you play, up to 3000. It is not a game rating
 - **A mix that fits you.** Mostly puzzles at your strength, with today's position, moves from big matches, endings against the engine, and the ones you missed
-- **Progress.** Your rating, six skills from strongest to weakest, and one button to practise the weakest
+- **Progress.** Your rating, and six skills from strongest to weakest. Tap any skill to practise it
 - **Your mistakes.** One page for everything you missed: puzzles, lessons and your own games
 - **The reason, every time.** After each puzzle: what the move does in that exact position
 - **Your progress is yours.** Saved on your device. A private link brings it back on any phone or computer

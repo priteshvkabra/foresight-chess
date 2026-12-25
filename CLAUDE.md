@@ -62,14 +62,14 @@ How we work:
 - **The check for any text:** if someone could ask "what does this mean?", it fails. No figures of speech, no half phrases, no number without what it counts. When one line fails, read every other screen for the same fault before fixing it.
 - "It", "this", "that" and "one" on a button or in a short line usually hide the real word. Say the word: "Paste the PGN instead", not "Paste it instead". A PGN is explained where it is pasted.
 - Every screen explains itself. A button says what happens when you tap it. "Show me the first" failed; "Start puzzle 1" works.
-- Never like school: no steps, lessons to complete, grades or minutes. A list of steps with "8 min" made it feel like homework.
+- Never like school: no steps, lessons to complete, grades or minutes. No "Step 1", "Passed" or "up to 5 minutes". A list of steps with "8 min" made it feel like homework.
 - Never make anyone feel dumb. A miss says "You missed this one.", not "Wrong". But say it plainly: "Tricky one", "Not this time" and "Clean." failed, because people had to ask what they meant.
 - The end of anything must be about what the person just did, not a general tip. "Review done" with an all-purpose line felt weird right after their own game.
 - The puzzle rating is shown under Progress, and on the puzzle screen only after the tenth puzzle and when it passes a level. Nowhere else, and we never explain our scale on screen: "about 200 below Lichess" was our bookkeeping, not the visitor's.
 - A number must lead to an action. A rating with no button under it is useless.
 - No empty space that waits for something. The gap under the board that filled up after a move felt weird. Now the board is as wide as the text, title, board and buttons sit together, and on a phone the result takes the place of the buttons. The board itself never moves, not by a pixel.
 - No unnecessary scroll on any screen size. Nothing moves or jumps between positions.
-- On phones: main button at the bottom, 20px side margins, one shared edge for title, board and button.
+- On phones: main button at the bottom, one shared edge for everything: 20px on pages, the edges of the board on a screen with a board.
 - Top bar the same on every screen. **Two kinds of screen** (`setBars()`): the four tabs (Puzzles, Learn, Games, Progress) have the tab bar and no arrow. Everything else, lessons, games and Settings, has the back arrow and no tab bar, on every screen size. The arrow stands where the logo is on a tab. Practice sets and Your mistakes are puzzles, so on a phone they keep the tab bar, with the arrow (`kept`): without it the lower part of the screen was empty. The tab bar on the puzzle screen never comes or goes.
 - **One name for one thing.** Play Stockfish, Fix a game you lost, Championship matches, Warm up, Your mistakes, Keep your progress. The same words on the row, the title and the button.
 - All text must be fully visible: nothing cut off, nothing covered by something beside it, hints inside text boxes included. A text box gets its own line, never a button beside it. The first username box failed this.
@@ -98,7 +98,7 @@ Checked on 23 December 2026, and safe, private and secure again on 25 December (
 - No script is written inside `index.html`, and the policy does not allow any. What must run before the app is in `boot.js` and `theme.js`.
 
 ### Accurate
-- All 5,051 puzzles, 401 daily positions, 223 title moments, 23 full games and 163 opening lines were replayed move by move: every move is legal. All 1,044 checkmate puzzles end in checkmate.
+- All 5,051 puzzles, 401 daily positions, 223 title moments, 23 full games and 163 opening lines were replayed move by move: every move is legal. 1,080 of the 5,051 end in checkmate, all that should.
 - The 26,980 extra puzzles were replayed too: every move is legal, and all 5,342 mates in two or three end in checkmate. They come from the Lichess database (18 December 2026): at least 200 plays, a settled rating, and 85% or more of the votes. The hardest ones, 2600 and up, are mostly without vote counts. Obvious puzzles were left out.
 - Opening lines and key moves were checked with Stockfish.
 - In a puzzle, any move that forces checkmate counts, not only the expected one. No other move does. Quick engine checks flagged 28 of 2,005 puzzle moves as having an equal. A deep check (5 million nodes) left 3, all of them other checkmates. The same check on all 624 daily and title-match positions left none. So a quick check on a phone must never pass another move there: it would call a weaker move right.
@@ -112,8 +112,8 @@ Checked on 23 December 2026, and safe, private and secure again on 25 December (
 ### Reliable
 - **A new version reaches people who never close the page.** The page looks for one when it opens, when you come back to it, and every half hour, and switches between two positions (`freshen()`), never in the middle of one. Before foresight-30 it only looked on a full reload, and an old version stayed open for hours. About shows the version number.
 - Works offline after the first visit. `sw.js` answers from the saved copy first, so a weak signal makes no difference.
-- **One page, one release.** On 25 December 2026 the owner's iPhone showed the new `style.css` with the old `app.js`: huge bars, nothing to tap. Safari keeps code files in memory by name, also after a reload, and 10 of ours were loaded early (`modulepreload`). Repeated in Safari's engine: mixed nearly every time. So now: every file is asked for by its release (`app.js?v=46`, set by `node tests/release.mjs 47`), nothing is loaded early, a new release waits in `sw.js` until the page has loaded and says 'go' (`boot.js`), `sw.js` keeps nothing if two releases came together, and `app.js` starts the page again once if the style is from another one. A test publishes a release while the app is open. One line in `sw.js` is for devices last opened before foresight-44, which cannot say 'go'. It was nearly removed as old code: before removing anything there, ask what a device with the last release still needs. It may go in 2027. On a first visit Safari reports its own first install like an update: `boot.js` only counts a release that waits beside the one in use, or a new visitor's page would start again after four seconds, in the middle of a puzzle.
-- Everything that can fail says what happened and what to do (`check` list in LOG.md, foresight-27). The engine gives up after a time instead of hanging, and starts again next time. After 45 seconds without a start it is closed first (`boot()` in `engine.js`): the file is 1.8 MB, but each running engine sets aside 128 MB of memory. No test imitates such a slow start yet.
+- **One page, one release.** On 25 December 2026 the owner's iPhone showed the new `style.css` with the old `app.js`: huge bars, nothing to tap. Safari keeps code files in memory by name, also after a reload, and 10 of ours were loaded early (`modulepreload`). Repeated in Safari's engine: mixed nearly every time. So now: every file is asked for by its release (`app.js?v=47`, set by `node tests/release.mjs 48`), nothing is loaded early, a new release waits in `sw.js` until the page has loaded and says 'go' (`boot.js`), `sw.js` keeps nothing if two releases came together, and `app.js` starts the page again once if the style is from another one. A test publishes a release while the app is open. One line in `sw.js` is for devices last opened before foresight-44, which cannot say 'go'. It was nearly removed as old code: before removing anything there, ask what a device with the last release still needs. It may go in 2027. On a first visit Safari reports its own first install like an update: `boot.js` only counts a release that waits beside the one in use, or a new visitor's page would start again after four seconds, in the middle of a puzzle.
+- Everything that can fail says what happened and what to do (`check` list in LOG.md, foresight-27). The engine gives up after a time instead of hanging, and starts again next time. After 45 seconds without a start it is closed first (`boot()` in `engine.js`): the file is 1.8 MB, but each running engine sets aside 128 MB of memory. A test imitates such a start.
 - **No empty page.** The app did not arrive: "Foresight Chess did not load", with Try again (`boot.js`, and it says so when a browser is too old). A screen did not arrive: "This screen did not load". A screen stopped: "This screen stopped working. Your progress is safe.", with the way back to the puzzles and to Report a problem (`stuck()`, `oops()`, `lost1()`). Any address opens something.
 - **Storage full or blocked:** the answer and Progress say "This browser can’t save your progress." It used to be lost without a word.
 - The app must open on iOS 16.0 and later. A pattern with `(?<=` or `(?<!` stops the whole file before 16.4. The tests look for it.
@@ -151,7 +151,7 @@ Every text colour has a contrast of at least 5.7 to 1 on the page (4.5 is the ac
 
 The phone's own font: San Francisco on Apple, Inter, Segoe UI or Roboto elsewhere. No font downloads.
 
-**Five sizes, one job each, set in one place** (the end of `style.css`). Before foresight-33 there were 38 sizes in 138 places, and the menu was 11px: it was hard to read, and no two screens agreed. Our visitors are children and grandparents too.
+**Six sizes, one job each, set in one place** (the end of `style.css`). Before foresight-33 there were 38 sizes in 138 places, and the menu was 11px: it was hard to read, and no two screens agreed. Our visitors are children and grandparents too.
 
 | Name | Job | iPhone | Short phone (600px or less) | Computer |
 |---|---|---|---|---|
@@ -163,12 +163,12 @@ The phone's own font: San Francisco on Apple, Inter, Segoe UI or Roboto elsewher
 | `--f-n` | Your rating | 72 | 56 | 88 |
 
 - Never write a size in pixels anywhere else. Only the name, the arrows on buttons and the letters on the board have their own.
-- **When a screen gets tight, space shrinks first, then words go. Text never goes below `--f-s`.** If it still does not fit, the screen says too much: cut a line, not the size.
+- **When a screen gets tight, space shrinks first, then words go. Text never goes below `--f-s`.** One exception: a line that must stay on one line (the name and the task above a board, the moves to picture) may shrink to 15px, which is `--f-s` on a short phone. Nothing is smaller than that. If it still does not fit, the screen says too much: cut a line, not the size.
 - Titles are balanced over two lines. Sentences fill their line (`text-wrap: pretty`): balanced sentences broke early and left half the line empty, which looked random.
 
 ### Layout
 - 20px at the sides on phones, more if the screen has a notch. On a screen with a board, everything shares the edges of the board.
-- Phones: title, board, text, button. Tabs only on the four main screens.
+- Phones: title, board, text, button. Tabs on the four main screens, on practice sets and on Your mistakes.
 - **Text that does not fit is never cut or covered.** `tight()` and `snug()` go in this order: the hint line, smaller spacing, fewer moves in the line, no line of moves, then whole sentences from the end of the reason (`shorter()`).
 - Desktop and tablets on their side: board left, text and button right, beside the middle of the board, menu in the top bar. Long lists scroll there too: two columns moved the title of some pages to another place.
 - **One block.** Title, board, text and buttons stay together. Spare space goes around them, never between, on phones and on tablets held upright. The order is always text, then buttons. Only with the board at the left (computers, a phone on its side) do the buttons of the puzzle screen come right under the title, so Next stays in one place.
@@ -225,6 +225,8 @@ The phone's own font: San Francisco on Apple, Inter, Segoe UI or Roboto elsewher
 | Wrong first, then right | Found it on the second try. |
 | More slips, then right | You got there in the end. |
 | Needed the answer | You missed this one. (and the moves below start with "Answer:") |
+| Picture the move, right at once | Correct. You saw it in your head. |
+| Picture the move, right after the pieces moved | Correct, after the pieces moved. |
 | Next level | Your puzzle rating passed 1800. |
 - Moves carry their number: 12. Nf3, 12… Nc6.
 
@@ -257,7 +259,7 @@ Plain HTML, CSS and JavaScript modules. No framework, no build step. Vercel serv
 
 ### Content
 
-5,051 core puzzles rated 600 to 3184, and 26,980 more by level. 401 positions for "today". 20 openings in depth and 47 short ones. 23 endings. 223 moments and 23 full games from title matches, 1892 to 2026.
+5,051 core puzzles rated 600 to 3184, and 26,980 more by level. 401 positions for "today". 20 openings in depth and 47 short ones. 23 endings. 223 moments from title matches, 1886 to 2024, and 23 full games, 1892 to 2026.
 
 ### How the next position is picked
 
@@ -302,7 +304,7 @@ Until foresight-31 four pieces of code ran puzzles and six ran a set of them. Ev
 | Decision | Why |
 |---|---|
 | Lite engine, not the full one | About 1.8 MB against about 94 MB. On 60 title-match positions the lite engine lost only 0.2 to 0.3% on average compared with full Stockfish. A phone can load it |
-| One rating, not six | One number is easy to follow. The six skills still choose what comes next, and are shown as "2 of your last 10". A second rating ("Attack has the most room, at 1380", beside 1887) was confusing, and it was wrong: it came from one or two early puzzles and never moved with the main rating. The last bar and the button must always be the same skill |
+| One rating, not six | One number is easy to follow. The six skills still choose what comes next, and are shown as "2 of 10". A second rating ("Attack has the most room, at 1380", beside 1887) was confusing, and it was wrong: it came from one or two early puzzles and never moved with the main rating. The last bar and the button must always be the same skill |
 | Strict scale, 200 below Lichess | A rating here should be harder to earn than elsewhere. 400 was too much: a 1900 player would read 1500, and 3000 would be out of reach. A floor of 1600 was turned down: someone at 1200 would solve about 1 in 10, and it would change nothing for strong players |
 | No sign-up | Anything before the first puzzle loses people |
 | No bar before the first move | A bar while solving was asked for. Shown from the start it gives the puzzle away, so it comes with the first move and stays |
@@ -316,7 +318,7 @@ Until foresight-31 four pieces of code ran puzzles and six ran a set of them. Ev
 
 ## Before every release
 
-1. `node tests/release.mjs 47` sets the number of the release everywhere. Without it people get a mix of old and new files. Then `npm install` once and `npm test`: every position is replayed, and the app is played in the engines of Chrome and Safari at eight sizes, two with a very wide font, with the real security headers. The tests also tap three times into one screen of every kind (`DEEPER`), and replay the best line of every lesson. A new kind of screen goes on that list. GitHub runs the same on every push, both engines at the same time. It does not replace steps 2 to 4.
+1. `node tests/release.mjs 48` sets the number of the release everywhere. Without it people get a mix of old and new files. Then `npm install` once and `npm test`: every position is replayed, and the app is played in the engines of Chrome and Safari at eight sizes, two with a very wide font, with the real security headers. The tests also tap three times into one screen of every kind (`DEEPER`), and replay the best line of every lesson. A new kind of screen goes on that list. GitHub runs the same on every push, both engines at the same time. It does not replace steps 2 to 4.
 2. Play as a new visitor: the welcome page, every row and back, the first puzzle (also with a wrong move first), ten more, the rating, then two more.
 3. Play as a returning visitor: the app opens on a puzzle, and Progress shows the rating.
 4. Check 320x568, 375x553, 393x650, 844x390, a tablet and a desktop size, in light and dark, with the longest answers too: no scroll on the four tabs of a phone held upright, nothing cut off, the board in the same place in every state, no console errors.
@@ -326,6 +328,7 @@ Until foresight-31 four pieces of code ran puzzles and six ran a set of them. Ev
 
 ## Traps
 
+- **When something ends, everything it waits for ends too.** `stop()` ends a turn and removes the board's helpers, `ending()` ends an exercise and starts a new `run`. A screen that waits (`await`) checks `me!==run` before it writes. Two faults came from an end that did neither: a late answer from the engine on the end page, and a helper that stayed on the board after a blind game. Random taps found both, no planned test did.
 - **One id, one element.** In foresight-44 the count above the board got the id `ct`, which the drills already used for their answer buttons: "Light or dark?" showed them in the header. `STATE` in `tests/app.mjs` now looks for two of the same on every kind of screen, after each of three taps.
 - A number kept in two places drifts apart. The level was saved beside the rating, and lessons only changed the rating. Work it out from the rating instead.
 - On 320x454 (an iPhone SE with larger display, in Safari) Skip and Hint may need a short scroll in Picture the move, so that both lines of text stay in view.

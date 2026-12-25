@@ -1,7 +1,7 @@
 {
  "name": "Foresight Chess",
  "short_name": "Foresight",
- "start_url": "./#home",
+ "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "background_color": "#ffffff",

@@ -174,3 +174,15 @@
   - A Stockfish that takes too long to start is now closed before a new one starts.
   - **Checked.** All code read, the style and the content files searched by program. Updating from foresight-43 and foresight-45 with saved progress, in both engines: rating, bars and puzzles stay. 777 screens opened and tapped through three times. 2,191 best lines replayed. The full tests, with new ones for all of the above.
   - **Not checked.** Real phones, other than the owner's iPhone. A Stockfish that takes 45 seconds to start.
+- 2026-12-25 (foresight-47): Every file says the same as the app.
+  - "Calculate a whole line" no longer sounds like school: no "Step 1", no "up to 5 minutes each". "Passed" and "To pass" went from the drills, and "Clean finish." became a full sentence.
+  - An installed app opens the plain address instead of the old `#home`. Older installs keep working.
+  - README, CLAUDE.md and two comments in the code corrected where they said something else than the app.
+  - **Finish while the app is still thinking.** In "Guess the champion's moves" a late answer from Stockfish could write on the page after "Finish here". Now the end of an exercise stops everything it was waiting for (`ending()`), on every screen.
+  - **"Clear" in "Calculate a whole line"** right after the second move really clears. Before, the exercise went on without your two moves.
+  - **After a blind game** a piece could not be dragged on the board: the helper for "tap two squares" was still attached. Now `stop()` takes it away, on every screen.
+  - If Stockfish stops at the last check of an exercise, the screen says so instead of waiting.
+  - **Less code.** Style for things that are gone: a board on the old Home, tool buttons, a third look of the pieces.
+  - **New tests.** A Stockfish that never starts is closed before the next one starts. Finish and Clear at the wrong moment.
+  - **Checked.** The full tests in both engines. 986 pictures before and after the clean-up, at eight sizes: the same, apart from 14 where chance picked another puzzle. 2,695 random taps, drags and quick changes of screen, at four sizes in both engines: no error.
+  - **Not checked.** Real phones, other than the owner's iPhone.
