@@ -78,7 +78,7 @@ How we work:
 
 ## Our promises, and the proof
 
-Checked on 23 December 2026. If a change could break one of these, check it again before release.
+Checked on 23 December 2026, and safe, private and secure again on 25 December (foresight-44). If a change could break one of these, check it again before release.
 
 ### Free
 - No ads, payments, sign-up or paid service. Nothing in the app can send a bill.
@@ -112,8 +112,8 @@ Checked on 23 December 2026. If a change could break one of these, check it agai
 ### Reliable
 - **A new version reaches people who never close the page.** The page looks for one when it opens, when you come back to it, and every half hour, and switches between two positions (`freshen()`), never in the middle of one. Before foresight-30 it only looked on a full reload, and an old version stayed open for hours. About shows the version number.
 - Works offline after the first visit. `sw.js` answers from the saved copy first, so a weak signal makes no difference.
-- **One page, one release.** On 25 December 2026 the owner's iPhone showed the new `style.css` with the old `app.js`: huge bars, nothing to tap. Safari keeps code files in memory by name, also after a reload, and 10 of ours were loaded early (`modulepreload`). Repeated in Safari's engine: mixed nearly every time. So now: every file is asked for by its release (`app.js?v=46`, set by `node tests/release.mjs 47`), nothing is loaded early, a new release waits in `sw.js` until the page has loaded and says 'go' (`boot.js`), `sw.js` keeps nothing if two releases came together, and `app.js` starts the page again once if the style is from another one. A test publishes a release while the app is open. On a first visit Safari reports its own first install like an update: `boot.js` only counts a release that waits beside the one in use, or a new visitor's page would start again after four seconds, in the middle of a puzzle.
-- Everything that can fail says what happened and what to do (`check` list in LOG.md, foresight-27). The engine gives up after a time instead of hanging, and starts again next time.
+- **One page, one release.** On 25 December 2026 the owner's iPhone showed the new `style.css` with the old `app.js`: huge bars, nothing to tap. Safari keeps code files in memory by name, also after a reload, and 10 of ours were loaded early (`modulepreload`). Repeated in Safari's engine: mixed nearly every time. So now: every file is asked for by its release (`app.js?v=46`, set by `node tests/release.mjs 47`), nothing is loaded early, a new release waits in `sw.js` until the page has loaded and says 'go' (`boot.js`), `sw.js` keeps nothing if two releases came together, and `app.js` starts the page again once if the style is from another one. A test publishes a release while the app is open. One line in `sw.js` is for devices last opened before foresight-44, which cannot say 'go'. It was nearly removed as old code: before removing anything there, ask what a device with the last release still needs. It may go in 2027. On a first visit Safari reports its own first install like an update: `boot.js` only counts a release that waits beside the one in use, or a new visitor's page would start again after four seconds, in the middle of a puzzle.
+- Everything that can fail says what happened and what to do (`check` list in LOG.md, foresight-27). The engine gives up after a time instead of hanging, and starts again next time. After 45 seconds without a start it is closed first (`boot()` in `engine.js`): the file is 1.8 MB, but each running engine sets aside 128 MB of memory. No test imitates such a slow start yet.
 - **No empty page.** The app did not arrive: "Foresight Chess did not load", with Try again (`boot.js`, and it says so when a browser is too old). A screen did not arrive: "This screen did not load". A screen stopped: "This screen stopped working. Your progress is safe.", with the way back to the puzzles and to Report a problem (`stuck()`, `oops()`, `lost1()`). Any address opens something.
 - **Storage full or blocked:** the answer and Progress say "This browser can’t save your progress." It used to be lost without a word.
 - The app must open on iOS 16.0 and later. A pattern with `(?<=` or `(?<!` stops the whole file before 16.4. The tests look for it.
@@ -238,7 +238,7 @@ Plain HTML, CSS and JavaScript modules. No framework, no build step. Vercel serv
 
 | File | What it does |
 |---|---|
-| `index.html` | Page shell, icon and link preview tags, and a small script that decides what to show before the app loads |
+| `index.html` | Page shell, icon and link preview tags, no script written inside it |
 | `app.js` | All screens, routing by `#hash`, choosing the next position, rating, saving |
 | `board.js` | The SVG board: tap, drag, arrows, flipping |
 | `engine.js`, `engine/` | Stockfish 19 lite in a web worker |
@@ -264,7 +264,8 @@ Plain HTML, CSS and JavaScript modules. No framework, no build step. Vercel serv
 `feed()` calls `choose()`, then `deal()`, and `settle()` shows the result.
 
 - First ten: puzzles across all six skills (tactics, checkmates, attack, defence, endings, calculation), each close to the current rating.
-- After that: today's position first. Then, in every twelve, seven puzzles about 40 points above their strength, so they solve a little under half, two "Picture the move" positions, two moments from big matches and one ending, all near their level. Missed ones come back. No openings and no lesson positions there: they ignored the player's level and felt random. They live under Learn.
+- After that: today's position first (`dayN()`). The player's level picks a group out of the 401, by how deep Stockfish must look to find the move (`HARD`, `DEEP`), and the date on the device picks one from that group. So it is the same on two devices only on the same date and the same level. One position for everyone was turned down: too easy for some, too hard for others.
+- Then, in every twelve, seven puzzles about 40 points above their strength, so they solve a little under half, two "Picture the move" positions, two moments from big matches and one ending, all near their level. Missed ones come back. No openings and no lesson positions there: they ignored the player's level and felt random. They live under Learn.
 - Obvious puzzles (one move, or taking back the piece that just landed) are left out for everyone above beginner level. The warm-up stays easy on purpose: it is there to build confidence.
 - **Scale:** inside the code, ratings stay on the Lichess puzzle scale (600 to 3200). On screen they are 200 lower, through `shown()`, so 3000 is the very top. Never print `level()` directly. We do not explain this on screen; About says it is not a game rating and may be lower than on other sites.
 - **Picture the move** (`seeing()`, `dealSee()`): the next one to four moves are written below the board and said, and the pieces stay still until the answer. The words are "Picture these moves: 18. Qg4+ Kc7", then "Now tap your next move". When they do not fit it says "Picture: 18. Qg4+ Kc7", then takes a second line. Never the moves alone: until foresight-45 the words went on most phones with three or four moves, and it looked like an order to play them. "Play 18. Qg4+ Kc7 in your head" sounded like an order to play Qg4. You get two tries in your head, because you cannot see the position; after the second miss the pieces move. The title is the turn label, like everywhere else: it was once replaced by the moves, and that was missed at once. This is where notation and blind chess are built, among the puzzles, because nobody goes looking for them. 100 to 250 points easier than the player's level, the more moves the easier. The rating never changes; the result counts for Seeing ahead. The voice here follows the ring switch.
@@ -315,7 +316,7 @@ Until foresight-31 four pieces of code ran puzzles and six ran a set of them. Ev
 
 ## Before every release
 
-1. `node tests/release.mjs 47` sets the number of the release everywhere. Without it people get a mix of old and new files. Then `npm install` once and `npm test`: every position is replayed, and the app is played in the engines of Chrome and Safari at eight sizes, two with a very wide font, with the real security headers. GitHub runs the same on every push. It does not replace steps 2 to 4.
+1. `node tests/release.mjs 47` sets the number of the release everywhere. Without it people get a mix of old and new files. Then `npm install` once and `npm test`: every position is replayed, and the app is played in the engines of Chrome and Safari at eight sizes, two with a very wide font, with the real security headers. The tests also tap three times into one screen of every kind (`DEEPER`), and replay the best line of every lesson. A new kind of screen goes on that list. GitHub runs the same on every push, both engines at the same time. It does not replace steps 2 to 4.
 2. Play as a new visitor: the welcome page, every row and back, the first puzzle (also with a wrong move first), ten more, the rating, then two more.
 3. Play as a returning visitor: the app opens on a puzzle, and Progress shows the rating.
 4. Check 320x568, 375x553, 393x650, 844x390, a tablet and a desktop size, in light and dark, with the longest answers too: no scroll on the four tabs of a phone held upright, nothing cut off, the board in the same place in every state, no console errors.
@@ -326,6 +327,8 @@ Until foresight-31 four pieces of code ran puzzles and six ran a set of them. Ev
 ## Traps
 
 - **One id, one element.** In foresight-44 the count above the board got the id `ct`, which the drills already used for their answer buttons: "Light or dark?" showed them in the header. `STATE` in `tests/app.mjs` now looks for two of the same on every kind of screen, after each of three taps.
+- A number kept in two places drifts apart. The level was saved beside the rating, and lessons only changed the rating. Work it out from the rating instead.
+- On 320x454 (an iPhone SE with larger display, in Safari) Skip and Hint may need a short scroll in Picture the move, so that both lines of text stay in view.
 - An id like `n:winawer` also starts with `n:w`. Match the whole prefix, with its colon.
 - Opening every screen is not an audit. "Keep my progress" was cut in half behind "Start fresh?", and "Play Stockfish" on Last minute tips: both appear only after taps. Tap through at random at every size, and check every state for text that is cut, covered or tight in its button. Then look at the pictures: the text once lay under the buttons and every test passed.
 - A screen that changes its text after it has opened must fit it again (`snug()`), and fit it once to the longest text it can get, so the size does not change from move to move. The blind game did neither, and its hint was half hidden on an iPhone.
@@ -334,7 +337,7 @@ Until foresight-31 four pieces of code ran puzzles and six ran a set of them. Ev
 - Under the board on the puzzle screen there is room for one line. Anything longer pushes the buttons down (`#px`), it must never have a fixed height: two lines once slid under Skip and Hint.
 - Inside Claude the progress arrives a moment late. `whenKnown()` waits for it, or a returning player would see the page for new people first.
 - Settings pages must never touch `run`, `view`, `B` or `app`: the lesson below is still running. `under` is its address, and `route()` only takes the layer away when you return to it.
-- `#home` and unknown addresses open the puzzles. No code for older versions: only `kyun-v1` is kept.
+- `#home` and unknown addresses open the puzzles. No code for older versions: only `kyun-v1` is kept, and the one line in `sw.js` that lets old releases update.
 - A test that only asks "does it overlap?" passes when the text is missing. Ask also "is it there?". And one that looks at each screen alone never sees that two screens differ: `tests/app.mjs` compares every board and every page title across screens.
 - `fit()` hides small text on list screens to avoid scrolling (classes `c1` to `c4`). It once hid the meanings of the chess terms on taller phones, though not on the size used for testing. Give a list the class `terms` when its small text must always show, and test at 393x753 too.
 - Icon and preview addresses are full `https://foresight-chess.vercel.app` links. If the address changes, change them all in `index.html`. On a local copy the browser blocks these images; that is expected.

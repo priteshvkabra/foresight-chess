@@ -172,5 +172,5 @@
   - "Calculate a whole line" explains its steps once, not every time.
   - Removed: a list saved after every puzzle and never read, two unused lines, the description for Claude in the public page, double ids in the pieces.
   - A Stockfish that takes too long to start is now closed before a new one starts.
-  - **Checked.** Every file read. 777 screens opened and tapped through three times. 2,191 best lines replayed. The full tests, with new ones for all of the above.
-  - **Not checked.** Real phones, other than the owner's iPhone.
+  - **Checked.** All code read, the style and the content files searched by program. Updating from foresight-43 and foresight-45 with saved progress, in both engines: rating, bars and puzzles stay. 777 screens opened and tapped through three times. 2,191 best lines replayed. The full tests, with new ones for all of the above.
+  - **Not checked.** Real phones, other than the owner's iPhone. A Stockfish that takes 45 seconds to start.
