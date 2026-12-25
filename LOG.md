@@ -158,3 +158,9 @@
   - On a phone the rating shrinks before the rows you tap. That is why one test failed on GitHub after foresight-43.
   - **Checked.** 18 screens with a board on 18 kinds of device in Safari's engine: one place on each. Every puzzle of the groups against its rule. A release published while the app is open, in both engines. The full tests.
   - **Not checked.** Real phones, other than the owner's iPhone.
+- 2026-12-25 (foresight-45): Picture the move always says what to do.
+  - With three or four moves to picture, most phones showed only the moves, without "Picture these moves:". The test on GitHub found it, because its letters are wider. Now it says "Picture:" when the long words do not fit.
+  - On the smallest screens (320x454) "Now tap your next move" was hidden behind Skip and Hint. Now it is always in view.
+  - The tests on GitHub run both engines at the same time: the one before was stopped by its time limit.
+  - **Checked.** One to four moves at every size, normal and wide letters. The full tests in both engines.
+  - **Not checked.** Real phones, other than the owner's iPhone.

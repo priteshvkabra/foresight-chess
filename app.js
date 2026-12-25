@@ -1,14 +1,14 @@
-import{speak,hush,left,cfg,ready,blocked,knock,restart,off,canSay}from'./voice.js?v=44';
-import {Chess} from './chess.js?v=44';
-import {Board} from './board.js?v=44';
-import {PIECES} from './pieces.js?v=44';
-import {DAILY,DEEP} from './daily.js?v=44';
-import {think,chance,warm} from './engine.js?v=44';
-import {OPENINGS,MASTERS,ENDINGS,STEP,THEMES,CHAMPS} from './content.js?v=44';
-import {BOOK} from './openings.js?v=44';
-import {ROAD,FOUND} from './path.js?v=44';
-import {pack,unpack,codeIn} from './keep.js?v=44';
-import {why,NAMES,outcomeOf} from './why.js?v=44';
+import{speak,hush,left,cfg,ready,blocked,knock,restart,off,canSay}from'./voice.js?v=45';
+import {Chess} from './chess.js?v=45';
+import {Board} from './board.js?v=45';
+import {PIECES} from './pieces.js?v=45';
+import {DAILY,DEEP} from './daily.js?v=45';
+import {think,chance,warm} from './engine.js?v=45';
+import {OPENINGS,MASTERS,ENDINGS,STEP,THEMES,CHAMPS} from './content.js?v=45';
+import {BOOK} from './openings.js?v=45';
+import {ROAD,FOUND} from './path.js?v=45';
+import {pack,unpack,codeIn} from './keep.js?v=45';
+import {why,NAMES,outcomeOf} from './why.js?v=45';
 
 const $=(s,r=document)=>r.querySelector(s),app=$('#app'),box=app,top0=()=>{box.scrollTop=0};
 const esc=s=>String(s??'').replace(/\b([a-h])-(file|pawn)/g,'$1‑$2').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -312,7 +312,7 @@ let under=null; // the address of the screen under Settings
 $('#bk',SET).onclick=e=>{e.preventDefault();go(location.hash==='#about'?under??'puzzles':'about')};
 // ---------- report a problem: an email that the player writes and sends. It already holds the version, the screen and the last puzzle, and nothing is sent by itself
 const MAIL=['priteshvijaykabra+foresight','gmail.com'].join('@');let lastPz='';
-const VER=44; // the same number as in sw.js and style.css, the tests check it
+const VER=45; // the same number as in sw.js and style.css, the tests check it
 // the last line of defence: if the style on this page is from another release, start the page again, once
 try{const rel=+getComputedStyle(document.documentElement).getPropertyValue('--rel');if(rel&&rel!==VER&&!sessionStorage.getItem('mix')){sessionStorage.setItem('mix',1);location.reload()}}catch{}
 function report(){const info=[`Version ${VER}`,`Screen #${under||'puzzles'}`,lastPz&&`Puzzle ${lastPz}`,LAST&&`Error: ${LAST}`,UA].filter(Boolean).join('\n'),q=encodeURIComponent;
@@ -665,7 +665,8 @@ function dealSee(f,me){const z=f.z,n=f.n,a=askAt(n),from=a-n,L=z.m.slice(a),g=ne
  const mine=h.turn(),names=sanLine(still,z.m.slice(from,a));let missed=0,moved=false,gone=false;const off=()=>me!==run||gone;hint=used=0;frame('Picture the move','');goal(mine);VOX=true;ready();turnTo(mine);show(g,lm);B.frozen=true;setTimeout(warm,600);
   const msg=(t,soft)=>{const e=$('#ms');e.className='msg'+(soft?' soft':'');e.textContent=t};
   $('.play').classList.add('see');pn(`<p class="msg pic" id="mv">Picture ${n>1?'these moves':'this move'}: <b>${esc(names)}</b></p><p class="msg soft" id="ms" aria-live="polite">Now tap your next move: your piece, then its new square.</p>`);
-  {const e=$('#mv');let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&f>15.5)e.style.fontSize=(f-=.5)+'px';if(e.scrollWidth>e.clientWidth)e.innerHTML=`<b>${esc(names)}</b>`;if(e.scrollWidth>e.clientWidth)$('.play').classList.add('long2')}
+  // the words that say what to do with these moves never go: first the letters get a little smaller, then "Picture:" is enough, then a second line
+  {const e=$('#mv'),fits=()=>e.scrollWidth<=e.clientWidth,fitIn=()=>{e.style.fontSize='';let f=parseFloat(getComputedStyle(e).fontSize);while(!fits()&&f>15.5)e.style.fontSize=(f-=.5)+'px';return fits()};if(!fitIn()){e.innerHTML=`Picture: <b>${esc(names)}</b>`;if(!fitIn())$('.play').classList.add('long2')}}
  (async()=>{for(const m of seen){if(off()||moved)return;if(voice())speak(m.san,true);await gap(250)}})();
  // the pieces catch up with the words
  const catchUp=async()=>{if(moved)return;moved=true;stop();hush();VOX=false;B.onPick=B.onMiss=null;$('#mv').innerHTML=`<b>${esc(names)}</b>`;B.frozen=false;const t=new Chess(still);for(const[i,u]of z.m.slice(from,a).entries()){const m=play(t,u);show(t,m);say(m.san,true);await wait(i<n-1?620:380);if(off())return}};
