@@ -186,3 +186,11 @@
   - **New tests.** A Stockfish that never starts is closed before the next one starts. Finish and Clear at the wrong moment.
   - **Checked.** The full tests in both engines. 986 pictures before and after the clean-up, at eight sizes: the same, apart from 14 where chance picked another puzzle. 2,695 random taps, drags and quick changes of screen, at four sizes in both engines: no error.
   - **Not checked.** Real phones, other than the owner's iPhone.
+- 2026-12-25 (foresight-48): A finished position stays finished, and no scroll that is not needed. Both found by Pritesh on his iPhone 16.
+  - **An ending that is over is over.** After "Queened in 4 moves." you could go on moving for both sides, the title became "Black to move", and even checkmate did not end it. Now ‹ and › only walk the game you played.
+  - **The title keeps the result** on every board, also while you play on: "Correct.", "Not the best move.", or "A different move." in Try again. Another checkmate in Try again counts as right.
+  - A pawn that became a rook could play on without end when other pawns were left. Now that ends it too. A draw says "The same position came up three times."
+  - **Progress no longer scrolls on an iPhone.** With "Keep your progress" and "Your mistakes" together it was up to 72px too long. Lists of terms come closer before they scroll for a few pixels.
+  - **A phone on its side:** nine screens scrolled a little, "Start" was cut and the list of moves lay under a button.
+  - **Checked.** Progress at 79 heights from 540 to 852: on an iPhone in Safari (553 and up) it never scrolls. 59 screens at 11 phone sizes, 1,408 random taps in both engines. 432 pictures of 47 and 48 at eight sizes: upright phones, tablets and computers are the same. The full tests, with new ones for all of the above.
+  - **Not checked.** Real phones. The first fault on Progress was repeated in Safari's engine, not on the phone itself.
