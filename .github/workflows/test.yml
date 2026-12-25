@@ -4,16 +4,28 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  test:
+  data:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm run data
+  # both engines at the same time, so a run takes half as long
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
-      - run: npm run data
-      - run: npx playwright install --with-deps chromium webkit
-      - run: node tests/app.mjs chromium
-      - run: node tests/app.mjs webkit
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: node tests/app.mjs ${{ matrix.engine }}
