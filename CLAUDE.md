@@ -333,6 +333,7 @@ Until foresight-31 four pieces of code ran puzzles and six ran a set of them. Ev
 - A number kept in two places drifts apart. The level was saved beside the rating, and lessons only changed the rating. Work it out from the rating instead.
 - On 320x454 (an iPhone SE with larger display, in Safari) Skip and Hint may need a short scroll in Picture the move, so that both lines of text stay in view.
 - An id like `n:winawer` also starts with `n:w`. Match the whole prefix, with its colon.
+- A test waits for the thing itself, never only for a number of seconds. GitHub's computers are slower than ours: a test that looked too early failed there after foresight-47, although the app was right.
 - Opening every screen is not an audit. "Keep my progress" was cut in half behind "Start fresh?", and "Play Stockfish" on Last minute tips: both appear only after taps. Tap through at random at every size, and check every state for text that is cut, covered or tight in its button. Then look at the pictures: the text once lay under the buttons and every test passed.
 - A screen that changes its text after it has opened must fit it again (`snug()`), and fit it once to the longest text it can get, so the size does not change from move to move. The blind game did neither, and its hint was half hidden on an iPhone.
 
