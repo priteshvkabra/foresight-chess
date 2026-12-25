@@ -1,14 +1,14 @@
-import{speak,hush,left,cfg,ready,blocked,knock,restart,off,canSay}from'./voice.js?v=48';
-import {Chess} from './chess.js?v=48';
-import {Board} from './board.js?v=48';
-import {PIECES} from './pieces.js?v=48';
-import {DAILY,DEEP} from './daily.js?v=48';
-import {think,chance,warm} from './engine.js?v=48';
-import {OPENINGS,MASTERS,ENDINGS,STEP,THEMES,CHAMPS} from './content.js?v=48';
-import {BOOK} from './openings.js?v=48';
-import {ROAD,FOUND} from './path.js?v=48';
-import {pack,unpack,codeIn} from './keep.js?v=48';
-import {why,NAMES,outcomeOf} from './why.js?v=48';
+import{speak,hush,left,cfg,ready,blocked,knock,restart,off,canSay}from'./voice.js?v=49';
+import {Chess} from './chess.js?v=49';
+import {Board} from './board.js?v=49';
+import {PIECES} from './pieces.js?v=49';
+import {DAILY,DEEP} from './daily.js?v=49';
+import {think,chance,warm} from './engine.js?v=49';
+import {OPENINGS,MASTERS,ENDINGS,STEP,THEMES,CHAMPS} from './content.js?v=49';
+import {BOOK} from './openings.js?v=49';
+import {ROAD,FOUND} from './path.js?v=49';
+import {pack,unpack,codeIn} from './keep.js?v=49';
+import {why,NAMES,outcomeOf} from './why.js?v=49';
 
 const $=(s,r=document)=>r.querySelector(s),app=$('#app'),box=app,top0=()=>{box.scrollTop=0};
 const esc=s=>String(s??'').replace(/\b([a-h])-(file|pawn)/g,'$1‑$2').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -78,7 +78,7 @@ let view='',run=0,B=null,G=null;
 const nth=(k,n)=>{const e=$('#ct');if(e){e.textContent=k?`${k} of ${n}`:'';name1()}};
 function screen(name,sub,{type=true,tools=true,onTap,coords=true,sh=tools}={}){SH.old=null;nth();
  app.innerHTML=`<section class="lesson play"><div class="bdw"><div id="bd"></div>${type&&tools?'<div class="tools"><form id="typed"><input id="mv" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a move: Nf3" aria-label="Type a move, such as Nf3"></form></div>':''}</div>
- <div class="head"><div class="ctx"><p class="soft small" id="lb">${esc(name)}</p><span class="soft small" id="ct"></span><span id="tg"></span></div><h2 id="tk" aria-live="polite">${esc(sub)}</h2></div><div id="px"><div class="stack" id="pn"></div>${sh?'<div id="sh"></div>':''}<div id="ac"></div></div></section>`;VOX=BOTH=LB=false;SH.g=SH.all=SH.go=SH.old=null;SH.wait=false;SH.hint='';if(sh)new ResizeObserver(()=>requestAnimationFrame(sheet)).observe($('#sh'));document.body.classList.add('inplay');document.body.classList.remove('opts','noboard');document.body.classList.toggle('still',!tools);setBars();label(name);sound();
+ <div class="head"><div class="ctx"><p class="soft small" id="lb">${esc(name)}</p><span class="soft small" id="ct"></span><span id="tg"></span></div><h2 id="tk" aria-live="polite">${esc(sub)}</h2></div><div id="px"><div class="stack" id="pn"></div>${sh?'<div id="sh"></div>':''}<div id="ac"></div></div></section>`;VOX=BOTH=LB=false;SH.g=SH.all=SH.go=SH.old=null;SH.wait=false;SH.hint='';WATCH.disconnect();WATCH.observe($('#px'),{childList:true,subtree:true,characterData:true});if(sh)new ResizeObserver(()=>requestAnimationFrame(sheet)).observe($('#sh'));document.body.classList.add('inplay');document.body.classList.remove('opts','noboard');document.body.classList.toggle('still',!tools);setBars();label(name);sound();
  G=null;B=new Board($('#bd'),{onTap,coords});
  if(type&&tools)$('#typed').onsubmit=e=>{e.preventDefault();const i=$('#mv');if(!B.game||!B.onMove)return;let m=null;const v=i.value.trim();
   for(const t of[v,v[0]?.toUpperCase()+v.slice(1)]){try{const g=new Chess(B.game.fen());m=g.move(t,{strict:false});break}catch{}}
@@ -87,10 +87,11 @@ function screen(name,sub,{type=true,tools=true,onTap,coords=true,sh=tools}={}){S
 const num=m=>{const f=m.before.split(' ');return f[5]+(f[1]==='w'?'.\u00a0':'…\u00a0')+m.san.replaceAll('-','‑')}; // 12. Nf3 or 12… Nf6
 // The moves played, on every board where a line or a whole game is played. Swipe for earlier ones, tap one to see that moment.
 // `all`, `i` and `go` come from explore(), after a game. While it is your move, peek() does the same and brings you back
+// An empty list is 10px higher (#sh:empty in style.css). Counted as room, it was drawn, did not fit, was cleared, and so on, 60 times a second
 const SH={g:null,wait:false,hint:'',all:null,i:0,go:null,old:null},movesOf=()=>SH.all||SH.g.history({verbose:true}),nr=m=>+m.before.split(' ')[5];
 function sheet(){const el=$('#sh');if(!el||!SH.g)return;const h=movesOf(),i=SH.old?SH.old.i:SH.all?SH.i:h.length,rows=new Map(),put=(n,c,v)=>rows.set(n,{...rows.get(n),[c]:v});h.forEach((m,k)=>put(nr(m),m.color,{t:m.san,k:k+1}));
  const f=SH.g.fen().split(' ');if(SH.wait&&SH.hint&&!SH.old)put(+f[5],f[1],{t:SH.hint}); // the move to play, on screens that tell you
- const K=getComputedStyle(el).flexGrow==='1'?Math.min(6,Math.floor((el.clientHeight-12)/32)):innerHeight<500?2:Math.max(2,Math.min(8,Math.floor(innerWidth>innerHeight?(B.el.clientWidth*.7-188)/32:(innerHeight-450)/32))),N=[...rows.keys()];if(K<1||!N.length){el.innerHTML='';return}
+ const K=getComputedStyle(el).flexGrow==='1'?Math.min(6,Math.floor((el.clientHeight-(el.firstChild?0:10)-12)/32)):innerHeight<500?2:Math.max(2,Math.min(8,Math.floor(innerWidth>innerHeight?(B.el.clientWidth*.7-188)/32:(innerHeight-450)/32))),N=[...rows.keys()];if(K<1||!N.length){el.innerHTML='';return}
  const dash=t=>esc(t.replaceAll('-','‑')),cell=(c,n)=>{const x=rows.get(n)[c];return!x?`<span>${c==='w'?'…':''}</span>`:x.k?`<button data-k="${x.k}"${x.k===i?' class="last" aria-current="true"':''}>${dash(x.t)}</button>`:`<span class="now">${dash(x.t)}</span>`};
  el.innerHTML=`<div class="sheet"><ol aria-label="Moves so far" style="max-height:${K*32}px">${N.map(n=>`<li><b>${n}</b>${cell('w',n)}${cell('b',n)}</li>`).join('')}</ol></div>`;
  const at=i<h.length||SH.all?Math.max(0,N.indexOf(i?nr(h[i-1]):N[0])):N.length-1;el.querySelector('ol').scrollTop=Math.max(0,at-K+1)*32;el.onclick=e=>{const k=+e.target.dataset.k;if(k)SH.go?SH.go(k):peek(k)}}
@@ -316,7 +317,7 @@ let under=null; // the address of the screen under Settings
 $('#bk',SET).onclick=e=>{e.preventDefault();go(location.hash==='#about'?under??'puzzles':'about')};
 // ---------- report a problem: an email that the player writes and sends. It already holds the version, the screen and the last puzzle, and nothing is sent by itself
 const MAIL=['priteshvijaykabra+foresight','gmail.com'].join('@');let lastPz='';
-const VER=48; // the same number as in sw.js and style.css, the tests check it
+const VER=49; // the same number as in sw.js and style.css, the tests check it
 // the last line of defence: if the style on this page is from another release, start the page again, once
 try{const rel=+getComputedStyle(document.documentElement).getPropertyValue('--rel');if(rel&&rel!==VER&&!sessionStorage.getItem('mix')){sessionStorage.setItem('mix',1);location.reload()}}catch{}
 function report(){const info=[`Version ${VER}`,`Screen #${under||'puzzles'}`,lastPz&&`Puzzle ${lastPz}`,LAST&&`Error: ${LAST}`,UA].filter(Boolean).join('\n'),q=encodeURIComponent;
@@ -482,6 +483,11 @@ function hold(on=true){const h=$('.play .head');if(!h||FEED&&on)return;h.style.m
 const fewer=ok=>{const e=$('#pn .moves:not([hidden])'),t=e?.lastChild;if(!t||t.nodeType!==3)return;for(let w=t.data.trimEnd().split(' ');!ok()&&w.length>3;){w.pop();if(/^\d+[.…]*$/.test(w.at(-1)))w.pop();t.data=w.join(' ')}};
 // and if even that is too long: whole sentences go from the end of the reason, so nothing is ever cut or covered
 const shorter=ok=>{const e=[...document.querySelectorAll('#pn>p:not(.moves):not(.soft):not(.msg)')].filter(e=>!e.hidden).at(-1),t=e?.lastChild;if(!t||t.nodeType!==3)return;for(let l=t.data.replace(/([^\d.\s]\.)\s+(?=[A-Z])/g,'$1\n').split('\n');!ok()&&l.length>1;){l.pop();t.data=l.join(' ')}};
+// Every lesson screen fits itself, whatever is written below its board and whenever the phone is turned. No screen has to remember it, and it only acts when something does not fit.
+// Text that the visitor opened himself ("How it works") may scroll
+const refit=()=>{tie($('#px'));if($('#pn')&&!$('#pn details[open]')&&box.scrollHeight>box.clientHeight)snug();WATCH.takeRecords()},WATCH=new MutationObserver(refit);
+// The first word of a sentence never stands alone at the end of a line: it goes with the next word
+const tie=root=>{if(!root)return;const w=document.createTreeWalker(root,4);let a='';for(let n;n=w.nextNode();){const t=(a+n.data).replace(/((?:[a-z’]{2}|\))[.!?] )([A-Z][\w’]*|\d+) (?=\S)/g,'$1$2\u00a0').slice(a.length);if(t!==n.data)n.data=t;a=(a+t).slice(-4)}}; // `a`: the end of the text before, because a sentence may go on inside a link
 function snug(){if(FEED)return tight();const n=$('#pn');if(!n)return;n.classList.remove('n1','n2','n3');for(const c of['n1','n2','n3']){if(box.scrollHeight<=box.clientHeight)return;n.classList.add(c)}const ok=()=>box.scrollHeight<=box.clientHeight;fewer(ok);if(!ok())shorter(ok);for(let l;!ok()&&(l=$('#pn .pts li:nth-child(n+2):last-child'));)l.remove()}
 const unraise=()=>$('.play')?.classList.remove('raised');
 // A wrong move stays on the board until you have seen why. Their best reply is the arrow: play it, or anything else, then try again
@@ -866,7 +872,7 @@ function show1(e){if(location.search==='?keep'&&ALONE&&/^#back-/.test(location.h
  if(h.startsWith('l-')){const i=unslug(h),[k,a]=i.split(':');if(k==='p'&&has(THEMES,a)||has(STEP,i)){view='lesson';nav();return({p:patterns,c:calc,w:moments,g:champion})[k](i)}
  if(LESSON[i]||(k==='v'&&/^(colour|find|follow|blind)$/.test(a))){view='lesson';nav();return k==='o'?opening(i):k==='m'?master(i):k==='e'?endgame(i):a==='follow'?follow(i):a==='blind'?blind(i):drill(i,a)}}
  history.replaceState(null,'','#puzzles');route()}
-const fit=()=>{fitIn(app);if(!SET.hidden)fitIn(LAY)},fitIn=box=>{const h=box.firstElementChild;if(!h?.matches('.home,.lesson:not(.play)'))return;const L=['c1','c2','c3','c4','c5','c6'],over=()=>box.scrollHeight-box.clientHeight>0;h.classList.remove(...L);if(!over())return;for(const c of L){h.classList.add(c);if(!over())return}h.classList.remove('c5','c6');if(box.scrollHeight>box.clientHeight*1.25)h.classList.remove(...L)};
+const fit=()=>{fitIn(app);if(!SET.hidden)fitIn(LAY)},fitIn=box=>{const h=box.firstElementChild;if(h?.matches('.play'))return refit();tie(h);if(!h?.matches('.home,.lesson:not(.play)'))return;const L=['c1','c2','c3','c4','c5','c6'],over=()=>box.scrollHeight-box.clientHeight>0;h.classList.remove(...L);if(!over())return;for(const c of L){h.classList.add(c);if(!over())return}h.classList.remove('c5','c6');if(box.scrollHeight>box.clientHeight*1.25)h.classList.remove(...L)};
 for(const b of[app,LAY]){new MutationObserver(fit).observe(b,{childList:true});new ResizeObserver(fit).observe(b)}document.fonts?.ready.then(fit);
 setTimeout(()=>data().then(d=>{(KNOWN?Promise.resolve():acct).then(()=>relog(d)).then(()=>{if(location.hash==='#progress'&&view==='progress')progress()}).catch(()=>{});more();moreFor(Object.values(st.pz).filter(p=>p.due&&p.due<=today()));setTimeout(()=>{for(const f of[ideasLoad,gamesLoad,deepLoad])f().catch(()=>{})},700)}).catch(()=>{}),placed()&&PEND?900:0);addEventListener('hashchange',route);
 $('#bk').onclick=e=>{e.preventDefault();go(app.querySelector('a.back')?.hash.slice(1)||up())};$('#snd').onclick=e=>talk(!(hears()&&!(e.detail?cut:blocked())));sound();

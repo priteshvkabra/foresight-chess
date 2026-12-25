@@ -1,5 +1,5 @@
 // The board: draws a position, takes taps, drags and typed moves, and can hide the pieces.
-import {PIECES} from './pieces.js?v=48';
+import {PIECES} from './pieces.js?v=49';
 const F='abcdefgh',S=45;
 export class Board{
  constructor(el,{onMove,onTap,coords=true}={}){

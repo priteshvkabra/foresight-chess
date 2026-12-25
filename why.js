@@ -1,6 +1,6 @@
 // Why the move works, in this exact position. Every sentence is a fact read off the board with the rules of chess:
 // what is attacked, what is guarded, what cannot move, what the line wins. If nothing can be proven, nothing is said.
-import {Chess} from './chess.js?v=48';
+import {Chess} from './chess.js?v=49';
 const V={p:1,n:3,b:3,r:5,q:9,k:99},N={p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'},no=c=>c==='w'?'b':'w';
 const X=s=>s.charCodeAt(0)-97,Y=s=>+s[1]-1,S=(x,y)=>x>=0&&x<8&&y>=0&&y<8?String.fromCharCode(97+x)+(y+1):null;
 const mv=u=>({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});

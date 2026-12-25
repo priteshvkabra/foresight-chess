@@ -194,3 +194,9 @@
   - **A phone on its side:** nine screens scrolled a little, "Start" was cut and the list of moves lay under a button.
   - **Checked.** Progress at 79 heights from 540 to 852: on an iPhone in Safari (553 and up) it never scrolls. 59 screens at 11 phone sizes, 1,408 random taps in both engines. 432 pictures of 47 and 48 at eight sizes: upright phones, tablets and computers are the same. The full tests, with new ones for all of the above.
   - **Not checked.** Real phones. The first fault on Progress was repeated in Safari's engine, not on the phone itself.
+- 2026-12-25 (foresight-49): Three faults, each fixed in one shared place.
+  - **A word that hangs.** "A few a day. Every" on the welcome page, found by Pritesh on his iPhone 16. The same was on nine more screens. Now the first word of a sentence always goes with the next one, in every text (`tie()`).
+  - **Every lesson screen fits itself** (`refit()`). Until now each screen had to ask for it, and two did not. With wide letters and the phone on its side, "Calculate a whole line" scrolled by 21px. GitHub found it after foresight-48. It also works when the phone is turned.
+  - **An endless loop.** In "Read or listen" on some small screens the list of moves was drawn and cleared 60 times a second. An empty list counted as 10px higher than a full one.
+  - **Checked.** The full tests, with new ones for all three. 432 pictures of 48 and 49 at eight sizes: only screens with such a word, or with text that did not fit, changed. Tested by GitHub on a branch before it went live.
+  - **Not checked.** Real phones, other than the owner's iPhone.

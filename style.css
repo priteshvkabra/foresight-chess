@@ -1,4 +1,4 @@
-:root{--rel:48} /* the same number as in app.js and sw.js */
+:root{--rel:49} /* the same number as in app.js and sw.js */
 :root{color-scheme:light;--bg:#fff;--ink:#1d1d1f;--soft:#5a5a60;--line:#e3e3e8;--fill:#f5f5f7;--tint:#2f6b43;--go:#2f6b43;--gon:#fff;--on:#fff;--lt:#e9eee9;--dk:#5f8f7a;--hi:#f3cf4a;--arrow:#e07a1f;--good:#1f7541;--bad:#b3372a;}
 :root[data-mode=dark]{color-scheme:dark;--bg:#000;--ink:#f5f5f7;--soft:#b2b2b8;--line:#303034;--fill:#1c1c1e;--tint:#83c795;--go:#83c795;--gon:#0b1a10;--on:#000;--lt:#c6d0c9;--dk:#486f61;--hi:#e8c23c;--arrow:#f0923c;--good:#7ed29b;--bad:#ff9a8a;}
 *{box-sizing:border-box;min-width:0;touch-action:pan-x pan-y;-webkit-tap-highlight-color:transparent}
