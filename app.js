@@ -1,14 +1,14 @@
-import{speak,hush,left,cfg,ready,blocked,knock,restart,off,canSay}from'./voice.js';
-import {Chess} from './chess.js';
-import {Board} from './board.js';
-import {PIECES} from './pieces.js';
-import {DAILY,DEEP} from './daily.js';
-import {think,chance,warm} from './engine.js';
-import {OPENINGS,MASTERS,ENDINGS,STEP,THEMES,CHAMPS} from './content.js';
-import {BOOK} from './openings.js';
-import {ROAD,FOUND} from './path.js';
-import {pack,unpack,codeIn} from './keep.js';
-import {why,NAMES,outcomeOf} from './why.js';
+import{speak,hush,left,cfg,ready,blocked,knock,restart,off,canSay}from'./voice.js?v=44';
+import {Chess} from './chess.js?v=44';
+import {Board} from './board.js?v=44';
+import {PIECES} from './pieces.js?v=44';
+import {DAILY,DEEP} from './daily.js?v=44';
+import {think,chance,warm} from './engine.js?v=44';
+import {OPENINGS,MASTERS,ENDINGS,STEP,THEMES,CHAMPS} from './content.js?v=44';
+import {BOOK} from './openings.js?v=44';
+import {ROAD,FOUND} from './path.js?v=44';
+import {pack,unpack,codeIn} from './keep.js?v=44';
+import {why,NAMES,outcomeOf} from './why.js?v=44';
 
 const $=(s,r=document)=>r.querySelector(s),app=$('#app'),box=app,top0=()=>{box.scrollTop=0};
 const esc=s=>String(s??'').replace(/\b([a-h])-(file|pawn)/g,'$1‑$2').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -25,10 +25,10 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const KEY='kyun-v1';
 let st={done:{},cards:{},reviews:{},set:{},stats:{},pz:{}};
 let ONLY={}; // quiet moves: what the engine found about the next best one
-let DATA;const data=()=>DATA??=Promise.all([...['puzzles','moments','champs'].map(n=>fetch('data/'+n+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})),fetch('data/only.json').then(r=>r.json()).catch(()=>({}))]).then(([p,m,c,o])=>(ONLY=o,{p:p.items.map(([i,f,m,r,t])=>({i,f,m:m.split(' '),r,T:t.map(k=>p.themes[k])})),th:p.themes,m,c})).catch(e=>{DATA=null;throw e});
+let DATA;const data=()=>DATA??=Promise.all([...['puzzles','moments','champs'].map(n=>fetch(`data/${n}.json?v=${VER}`).then(r=>{if(!r.ok)throw 0;return r.json()})),fetch(`data/only.json?v=${VER}`).then(r=>r.json()).catch(()=>({}))]).then(([p,m,c,o])=>(ONLY=o,{p:p.items.map(([i,f,m,r,t])=>({i,f,m:m.split(' '),r,T:t.map(k=>p.themes[k])})),th:p.themes,m,c})).catch(e=>{DATA=null;throw e});
 // Load first, then show. What you see stays until the next screen is complete, so nothing opens half empty. If it takes long, the old screen fades a little: your tap was heard.
 // Everything is also fetched in the background after the first screen (see the end of this file), so this almost never waits
-const file=n=>fetch('data/'+n+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}),
+const file=n=>fetch(`data/${n}.json?v=${VER}`).then(r=>{if(!r.ok)throw 0;return r.json()}),
  stuck=(h,t,b,go1)=>{++run;view='';FEED=false;B=null;app.innerHTML=`<section class="home deep"><div class="stack tight"><h1>${h}</h1><p class="soft">${t}</p></div><p><a class="lnk" href="#report">Report a problem</a></p><button class="cta" id="nx">${b}</button></section>`;nav();$('#nx').onclick=go1},
  lost1=()=>stuck('This screen did not load','Check your connection, then try again.','Try again',()=>route());
 // something in our own code went wrong. Say so, keep what went wrong for a report, and offer a way on
@@ -36,7 +36,7 @@ let LAST='';const note1=e=>{LAST=String(e?.message||e||'').slice(0,160)},oops=e=
 addEventListener('error',e=>{if(e.error){note1(e.error);if(!app.firstElementChild)oops(e.error)}});addEventListener('unhandledrejection',e=>{note1(e.reason);if(!app.firstElementChild)oops(e.reason)});
 const gate=async(ready,job,then)=>{if(ready)return then();const me=++run,slow=setTimeout(()=>app.classList.add('wait'),350);let ok=true;try{await job()}catch{ok=false}finally{clearTimeout(slow);app.classList.remove('wait')}if(me!==run)return;if(!ok)return lost1();try{then()}catch(e){oops(e)}};
 // 27,000 more puzzles, in one file per 200 rating points. Only the files around your level are fetched, once, and kept for offline. Without them the 5,051 above still work
-const bandOf=r=>Math.max(800,Math.min(2800,Math.floor(r/200)*200)),got={},band=b=>got[b]??=(async()=>{const d=await data(),u=`data/more/${b}.json`;let c,r;try{c=await caches.open('puzzles-1');r=await c.match(u)}catch{}
+const bandOf=r=>Math.max(800,Math.min(2800,Math.floor(r/200)*200)),got={},band=b=>got[b]??=(async()=>{const d=await data(),u=`data/more/${b}.json`;let c,r;try{c=await caches.open('puzzles-2');r=await c.match(u)}catch{}
  if(!r){r=await fetch(u);if(!r.ok)throw 0;try{await c.put(u,r.clone())}catch{}}
  d.p.push(...(await r.json()).map(([i,f,m,r,t])=>({i,f,m:m.split(' '),r,T:t.map(k=>d.th[k]),b})))})().catch(()=>{delete got[b]});
 const more=(...at)=>placed()?Promise.all([...new Set((at.length?at:[level()]).flatMap(l=>[bandOf(l-60),bandOf(l+140)]))].map(band)):0,moreFor=l=>Promise.all([...new Set(l.map(p=>p?.b).filter(Boolean))].map(band));
@@ -75,10 +75,10 @@ const talk=on=>{setv('snd',on?2:false);if(on){restart();setTimeout(()=>knock(fal
 // ---------- shared lesson screen
 let view='',run=0,B=null,G=null;
 // where you are in a set: "2 of 5", always in the top bar
-const nth=(k,n)=>{$('#rt').innerHTML=k?`<span>${k} of ${n}</span>`:''};
+const nth=(k,n)=>{const e=$('#ct');if(e){e.textContent=k?`${k} of ${n}`:'';name1()}};
 function screen(name,sub,{type=true,tools=true,onTap,coords=true,sh=tools}={}){SH.old=null;nth();
  app.innerHTML=`<section class="lesson play"><div class="bdw"><div id="bd"></div>${type&&tools?'<div class="tools"><form id="typed"><input id="mv" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a move: Nf3" aria-label="Type a move, such as Nf3"></form></div>':''}</div>
- <div class="head"><div class="ctx"><p class="soft small" id="lb">${esc(name)}</p><span id="tg"></span></div><h2 id="tk" aria-live="polite">${esc(sub)}</h2></div><div id="px"><div class="stack" id="pn"></div>${sh?'<div id="sh"></div>':''}<div id="ac"></div></div></section>`;VOX=BOTH=LB=false;SH.g=SH.all=SH.go=SH.old=null;SH.wait=false;SH.hint='';if(sh)new ResizeObserver(()=>requestAnimationFrame(sheet)).observe($('#sh'));document.body.classList.add('inplay');document.body.classList.remove('opts','noboard');document.body.classList.toggle('still',!tools);setBars();label(name);sound();
+ <div class="head"><div class="ctx"><p class="soft small" id="lb">${esc(name)}</p><span class="soft small" id="ct"></span><span id="tg"></span></div><h2 id="tk" aria-live="polite">${esc(sub)}</h2></div><div id="px"><div class="stack" id="pn"></div>${sh?'<div id="sh"></div>':''}<div id="ac"></div></div></section>`;VOX=BOTH=LB=false;SH.g=SH.all=SH.go=SH.old=null;SH.wait=false;SH.hint='';if(sh)new ResizeObserver(()=>requestAnimationFrame(sheet)).observe($('#sh'));document.body.classList.add('inplay');document.body.classList.remove('opts','noboard');document.body.classList.toggle('still',!tools);setBars();label(name);sound();
  G=null;B=new Board($('#bd'),{onTap,coords});
  if(type&&tools)$('#typed').onsubmit=e=>{e.preventDefault();const i=$('#mv');if(!B.game||!B.onMove)return;let m=null;const v=i.value.trim();
   for(const t of[v,v[0]?.toUpperCase()+v.slice(1)]){try{const g=new Chess(B.game.fen());m=g.move(t,{strict:false});break}catch{}}
@@ -108,7 +108,7 @@ function show(g,last,line){unpeek();G=g;if(LB)latest(g.fen()).then(r=>{if(r&&G==
 const pn=h=>{const p=$('#pn'),c=$('#ac');p.innerHTML=h;c.replaceChildren(...[...p.children].filter(e=>e.matches('.row')))},task=t=>{$('#tk').textContent=t;oneLine()};
 function label(t){$('#lb').dataset.t=t;name1();oneLine()}
 // the label is one line, always: the space above a board never grows. When it is too long the last part goes, whole words only: "Fischer v Petrosian, Buenos Aires 1971" becomes "Fischer v Petrosian"
-function name1(){const e=$('#lb');if(!e||FEED)return;let t=e.textContent=e.dataset.t||'';while(e.scrollWidth>e.clientWidth){const i=Math.max(...[', ',': ',' and '].map(x=>t.lastIndexOf(x)));if(i<1)break;e.textContent=t=t.slice(0,i)}}
+function name1(){const e=$('#lb');if(!e)return;let t=e.textContent=e.dataset.t||'';while(e.scrollWidth>e.clientWidth){const i=Math.max(...[', ',': ',' and '].map(x=>t.lastIndexOf(x)));if(i<1)break;e.textContent=t=t.slice(0,i)}}
 const bare=b=>{hold(false);$('.play').classList.toggle('nob',b);document.body.classList.toggle('noboard',b)}; // screens that don't need the board
 // whose move, on every board. As the title when the task is just "find the move", as a small tag when the title says something else
 let BOTH=false;const turnTag=(c,t)=>`<span class="turn ${c}"><svg viewBox="0 0 45 45" aria-hidden="true"><use href="#p-${c}k"/></svg>${t}</span>`,tag=c=>{const e=$('#tg');if(e){e.innerHTML=c&&!$('#tk .turn')?turnTag(c,SIDE[c]):'';name1()}};
@@ -117,7 +117,12 @@ const stop=()=>{unpeek();if(SH.wait){SH.wait=false;sheet()}if(B){B.game=null;B.o
 const numbered=(ms,start=0)=>ms.map((m,i)=>{const p=i+start;return(p%2?i?'':(p+1>>1)+'… ':(p/2+1)+'. ')+m.replaceAll('-','‑')}).join(' ');
 function sanLine(fen,pv,n=6){const g=new Chess(fen),out=[];for(const u of pv.slice(0,n)){try{const m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});out.push(m.color==='w'||!out.length?num(m):m.san)}catch{break}}return out.join(' ')}
 let queueBack='',lastOp='';
-function ending(id,text,extra='',nob=false){if(FEED)return feedEnd(text,extra);const bk=queueBack||up(),way=bk.match(/^m-.*-([a-z]+)$/),again2=/to move on/.test(text),sc=nob&&$('#tk').textContent.match(/^(\d+) of (\d+)/);queueBack='';bare(nob);$('.play').classList.toggle('res',nob);pn(`${sc&&sc[2]<=20?`<div class="dots" aria-hidden="true">${[...Array(+sc[2]).keys()].map(i=>`<i class="${i<sc[1]?'on':''}"></i>`).join('')}</div>`:''}<div class="stack tight">${text}${way&&!again2?`<p class="soft">Next: ${WAYS.find(w=>w[0]===way[1])[1].toLowerCase()}.</p>`:''}</div>${extra}<div class="row">${again2?'<button id="nx">Later</button><button class="main" id="ag">Try again</button>':`<button id="ag">${/^p:|^i-/.test(id)?'More':'Repeat'}</button><button class="main" id="nx">${/^m-.*-[a-z]+$/.test(bk)?'Next':'Done'}</button>`}</div>`);$('#nx').onclick=()=>go(again2&&bk[0]==='m'?bk.replace(/-[a-z]+$/,''):bk);if($('#ag'))$('#ag').onclick=()=>/^[dmikhs]-/.test(id)?go(id):open(id)}
+// The end of a set is a page like every other: what you got, and the positions you missed, to try again at once. No board: the last one looked like a new puzzle
+let SET0=0;const gotOf=(ok,n)=>`You got ${ok} of ${n} right.`;
+function result({name,title,text='',again,label:l1,done,to='Done',flip}){stop();hush();const l=missed().filter(x=>x.t>=SET0).reverse(),t0=l.length?'<p class="soft">Tap a position you missed and find the better move.</p>':'';
+ needPast(d=>{++run;OWNER++;FEED=false;B=null;document.body.classList.remove('inplay','opts','noboard');setBars();const rows=l.map(x=>pastRow(x,d)).join('');
+  app.innerHTML=`<section class="home deep terms end"><div class="stack tight"><p class="soft small">${esc(name)}</p><h1>${esc(title)}</h1>${text}${rows&&t0}</div>${rows?`<ol class="today pics">${rows}</ol>`:''}<div class="ends">${flip?`<button id="nx">Later</button><button class="main" id="ag">Try again</button>`:`<button id="ag">${l1}</button><button class="main" id="nx">${to}</button>`}</div></section>`;top0();$('#ag').onclick=again;$('#nx').onclick=done})}
+function ending(id,text,extra='',set=false){if(FEED)return feedEnd(text,extra);const bk=queueBack||up(),way=bk.match(/^m-.*-([a-z]+)$/),again2=/to move on/.test(text);queueBack='';const nx=()=>go(again2&&bk[0]==='m'?bk.replace(/-[a-z]+$/,''):bk),ag=()=>/^[dmikhs]-/.test(id)?go(id):open(id);if(set)return result({name:$('#lb').dataset.t,title:$('#tk').textContent,text:text+(way&&!again2?`<p class="soft">Next: ${WAYS.find(w=>w[0]===way[1])[1].toLowerCase()}.</p>`:''),again:ag,label:/^p:|^i-/.test(id)?'More puzzles':'Repeat',done:nx,to:/^m-.*-[a-z]+$/.test(bk)?'Next':'Done',flip:again2});bare(false);pn(`<div class="stack tight">${text}${way&&!again2?`<p class="soft">Next: ${WAYS.find(w=>w[0]===way[1])[1].toLowerCase()}.</p>`:''}</div>${extra}<div class="row">${again2?'<button id="nx">Later</button><button class="main" id="ag">Try again</button>':`<button id="ag">${/^p:|^i-/.test(id)?'More puzzles':'Repeat'}</button><button class="main" id="nx">${/^m-.*-[a-z]+$/.test(bk)?'Next':'Done'}</button>`}</div>`);$('#nx').onclick=nx;if($('#ag'))$('#ag').onclick=ag}
 
 // ---------- openings: learn with an arrow, then recall alone
 function opening(id,learn,W){const me=++run,l=LESSON[id],ms=l.moves.split(' '),mine=l.side==='w'?0:1;learn??=!st.cards[id];let miss=0,ply=0,slip=0;const g=new Chess();
@@ -127,7 +132,7 @@ function opening(id,learn,W){const me=++run,l=LESSON[id],ms=l.moves.split(' '),m
  const want=()=>{const h=new Chess(g.fen());return h.move(ms[ply])};
  const step=async()=>{if(me!==run)return;
   if(ply>=ms.length||(ply===ms.length-1&&ply%2!==mine)){stop();if(learn){task('Good. Now from memory.');await wait(1100);if(me===run)opening(id,false,W);return}
-   card(id,slip===0);finish(id);if(W){task(slip?'Done. You know it again.':'All correct.');pn(`<p>${esc(l.idea)}</p><div class="row"><button class="main" id="nx">Next</button></div>`);$('#nx').onclick=()=>{W.then()};return}const gap=st.cards[id].due-today();task(slip?`${slip} ${slip>1?'moves':'move'} to go over again.`:'All correct.');ending(id,`<p>${esc(l.idea)}</p><p class="soft small">Next repeat: ${gap===1?'tomorrow':'in '+gap+' days'}.</p>`,`<p class="moves wide">${numbered(ms)}</p>`);return}
+   card(id,slip===0);finish(id);if(W){task(slip?'Done. You know it again.':'All correct.');pn(`<p>${esc(l.idea)}</p><div class="row"><button class="main" id="nx">Next</button></div>`);$('#nx').onclick=()=>{W.then()};return}task(slip?`${slip} ${slip>1?'moves':'move'} to go over again.`:'All correct.');ending(id,`<p>${esc(l.idea)}</p>`,`<p class="moves wide">${numbered(ms)}</p>`);return}
   if(ply%2!==mine){stop();await gap(380);if(me!==run)return;const m=g.move(ms[ply++]);show(g,m);say(m.san);step();return}
   const w=want();task(learn?`Play ${num(w)}`:`From memory: move ${(ply>>1)+1}`);if(learn)B.arrow(w.from+w.to);if(learn&&l.why){$('#ms').textContent=spell(w.san)+'.';$('#ms').className='msg';$('#pi').textContent=l.why[ply>>1]}
   ask(g,m=>{if(m.san!==w.san){if(!learn&&!miss)slip++;miss++;B.set(g.fen());$('#ms').className='msg bad';$('#ms').textContent=miss>1?`It’s ${num(w)}. Follow the arrow.`:learn?`Look again: ${spell(w.san)}.`:'Not that move. Try again.';if(learn||miss>1)B.arrow(w.from+w.to);return}
@@ -143,7 +148,7 @@ function master(id){++run;const l=LESSON[id],ms=l.moves.split(' '),g=new Chess()
 // ---------- endings and blind game: play it out against the engine
 const over=g=>g.isCheckmate()?'mate':g.isStalemate()?'stalemate':g.isDraw()?'draw':'';
 function endgame(id){const me=++run,l=LESSON[id];let g=new Chess(l.fen),n=0,busy=false,was=null;const side=g.turn(),mineIs=side==='w'?1:-1,spoils=now=>was!==null&&(l.goal==='hold'?mineIs*now<=-300&&mineIs*was>-200:mineIs*now<=60&&mineIs*was>=250);
- const GT=l.goal==='mate'?`Checkmate the ${SIDE[side==='w'?'b':'w']} king.`:l.goal==='hold'?'Hold the draw for 15 moves.':l.goal==='read'?'Two knights are not enough.':'Turn your pawn into a queen.';if(FEED){frame('','');goal(side)}else screen(l.name,GT,{type:false,tools:false,sh:false});if(l.goal==='read')$('.play').classList.add('plan');if(B.side!==side)B.flip(side);show(g);
+ const GT=l.goal==='mate'?`Checkmate the ${SIDE[side==='w'?'b':'w']} king.`:l.goal==='hold'?'Hold the draw for 15 moves.':l.goal==='read'?'Two knights are not enough.':'Turn your pawn into a queen.';if(FEED){frame(l.name,'');goal(side)}else screen(l.name,GT,{type:false,tools:false,sh:false});if(l.goal==='read')$('.play').classList.add('plan');if(B.side!==side)B.flip(side);show(g);
  const list=`<ul class="steps">${l.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`,steps=l.goal==='read'?list:`<details class="how" open><summary>How it works</summary>${list}</details>`;
  if(l.goal==='read'){pn(`<p>${esc(l.steps[0])}</p><details class="how"><summary>Why not?</summary><p>${esc(l.steps[1])} ${esc(l.steps[2])}</p></details>`+'<div class="row"><button class="main" id="ok">Got it</button></div>');snug();$('#ok').onclick=()=>{finish(id);go('lessons')};return}
  pn(`<p class="msg" id="ms" aria-live="polite">${FEED?GT:''}</p>${FEED?'':steps}`);askRow(()=>null,FEED&&passOf());if(!FEED){if(innerWidth<900&&box.scrollHeight>box.clientHeight+2)$('.how').open=false}
@@ -215,7 +220,7 @@ function drill(id,mode){const me=++run,N=20;let n=0,ok=0,t0=0,cur='',lock=false;
  screen(title(id),mode==='colour'?'Is the square light or dark?':'Tap the square.',{tools:false,coords:false,onTap:mode==='find'?s=>{if(cur)answer(s===cur,cur)}:()=>{}});B.set('8/8/8/8/8/8/8/8 w');
  bare(mode==='colour');
  pn(`<p id="it">${mode==='colour'?'20 quick questions, no board. The trick: count a as 1, b as 2, and so on. Add the number. Even means dark.':'20 quick questions. The board flips halfway.'}</p><p class="say" id="sy" aria-live="polite">&nbsp;</p><p class="msg" id="ms"></p><div class="row" id="ct"><button class="main" id="go">Start</button></div>`);
- const next=()=>{B.marks([]);$('#ms').textContent='';if(n>=N){const s=(Date.now()-t0)/1000/N,pass=ok>=18&&s<3.5;t0=0;if(pass)finish(id);task(`${ok} of ${N} right, ${s.toFixed(1)} seconds each.`);ending(id,`<p>${pass?'Passed.':'To pass: 18 right, under 3.5 seconds each.'}</p>`,'',true);return}
+ const next=()=>{B.marks([]);$('#ms').textContent='';if(n>=N){const s=(Date.now()-t0)/1000/N,pass=ok>=18&&s<3.5;t0=0;if(pass)finish(id);task(gotOf(ok,N));ending(id,`<p>You took ${s.toFixed(1)} seconds for each. ${pass?'Passed.':'To pass: 18 right, under 3.5 seconds each.'}</p>`,'',true);return}
   if(mode==='find'&&n===N/2)B.flip('b');let s;do s=sq();while(s===cur);cur=s;$('#sy').textContent=s;say(s,true)};
  $('#go').onclick=()=>{$('#it').remove();$('#ct').innerHTML=mode==='colour'?'<button id="li">Light</button><button id="da">Dark</button>':'';if(mode==='colour'){$('#li').onclick=()=>answer(!dark(cur),cur);$('#da').onclick=()=>answer(dark(cur),cur)}t0=Date.now();next()}}
 function follow(id){const me=++run,N=+id.split(':')[2],src=pickOne([...OPENINGS,...MASTERS].filter(l=>l.moves.split(' ').length>=N)),ms=src.moves.split(' ').slice(0,N),g=new Chess();let i=0,ok=0,q=0;
@@ -223,7 +228,7 @@ function follow(id){const me=++run,N=+id.split(':')[2],src=pickOne([...OPENINGS,
  pn('<p id="it">Start from the opening position. One move at a time, then 3 questions.</p><p class="say" id="sy" aria-live="polite">&nbsp;</p><p class="msg" id="ms" aria-live="polite"></p><div class="row" id="ct"><button class="main" id="nm">First move</button></div>');
  $('#nm').onclick=()=>{$('#it')?.remove();if(i<N){const m=g.move(ms[i]);$('#sy').textContent=numbered([m.san],i);say(m.san);i++;$('#nm').textContent=i<N?'Next move':'Ask me'}else quiz()};
  const all=()=>g.board().flat().filter(Boolean),moved=[...new Set((()=>{const x=new Chess();return ms.map(m=>x.move(m).to)})())];
- const quiz=()=>{if(q===3){const pass=ok===3;B.set(g.fen());if(pass)finish(id);setv('follow',Math.max(4,Math.min(24,pass?Math.max(getv('follow',4),N+2):N-(ok<2?2:0))));task(`${ok} of 3 right.`);ending(id,`<p>${pass?'Passed. Next time, two more moves.':'This is the real position. Compare it with yours.'}</p>`,`<p class="moves wide">${numbered(ms)}</p>`);return}q++;task(`Question ${q} of 3`);
+ const quiz=()=>{if(q===3){const pass=ok===3;B.set(g.fen());if(pass)finish(id);setv('follow',Math.max(4,Math.min(24,pass?Math.max(getv('follow',4),N+2):N-(ok<2?2:0))));task(gotOf(ok,3));ending(id,`<p>${pass?'Passed. Next time, two more moves.':'This is the real position. Compare it with yours.'}</p>`,`<p class="moves wide">${numbered(ms)}</p>`);return}q++;task(`Question ${q} of 3`);
   const done=(r,t)=>{ok+=r;tap=null;$('#ms').textContent=r?'Correct':t;$('#ms').className='msg '+(r?'good':'bad');$('#ct').innerHTML='<button class="main" id="nq">Next</button>';$('#nq').onclick=()=>{B.marks([]);$('#ms').textContent='';quiz()}};
   if(q===2){const k=pickOne(all().filter(p=>'kq'.includes(p.type)));$('#sy').textContent=`Tap ${SIDE[k.color]}’s ${PIECE[k.type]}`;$('#ct').innerHTML='';tap=s=>{B.marks([[k.square,s===k.square?'ok':'no']]);done(s===k.square,`It’s on ${k.square}`)};return}
   const s=q===1?pickOne(moved):pickOne([...moved,'d4','e4','d5','e5','f3','c6','f6','c3']),p=g.get(s),nm=x=>x?`${SIDE[x.color]} ${PIECE[x.type]}`:'Empty',right=nm(p),pool=['Empty','White pawn','Black pawn','White knight','Black knight','White bishop','Black bishop'].filter(x=>x!==right).sort(()=>Math.random()-.5).slice(0,3);
@@ -239,7 +244,8 @@ const loading=async(name,sub,plain)=>{let d;const me=++run,slow=setTimeout(()=>a
 // ---------- the right puzzle for you: hard enough to teach, easy enough to solve most of the time
 const STRICT=200,shown=(r=level())=>r-STRICT; // inside, ratings are on the Lichess puzzle scale. On screen they are 200 lower: our scale is strict on purpose
 const level=()=>+getv('level',0)||1500,placed=()=>getv('pl',0)>=10,learn=(r,s,k=24)=>placed()&&setv('level',Math.round(Math.max(600,Math.min(3200,level()+k*(s-1/(1+10**((r-level())/400)))))));
-const SK={tac:{n:'Winning pieces',s:'Find the move that wins a piece',g:'tac',t:['fork','pin','skewer','discoveredAttack','discoveredCheck','capturingDefender','deflection','attraction']},mate:{n:'Checkmates',s:'Find the move that ends the game',g:'mate',t:['mateIn2','mateIn3','backRankMate','smotheredMate','patternMate']},attack:{n:'Attacking',s:'Break through to their king',g:'attack',t:['kingsideAttack','exposedKing','sacrifice']},def:{n:'Defending',s:'Find the move that saves you',g:'def',t:['defensiveMove']},end:{n:'Endings',s:'Play well when few pieces are left',g:'end',t:['pawnEndgame','rookEndgame','bishopEndgame','knightEndgame','queenEndgame']},calc:{n:'Seeing ahead',s:'Work out three moves or more before you play',g:'think',t:[]}},SKS=Object.keys(SK);
+// winsPiece, hitsKing and defensiveMove are worked out from every position and checked (tests/data.mjs), not taken from the name of a tactic
+const SK={tac:{n:'Winning pieces',s:'Find the move that wins a piece',g:'tac',t:['winsPiece']},mate:{n:'Checkmates',s:'Find the move that ends the game',g:'mate',t:['mateIn2','mateIn3','backRankMate','smotheredMate','patternMate']},attack:{n:'Attacking',s:'Break through to their king',g:'attack',t:['hitsKing']},def:{n:'Defending',s:'Find the move that saves you',g:'def',t:['defensiveMove']},end:{n:'Endings',s:'Play well when few pieces are left',g:'end',t:['pawnEndgame','rookEndgame','bishopEndgame','knightEndgame','queenEndgame']},calc:{n:'Seeing ahead',s:'Work out three moves or more before you play',g:'think',t:[]}},SKS=Object.keys(SK);
 const inSk=(z,k)=>k==='calc'?z.m.length>=6:z.T.some(t=>SK[k].t.includes(t)),// for each skill, your last ten answers: 1 is right without a slip, 0 is not. That is all we show, because nobody has to decode "2 of your last 10"
  lg=k=>getv('sl',{})[k]||'',hits=k=>lg(k).split('1').length-1,rateOf=k=>(hits(k)+1)/(lg(k).length+2),
  skl=k=>{const n=lg(k).length;return level()+(n?Math.max(-150,Math.min(150,Math.round((rateOf(k)-.47)*400*n/(n+4)))):0)}, // how hard its puzzles should be: your rating, a little up or down
@@ -247,8 +253,9 @@ const inSk=(z,k)=>k==='calc'?z.m.length>=6:z.T.some(t=>SK[k].t.includes(t)),// f
  weakest=()=>{const l=ranked();return l.length>1&&rateOf(l.at(-1))<rateOf(l[0])?l.at(-1):null}, // always the last bar under Progress, so the picture and the button agree
  lowSk=()=>weakest()||SKS[Math.random()*6|0];
 const rate=(z,s)=>{const L={...getv('sl',{})};for(const k of SKS)if(inSk(z,k))L[k]=((L[k]||'')+(s?1:0)).slice(-10);setv('sl',L)};
-// people who played before this was kept: rebuild it from the puzzles they did
-const relog=d=>{if(getv('sl',0)||!Object.keys(st.pz).length)return;const L={},by=new Map(d.p.map(z=>[z.i,z]));for(const[i,p]of Object.entries(st.pz).sort((a,b)=>a[1].t-b[1].t)){const z=by.get(i);if(z)for(const k of SKS)if(inSk(z,k))L[k]=((L[k]||'')+(p.due&&p.due-today(p.t)<2?0:1)).slice(-10)}setv('sl',L)};
+// Until foresight-43 a puzzle counted for a skill by the name of its tactic, and many counted for the wrong one. Once, these three are counted again from the puzzles you did
+const relog=async d=>{const all=()=>Object.values(st.pz);if(getv('slv',0)===2||!all().length)return;await moreFor(all());if(all().some(p=>p.b&&!got[p.b]))return; // nothing here yet (inside Claude it comes a moment later), or a file did not arrive: another time, never from half the puzzles
+ const L={...getv('sl',{})},K=getv('sl',0)?['tac','attack','def']:SKS,by=new Map(d.p.map(z=>[z.i,z]));for(const k of K)delete L[k];for(const[i,p]of Object.entries(st.pz).sort((a,b)=>a[1].t-b[1].t)){const z=by.get(i);if(z)for(const k of K)if(inSk(z,k))L[k]=((L[k]||'')+(p.due&&p.due-today(p.t)<2?0:1)).slice(-10)}setv('sl',L);setv('slv',2)};
 const mark=(z,q)=>{rate(z,q===2?0:q===1?.85:1);const n={...getv('themes',{})};for(const t of z.T){const[a,b]=n[t]||[0,0];n[t]=[Math.round((a*.95+(q===2?0:q===1?.7:1))*100)/100,Math.round((b*.95+1)*100)/100]}setv('themes',n);{const L={...getv('tl',{})},s=q===2?0:q===1?.85:1;for(const t of z.T)if(THEMES[t]){const o=L[t]||{r:level(),s:level(),n:0};L[t]={r:Math.round(Math.max(600,Math.min(3200,o.r+(o.n<10?40:24)*(s-1/(1+10**((z.r-o.r)/400)))))),s:o.s,n:o.n+1}}setv('tl',L)}st.pz[z.i]={t:Date.now(),due:q===2?today()+1:q===1?today()+7:0,...(z.b?{b:z.b}:{})};save()}; // missed: tomorrow. slow: in a week. seen at once: never again
 const tl=t=>Math.max(level()-150,Math.min(level()+150,getv('tl',{})[t]?.r??level())); // a topic never drifts far from your rating
 function pick(all,{th='mix',n=8,at,min=1,max=5,back=3}){const fit=z=>{const k=z.m.length/2;return k>=min&&k<=max&&(th==='mix'||th==='due'?z.T.length:z.T.includes(th))},old=all.filter(z=>st.pz[z.i]?.due&&st.pz[z.i].due<=today()&&fit(z)).slice(0,back),
@@ -285,7 +292,7 @@ async function calc(id){const r=await loading(title(id),'See the whole line befo
 
 // ---------- championship moments
 async function moments(id){const r=await loading(title(id),'',true);if(!r)return;const d=r[1],ids=d.m.sets[id],n=ids.length;
- series({name:title(id),n,each:k=>{const f=momSpot(d.m.items[ids[k]],ids[k]),g=new Chess(f.f),fen=g.fen();return{g,ok:f.ok,line:longer(f.id,fen,f.line),strict:true,text:f.v+'.',after:r=>matchText(f,fen,r)}},end:ok=>{card(id,ok*2>=n);finish(id);task(`${ok} of ${n} right.`);ending(id,'<p>These positions come back another day.</p>','',true)}})()}
+ series({name:title(id),n,each:k=>{const f=momSpot(d.m.items[ids[k]],ids[k]),g=new Chess(f.f),fen=g.fen();return{g,ok:f.ok,line:longer(f.id,fen,f.line),strict:true,text:f.v+'.',after:r=>{card(f.id,!r.miss);return matchText(f,fen,r)}}},end:ok=>{card(id,ok*2>=n);finish(id);setEnd(id,ok,n)}})()}
 
 // ---------- guess the champion's moves through a whole game
 async function champion(id){const c=CHAMPS[+id.split(':')[1]-1],side=c.side,who=last(side==='w'?c.w:c.b),opp=last(side==='w'?c.b:c.w),r=await loading(`${last(c.w)} v ${last(c.b)}, ${c.y}`,`Guess ${who}’s move.`);if(!r)return;let[me,d]=r;const ms=d.c[+id.split(':')[1]-1].split(' '),g=new Chess();let ply=0,n=0,match=0,pts=0;const MAX=20;if(side==='b')B.flip('b');
@@ -305,12 +312,14 @@ let under=null; // the address of the screen under Settings
 $('#bk',SET).onclick=e=>{e.preventDefault();go(location.hash==='#about'?under??'puzzles':'about')};
 // ---------- report a problem: an email that the player writes and sends. It already holds the version, the screen and the last puzzle, and nothing is sent by itself
 const MAIL=['priteshvijaykabra+foresight','gmail.com'].join('@');let lastPz='';
-const VER=43; // the same number as in sw.js, the tests check it
+const VER=44; // the same number as in sw.js and style.css, the tests check it
+// the last line of defence: if the style on this page is from another release, start the page again, once
+try{const rel=+getComputedStyle(document.documentElement).getPropertyValue('--rel');if(rel&&rel!==VER&&!sessionStorage.getItem('mix')){sessionStorage.setItem('mix',1);location.reload()}}catch{}
 function report(){const info=[`Version ${VER}`,`Screen #${under||'puzzles'}`,lastPz&&`Puzzle ${lastPz}`,LAST&&`Error: ${LAST}`,UA].filter(Boolean).join('\n'),q=encodeURIComponent;
  pageS(`<section class="home deep"><a class="back" href="#about">‹ Settings</a><div class="stack tight"><h1>Report a problem</h1><p class="soft">Tell us what went wrong. A screenshot helps.</p></div><p class="soft">No mail app? Write to <strong>${MAIL.replace('@','<wbr>@')}</strong></p><a class="cta" id="ml" href="mailto:${MAIL.replace('+','%2B')}?subject=${q('Foresight Chess: a problem')}&body=${q('What went wrong:\n\n\n\nPlease keep these lines. They help us find the problem.\n'+info)}">Write an email</a></section>`)}
 // ---------- how to use it
 function guide(){const part=(h,l)=>`<div class="stack tight">${h?`<h2 class="h3">${h}</h2>`:''}<ul class="steps group">${l.map(([b,t])=>`<li><strong>${b}</strong><br><span class="soft">${t}</span></li>`).join('')}</ul></div>`;
- pageS(`<section class="home deep"><a class="back" href="#about">‹ Settings</a><h1>How it works</h1>${part('',[['Puzzles that fit you','Harder puzzles when you do well, easier ones when you don’t. Puzzles you miss come back another day.'],['Picture the move','Sometimes a move is written and the pieces stay still. Picture the board after the move, then play your answer.'],['See why','After you move, a bar beside the board shows who is better, and an arrow shows the best reply. Play it, or try any move of your own.'],['Your puzzle rating','It goes up when you find the move first time, and down when you don’t. You see it under Progress.'],['Your mistakes','Everything you missed is under Progress. Play it again as often as you like.'],['Play a real game','Under Games, play Stockfish, a chess bot, or fix a game you lost.']])}</section>`);}
+ pageS(`<section class="home deep"><a class="back" href="#about">‹ Settings</a><h1>How it works</h1>${part('',[['Puzzles that fit you','Harder puzzles when you do well, easier ones when you don’t. Puzzles you miss come back another day.'],['Picture the move','Sometimes a move is written and the pieces stay still. Picture the board after the move, then play your answer.'],['See why','After you move, a bar beside the board shows who is better, and an arrow shows the best reply. Play it, or try any move of your own.'],['Your puzzle rating','It goes up when you find the move on the first try, and down when you don’t. Under Progress you also see how your last ten puzzles of each kind went.'],['Your mistakes','Everything you missed is under Progress. Play it again as often as you like.'],['Play a real game','Under Games, play Stockfish, a chess bot, or fix a game you lost.']])}</section>`);}
 
 // ---------- your games
 const SHORT=['Their threat','My chance','Calculation','No plan','Wrong plan','Rushed'],CAUSE=['Missed a threat','Missed a chance','Miscalculated','No plan','Wrong plan','Rushed'],TIP=['After every move your opponent makes, ask: what does that move threaten?','Before every move, look at all your checks and captures.','Before you play a move, find your opponent’s best answer to it.','When you have no plan, move your least useful piece to a better square.','Every five moves, ask what the other side wants.','When you see a good move, wait. Look for a better one before you play it.'];
@@ -472,7 +481,7 @@ const unraise=()=>$('.play')?.classList.remove('raised');
 // A wrong move stays on the board until you have seen why. Their best reply is the arrow: play it, or anything else, then try again
 const slip=({m,w,t,why:own,go:label2='Try again'})=>new Promise(done=>{const P=[...$('#pn').childNodes],C=[...$('#ac').childNodes],T=$('#tk').innerHTML,n=getv('xh',0);stop();if(FEED)raise();$('.play').classList.add('slip');bar(w.was);$('.ev').getBoundingClientRect();
  task(t||(w.loss>12?'Not the best move.':w.mate?'Good, but there’s a checkmate.':'Good, but not the best move.'));
- pn(`<p>${own||cost(m,w)}</p><p class="moves${n<4?' when':''}">${esc(sanLine(m.after,w.pv,5))}</p>${n<4&&w.pv.length?`<p class="soft small">The bar shows who is better. The arrow is ${SIDE[m.color==='w'?'b':'w']}’s best reply. Play it, or any other move.</p>`:''}<div class="row">${STEPS2}<button class="main" id="ta">${label2}</button></div>`);if(n<4)setv('xh',n+1);
+ pn(`<p>${own||cost(m,w)}</p><p class="moves${n<4?' when':''}">${esc(sanLine(m.after,w.pv,5))}</p>${n<4&&w.pv.length?`<p class="soft small tip1">The bar shows who is better. The arrow is ${SIDE[m.color==='w'?'b':'w']}’s best reply. Play it, or any other move.</p>`:''}<div class="row">${STEPS2}<button class="main" id="ta">${label2}</button></div>`);if(n<4)setv('xh',n+1);
  explore({fen:m.after,live:true});snug();$('#ta').onclick=()=>{OWNER++;hush();stop();$('.play').classList.remove('slip');unraise();$('#pn').replaceChildren(...P);$('#ac').replaceChildren(...C);$('#tk').innerHTML=T;tag(BOTH?'':m.color);oneLine();bar(w.was);snug();done()}});
 // ---------- one way to solve a position, everywhere: Puzzles, lessons, warm up, championship matches, your own games. Change it here and it changes in all of them.
 // Before: the other side's move is played, then Skip and Hint. A move that is not the best stays, with the reason. After: ‹ › Try again and Next.
@@ -498,9 +507,9 @@ const bothRight=r=>`${num(r.m)} is as good as ${r.best}. Both are right.`,headli
 function answer(r,{name,text,more=''},go,label='Next',head){$('.play').classList.add(...(r.miss?['lost']:['said','won']));task(head||headline(r));pn(`<p>${name?`<strong>${esc(name)}.</strong> `:''}${r.note?`The main move is ${r.note}. `:''}${esc(text||'')}</p>${more}<p class="moves">${r.shown?'<b>Answer:</b> ':''}${esc(r.moves)}</p>${tryLine()}<div class="row">${STEPS2}<button class="main" id="nx">${label}</button></div>`);$('#nx').onclick=go;explore({...r.ex,first:true})}
 // a set of positions, one after the other. `each` gives the position and what to say after it
 const PUZ={type:false,tools:false};
-function series({name,n,each,end}){const me=run;let k=0,ok=0;const next=()=>{if(me!==run)return;if(k>=n){nth();return end(ok)}const x=each(k),c=x.g.turn();bare(false);$('.play').classList.remove('plan');turnTo(c);label(name);nth(k+1,n);x.title?goalOr(x.title,c):goal(c);pn(`<p class="msg" id="ms" aria-live="polite">${esc(x.text||'Find the best move.')}</p>`);
+function series({name,n,each,end}){SET0=Date.now();const me=run;let k=0,ok=0;const next=()=>{if(me!==run)return;if(k>=n){nth();return end(ok)}const x=each(k),c=x.g.turn();bare(false);$('.play').classList.remove('plan');turnTo(c);label(name);nth(k+1,n);x.title?goalOr(x.title,c):goal(c);pn(`<p class="msg" id="ms" aria-live="polite">${esc(x.text||'Find the best move.')}</p>`);
   solve({...x,skip:()=>{k++;next()},done:r=>{if(!r.miss)ok++;k++;const a=x.after(r);answer(r,typeof a==='string'?{text:a}:a,next,k<n?'Next':'See result')}})};return next}
-const setEnd=(id,ok,n)=>{task(`${ok} of ${n} right.`);ending(id,`<p>${ok<n?'The ones you missed come back tomorrow.':'These positions come back in a few days, so you remember them.'}</p>`,'',true)};
+const setEnd=(id,ok,n)=>{task(gotOf(ok,n));ending(id,'','',true)};
 const posOf=x=>setup(x.s);
 const setup=s=>{const g=new Chess();let last;for(const m of s.split(' '))last=g.move(m);return[g,last]},turnTo=c=>{if(B.side!==c)B.flip(c)};
 const after=id=>{queueBack='op-'+id};
@@ -566,7 +575,7 @@ function mRead(id){const me=++run,G=game(id),ms=G.moves.split(' '),g=new Chess()
   if(auto){stop();await gap(voice()?700:1050);if(me!==run)return lampOn(false);if(my!==beat||!auto)return;if(document.hidden){pause();return next()}knock(put().captured);await wait(erred()?1500:450);if(me!==run)return lampOn(false);if(my===beat)next();return}
   ask(g,m=>{if(m.san!==san)return mine(m,san,my);stop();put();wait(280).then(()=>{if(my===beat)next()})},san)};
  $('#au').onclick=async()=>{if(auto){pause();return next()}auto=true;beat++;$('#au').textContent='Pause';stop();listen();lampOn(true);for(let i=0;i<50&&!canSay()&&me===run;i++)await wait(50);if(auto)next()};next()}
-function mFind(id){++run;const G=game(id),n=G.key.length;screen(vs(G),'',PUZ);series({name:`${vs(G)}, ${G.y}`,n,each:k=>{const x=G.key[k],[g,last]=setup(G.moves.split(' ').slice(0,x.at).join(' ')),[who,foe]=g.turn()==='w'?[G.w,G.b]:[G.b,G.w];return{g,last,ok:x.ok,line:x.line,text:x.slip?`${foe}’s ${num(last)} is a mistake. Punish it.`:`Find ${who}’s move.`,after:()=>x.text}},end:ok=>{if(ok*2>=n)finish(qid(G,'find'));onward(G,'find');task(`${ok} of ${n} right.`);ending(`m-${id}-find`,ok*2>=n?'':'<p>Find at least half to move on.</p>','',true)}})()}
+function mFind(id){++run;const G=game(id),n=G.key.length;screen(vs(G),'',PUZ);series({name:`${vs(G)}, ${G.y}`,n,each:k=>{const x=G.key[k],[g,last]=setup(G.moves.split(' ').slice(0,x.at).join(' ')),[who,foe]=g.turn()==='w'?[G.w,G.b]:[G.b,G.w];return{g,last,ok:x.ok,line:x.line,text:x.slip?`${foe}’s ${num(last)} is a mistake. Punish it.`:`Find ${who}’s move.`,after:()=>x.text}},end:ok=>{if(ok*2>=n)finish(qid(G,'find'));onward(G,'find');task(gotOf(ok,n));ending(`m-${id}-find`,ok*2>=n?'':'<p>Find at least half to move on.</p>','',true)}})()}
 // the first ten moves, then the rest of the game for whoever wants it. It remembers where you stopped
 function mEar(id){const me=++run,G=game(id),ms=G.moves.split(' '),N=Math.min(20,ms.length),K='ear:'+id,g=new Chess();let ply=0,bad=0,miss=0;screen(`${vs(G)}, ${G.y}`,'Listen, then play the move.',{type:false});BOTH=true;const was=getv(K,0);
  const from=([p,b])=>{ply=p;bad=b;for(const m of ms.slice(0,p))g.move(m)},tell=()=>say(ms[ply],true),count=()=>`${ply-bad} of ${ply} right.`;let l=null,N0=!!was;if(was){from(was);l=g.history({verbose:true}).at(-1)}show(g,l);listen();
@@ -578,7 +587,7 @@ function mEar(id){const me=++run,G=game(id),ms=G.moves.split(' '),N=Math.min(20,
  if(was){pn(`<p>You stopped after move ${was[0]/2}.</p><div class="row"><button id="ag">Start again</button><button class="main" id="go">Go on from move ${was[0]/2+1}</button></div>`);$('#ag').onclick=()=>{setv(K,0);go(`m-${id}-ear`)}}
  else pn(`<p>You hear a move, you play it, for both sides. First 10 moves, then the rest of the game if you like.</p><div class="row"><button class="main" id="go">Start</button></div>`);$('#go').onclick=play}
 function mSee(id){const me=++run,G=game(id),ms=G.moves.split(' '),starts=[8,16,24].filter(s=>s+4<=ms.length);let r=0,ok=0;screen(vs(G),'',{tools:false});
- const round=()=>{if(r>=starts.length){const pass=ok*2>starts.length;if(pass)finish(qid(G,'see'));onward(G,'see');task(`${ok} of ${starts.length} right.`);return ending(`m-${id}-see`,pass?'':'<p>Get two right to move on.</p>','',true)}
+ const round=()=>{if(r>=starts.length){const pass=ok*2>starts.length;if(pass)finish(qid(G,'see'));onward(G,'see');task(gotOf(ok,starts.length));return ending(`m-${id}-see`,pass?'':'<p>Get two right to move on.</p>','',true)}
   const s=starts[r++],[g,last]=setup(ms.slice(0,s).join(' '));let i=0;const touched=[];bare(false);show(g,last);label(`${vs(G)}, ${G.y}`);nth(r,starts.length);task('Picture the next 4 moves.');
   pn(`<p id="it">The pieces stay where they are. Move them in your head.</p><p class="say mid" id="sy" aria-live="polite">&nbsp;</p><div class="row" id="ct2"><button class="main" id="nm">First move</button></div>`);
   $('#nm').onclick=()=>{$('#it')?.remove();if(i<4){const m=g.move(ms[s+i]);touched.push(m.from,m.to);$('#sy').textContent=numbered([m.san],s+i);say(m.san);i++;$('#nm').textContent=i<4?'Next move':'Ask me';return}
@@ -614,7 +623,7 @@ function libSpot(id){const[k,x,n]=id.split(':');if(k==='d'){const it=deepData[x]
 const momSpot=(m,i)=>{const w=m.f.split(' ')[1]==='w';return{k:'s',id:'n:w:'+i,f:m.f,ok:[new Chess(m.f).move({from:m.m[0].slice(0,2),to:m.m[0].slice(2,4),promotion:m.m[0][4]}).san],who:last(w?m.w:m.b),v:`${last(m.w)} v ${last(m.b)}, ${m.y}`,missed:!m.hit&&m.san,line:sanLine(m.f,m.m,6)}};
 let NXT=null,AIM=null;const stash=i=>{if(AIM)return;PEND=i?{...i}:null;KEEP()},prep=()=>{NXT=AIM?.n>4?null:choose().then(i=>(stash(i),i)).catch(()=>null)}; // the next position is ready before you ask for it
 // a new release is ready: switch to it now, between two things, never in the middle of one
-const freshen=()=>{if(!window.NEWER||cur||AIM||AGAIN||FI)return false;window.NEWER=0;KEEP();location.reload();return true};
+const freshen=()=>{if(!window.NEWER||cur||AIM||AGAIN||FI)return false;window.NEWER=0;KEEP();window.SWITCH?SWITCH():location.reload();return true};
 async function feed(){if(freshen())return;++run;lastOp='';view='puzzles';FEED=true;const me=run;
  if(!FI&&PEND&&!AIM&&(placed()?getv('day',{}).n===today():PEND.k==='p'&&getv('hello',0)))NXT??=Promise.resolve(PEND);
  if(!FI){if(!placed()){if(!$('.play.feed .pc')&&fresh1())today0();await Promise.race([acct,wait(6000)]);if(me!==run)return;if(fresh1())return hello()}
@@ -623,22 +632,22 @@ async function feed(){if(freshen())return;++run;lastOp='';view='puzzles';FEED=tr
 // while we learn who you are, today's position is already on the board
 const DEMO=['1n2kb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2KR4 w k - 0 17','d1d8']; // Morphy's last move at the opera: shows what a puzzle asks, and is never one of the ten
 const fresh1=()=>!placed()&&!getv('pl',0)&&!getv('level',0)&&!getv('hello',0);
-const today0=()=>{const n=fresh1(),x=n?null:dayX(dayN()),[g,lm]=n?[new Chess(DEMO[0]),null]:posOf(x);frame('','');if(B.side!==g.turn())B.flip(g.turn());show(g,lm);pn('')};
+const today0=()=>{const n=fresh1(),x=n?null:dayX(dayN()),[g,lm]=n?[new Chess(DEMO[0]),null]:posOf(x);frame('Puzzle','');if(B.side!==g.turn())B.flip(g.turn());show(g,lm);pn('')};
 // The very first puzzle is one move from checkmate and counts for nothing. Solved or skipped, it and the welcome page never come back. After it, the rating forms quietly in the first ten
-function hello(){const over=()=>{setv('hello',1);history.replaceState(null,'','#puzzles')},on=()=>{over();feed()};frame('','');goal('w');turnTo('w');prep();
- pn('<p class="msg" id="ms" aria-live="polite">Checkmate in one move.</p>');solve({g:new Chess(DEMO[0]),ok:['Rd8#'],line:[DEMO[1]],strict:true,still:true,skip:on,done:r=>{over();raise();label('');task(headline(r));
+function hello(){const over=()=>{setv('hello',1);history.replaceState(null,'','#puzzles')},on=()=>{over();feed()};frame('Your first puzzle','');goal('w');turnTo('w');prep();
+ pn('<p class="msg" id="ms" aria-live="polite">Checkmate in one move.</p>');solve({g:new Chess(DEMO[0]),ok:['Rd8#'],line:[DEMO[1]],strict:true,still:true,skip:on,done:r=>{over();raise();task(headline(r));
   pn(`<p>Checkmate: your bishop guards the rook. Paul Morphy won with this move in 1858.</p><div class="row">${STEPS2}<button class="main" id="nx">Next</button></div>`);$('.play').classList.add(r.miss?'lost':'won','said');$('#nx').onclick=feed;tight();explore({...r.ex,first:true})}});B.marks([]);tight()}
-function frame(lb,tk){view='puzzles';nav();screen(lb,tk,{type:false,sh:false,tools:false});$('.play').classList.add('feed');rank();oneLine()}
-const oneLine=()=>{for(const[q,min]of[['.feed #tk',18],['.feed #lb',15],['.play:not(.feed,.nob,.rvw,.tip,.res) #tk',15]]){const e=$(q);if(!e)continue;e.style.removeProperty('font-size');let s=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&s>min)e.style.setProperty('font-size',(s-=.5)+'px','important')}};
-function rank(){const b=$('#rt');b.innerHTML=AIM?`<span>${AIM.n+1} of 5</span>`:'';}
+function frame(lb,tk){view='puzzles';nav();screen(lb,tk,{type:false,sh:false,tools:false});$('.play').classList.add('feed');label(AIM?SK[AIM.k].n:AGAIN?'Your mistakes':lb);rank();oneLine()}
+const oneLine=()=>{for(const[q,min]of[['.feed #tk',18],['.feed #lb',15],['.play:not(.feed,.nob,.rvw,.tip) #tk',15]]){const e=$(q);if(!e)continue;e.style.removeProperty('font-size');let s=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&s>min)e.style.setProperty('font-size',(s-=.5)+'px','important')}};
+function rank(){AIM?nth(AIM.n+1,5):nth()}
 const skip=()=>{const f=FI;if(f.k==='s')met.add(f.id);if(f.day)setv('day',{n:today(),hit:false});if(f.k==='e')met.add(f.id);if(f.k==='p'||f.k==='v')met.add(f.z.i);setv('fn',getv('fn',0)+1);FI=PEND=null;feed()},passOf=()=>FI?.replay?null:skip;
 function deal(){const f=FI,me=run;lastPz=f.z?.i||f.id||'';hint=used=0;busyF=false;
  if(f.k==='e'){passed=false;endgame(f.id);tight();return}
  f.k==='p'?dealPuzzle(f):f.k==='v'?dealSee(f,me):dealSpot(f);tight()}
 const goalOr=(t,c)=>{const y=t===`Find the move for ${SIDE[c]}.`;y?goal(c):task(t)}; // the label says it, so the sentence is not needed
-const goal=c=>{$('#tk').innerHTML=turnTag(c,SIDE[c]+' to move');tag();oneLine()},back1=f=>f.again?'This one came back. ':'';
+const goal=c=>{$('#tk').innerHTML=turnTag(c,SIDE[c]+' to move');tag();oneLine()};
 const arrive=(before,after,m,off,go)=>{show(before);setTimeout(()=>{if(off())return;show(after,m);say(m.san);go()},420)}; // you see and hear their move at the same time
-function dealPuzzle(f){const z=f.z,x=new Chess(z.f),o=play(x,z.m[0]),c=x.turn();frame('','');goal(c);turnTo(c);pn(`<p class="msg" id="ms" aria-live="polite">${back1(f)||(placed()?'':'Find the best move.')}</p>`);
+function dealPuzzle(f){const z=f.z,x=new Chess(z.f),o=play(x,z.m[0]),c=x.turn();frame(f.again?'A puzzle you missed':'Puzzle','');goal(c);turnTo(c);pn(`<p class="msg" id="ms" aria-live="polite">${placed()?'':'Find the best move.'}</p>`);
  solve({g:x,last:o,line:z.m.slice(1),all:true,strict:true,skip:passOf(),done:r=>{const q=r.miss?2:used||r.think>12000?1:0,old=level(),pl=getv('pl',0),e=1/(1+10**((z.r-old)/400)),s=q===2?0:used?.7:1;
   if(f.replay){if(q<2)st.pz[z.i]={...st.pz[z.i],due:0}}else{mark(z,q);setv('level',Math.round(Math.max(600,Math.min(3200,old+(placed()?20:[400,330,280,230,190,160,130,110,90,80][pl]*(q===0&&r.think<8000&&pl<4?1.25:1))*(s-e)))))}
   const[nm,tx]=whyOf(z,x.fen());settle({ok:q<2,how:r.how,name:r.alt?'':nm,text:r.alt?bothRight(r):tx,moves:r.moves,ex:r.ex,hard:z.r-old>=120,quick:!used&&r.think<6000,old})}})}
@@ -649,33 +658,35 @@ const seeN=()=>{const x=getv('see',{n:1}),b=level()<1300?1:level()<1700?2:level(
 const seeing=all=>{for(let n=seeN();n>0;n--){const a=askAt(n),l=all.filter(z=>!st.pz[z.i]&&!met.has(z.i)&&z.m.length>a&&z.m.length<11&&z.m[a].slice(2,4)!==z.m[a-1].slice(2,4)&&z.T.every(t=>t!=='castling'&&t!=='enPassant'));const z=near(l,level()-100-(n-1)*50);if(z)return{k:'v',z,n}}return null};
 // The pieces stay still, or are hidden, and you play in your head: two taps, and each tap is answered.
 // `g` is the position in your head, `seen` the moves since the one on the board
-const TWO='Tap two squares: where your piece is, then where it goes.',TWO2='Tap two squares: where your piece is after these moves, then where it goes.';
+const TWO='Tap two squares: where your piece is, then where it goes.';
 const inHead=(g,seen,say,mine=g.turn())=>{const me=g.turn(),own=me===mine,w=own?'Your':'Their',fate=s=>{let at=s,t;for(const m of seen){if(m.color===me){if(m.from===at)at=m.to,t=m.piece}else if(m.to===at&&m.captured)return`${w} ${PIECE[m.captured]} on ${at} was taken. Tap another piece.`}return t&&`${w} ${PIECE[t]} has left ${s}. Tap the square it is on now.`};
  B.onPick=s=>say(`${w} ${PIECE[g.get(s).type]} on ${s}. Now tap where it goes.`);B.onMiss=(s,to)=>say(to?`${w} ${PIECE[g.get(s).type]} can’t go from ${s} to ${to}. Tap ${own?'your':'their'} piece again.`:fate(s)||`${own?'You':'They'} have no piece on ${s}. Tap where ${own?'your':'their'} piece is.`)};
 function dealSee(f,me){const z=f.z,n=f.n,a=askAt(n),from=a-n,L=z.m.slice(a),g=new Chess(z.f);let lm=null;for(let i=0;i<from;i++)lm=play(g,z.m[i]);const still=g.fen(),h=new Chess(still),seen=z.m.slice(from,a).map(u=>play(h,u)),last1=seen.at(-1),g0=h.fen(),want=play(new Chess(g0),L[0]);
- const mine=h.turn(),names=sanLine(still,z.m.slice(from,a));let missed=0,moved=false,gone=false;const off=()=>me!==run||gone;hint=used=0;frame('','');goal(mine);VOX=true;ready();turnTo(mine);show(g,lm);B.frozen=true;setTimeout(warm,600);
+ const mine=h.turn(),names=sanLine(still,z.m.slice(from,a));let missed=0,moved=false,gone=false;const off=()=>me!==run||gone;hint=used=0;frame('Picture the move','');goal(mine);VOX=true;ready();turnTo(mine);show(g,lm);B.frozen=true;setTimeout(warm,600);
   const msg=(t,soft)=>{const e=$('#ms');e.className='msg'+(soft?' soft':'');e.textContent=t};
-  $('.play').classList.add('see');pn(`<p class="msg pic" id="mv">Play <b>${esc(names)}</b> in your head.</p><p class="msg soft" id="ms" aria-live="polite">${n>1?TWO2:TWO}</p>`);
-  {const e=$('#mv');let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&f>15.5)e.style.fontSize=(f-=.5)+'px';if(e.scrollWidth>e.clientWidth)e.innerHTML=`<b>${esc(names)}</b>`}
+  $('.play').classList.add('see');pn(`<p class="msg pic" id="mv">Picture ${n>1?'these moves':'this move'}: <b>${esc(names)}</b></p><p class="msg soft" id="ms" aria-live="polite">Now tap your next move: your piece, then its new square.</p>`);
+  {const e=$('#mv');let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&f>15.5)e.style.fontSize=(f-=.5)+'px';if(e.scrollWidth>e.clientWidth)e.innerHTML=`<b>${esc(names)}</b>`;if(e.scrollWidth>e.clientWidth)$('.play').classList.add('long2')}
  (async()=>{for(const m of seen){if(off()||moved)return;if(voice())speak(m.san,true);await gap(250)}})();
  // the pieces catch up with the words
  const catchUp=async()=>{if(moved)return;moved=true;stop();hush();VOX=false;B.onPick=B.onMiss=null;$('#mv').innerHTML=`<b>${esc(names)}</b>`;B.frozen=false;const t=new Chess(still);for(const[i,u]of z.m.slice(from,a).entries()){const m=play(t,u);show(t,m);say(m.san,true);await wait(i<n-1?620:380);if(off())return}};
  // from here it is a position like any other
- const plain=async t=>{busyF=true;await catchUp();if(off())return;msg(t);solve({g:h,last:last1,ok:[want.san],line:L,strict:true,still:true,missed,skip:passOf(),done:r=>fin(r,false)})};
+ const plain=async t=>{busyF=true;await catchUp();if(off())return;msg(t);solve({g:h,last:last1,ok:[want.san],line:L,strict:true,still:true,missed:Math.min(missed,1),skip:passOf(),done:r=>fin(r,false)})};
  askRow(()=>null,passOf()&&(()=>{gone=true;skip()}));$('#hi').onclick=()=>{$('#hi').disabled=true;plain('Now find your move.')};
  inHead(h,seen,t=>msg(t));
- ask(h,async m=>{busyF=true;const t=new Chess(g0);t.move(m.san);const same=sameMove(m,L[0]);if(!same&&!t.isCheckmate()){stop();msg('Checking…');const w=await weigh(g0,want.san,m.san,600,L);if(off())return;if(!w.mates){missed=1;msg(`Not ${num(m).split('\u00a0')[1]||m.san}. Watch the ${n>1?'pieces':'piece'}, then try again.`);await wait(700);if(off())return;return plain('Try another move.')}}
-  await catchUp();if(off())return;show(t,m);fin({m,alt:!same,best:num(want),wrong:0,moves:sanLine(g0,L,5),ex:exOf(last1,g0,L,{alt:!same,m})},true)});
+ // two tries in your head: you cannot see the position, so one slip is not the end. After the second the pieces catch up
+ const go2=async m=>{busyF=true;const t=new Chess(g0);t.move(m.san);const same=sameMove(m,L[0]);if(!same&&!t.isCheckmate()){stop();msg('Checking…');const w=await weigh(g0,want.san,m.san,600,L);if(off())return;if(!w.mates){const no=`Not ${num(m).split('\u00a0')[1]||m.san}.`;if(!missed++){busyF=false;msg(`${no} Picture ${n>1?'the moves':'the move'} again. One more try.`);inHead(h,seen,t=>msg(t));return ask(h,go2)}msg(`${no} Watch the ${n>1?'pieces':'piece'}, then try again.`);await wait(700);if(off())return;return plain('Try another move.')}}
+  await catchUp();if(off())return;show(t,m);fin({m,alt:!same,best:num(want),wrong:missed,how:missed?'second':'',moves:sanLine(g0,L,5),ex:exOf(last1,g0,L,{alt:!same,m})},!missed)};
+ ask(h,go2);
  const fin=(r,clean)=>{const wrong=r.wrong,ok=!r.shown&&wrong<2,s=getv('see',{n:1,s:0}),c=clean?(s.s||0)+1:wrong?Math.min(0,s.s||0)-1:0;setv('see',{n:Math.max(1,Math.min(4,n+(c>=2?1:c<=-2?-1:0))),s:Math.abs(c)>=2?0:c,b:1});const sl={...getv('sl',{})};sl.calc=((sl.calc||'')+(clean?1:0)).slice(-10);setv('sl',sl);st.pz[z.i]={t:Date.now(),due:ok?0:today()+1,...(z.b?{b:z.b}:{})};
   const w=why(g0,L,z.T,a===1?ONLY[z.i]:undefined),F=FOUND[topic(z)]||['',''];
   settle({ok,how:r.shown||wrong?r.how:clean?'':'moved',seen:clean,name:r.alt?'':w.t?w.k in NAMES?NAMES[w.k]:F[0]:a===1?F[0]:'',text:r.alt?bothRight(r):w.t||(a===1?F[1]:''),moves:r.moves,ex:r.ex,old:level()})}}
 // a move from a big match: who played it, and why it works. The same words under Puzzles and under Moments
 const keyOf=id=>/^h:day/.test(id)?'d'+id.split(':')[2]:/^n:w/.test(id)?'n'+id.split(':')[2]:id,longer=(id,fen,line)=>{const u=Array.isArray(line)?line:uciOf(fen,line),x=ONLY['+'+keyOf(id)];return x?[...u,...x.split(' ')]:u};
 const matchText=(f,fen,r)=>{const best=num(new Chess(fen).move(f.ok[0]));return[f.missed?r.miss?`${f.who} missed it too.`:`${f.who} played ${f.missed} instead.`:r.alt?`${f.who} chose ${best}. Yours works too.`:r.miss?`${f.who} played ${best}.`:`Same move as ${f.who}.`,why(fen,uciOf(fen,f.line||f.ok[0]),[],ONLY[keyOf(f.id)]).t].filter(Boolean).join(' ')};
-function dealSpot(f){const[g,last]=f.f?[new Chess(f.f),null]:setup(f.s),c=g.turn(),fen=g.fen(),where=f.v?`${f.day?'Today’s position: ':''}${f.v}. `:f.op?`${f.op}. `:'';frame('','');goal(c);turnTo(c);
- pn(`<p class="msg soft small" id="ms" aria-live="polite">${esc(back1(f)+where+(f.missed?`${f.who} missed it.`:typeof f.ask==='string'?f.ask:f.q?'What does the main line play?':''))}</p>`);
+function dealSpot(f){const[g,last]=f.f?[new Chess(f.f),null]:setup(f.s),c=g.turn(),fen=g.fen(),where=f.v?`${f.day?'Today’s position: ':''}${f.v}`:f.op||'Puzzle';frame(where,'');goal(c);turnTo(c);
+ pn(`<p class="msg soft small" id="ms" aria-live="polite">${esc((f.again?'You missed this position before. ':'')+(f.missed?`${f.who} missed it.`:typeof f.ask==='string'?f.ask:f.q?'What does the main line play?':''))}</p>`);
  solve({g,last,ok:f.ok,q:f.q,idea:f.idea,line:longer(f.id,fen,f.line||f.ok[0]),strict:/^(h:day|n:w):/.test(f.id),skip:passOf(),done:r=>{const miss=r.miss;if(f.replay){const k=st.cards[f.id];if(!miss&&k){delete k.m;k.t=Date.now()}}else{if(f.day)setv('day',{n:today(),hit:!miss});if(!f.day||miss)card(f.id,!miss);else st.done[f.id]={t:Date.now()}}
-  settle({ok:!miss,how:r.how,champ:f.missed&&!miss&&f.who,name:f.name||'',text:f.op||f.idea?f.say:matchText(f,fen,r),moves:r.moves,ex:r.ex,when:f.v})}})}
+  settle({ok:!miss,how:r.how,champ:f.missed&&!miss&&f.who,name:f.name||'',text:f.op||f.idea?f.say:matchText(f,fen,r),moves:r.moves,ex:r.ex})}})}
 // On a phone the result takes the place of the buttons and the menu below the board. The board is held where it is, so nothing jumps
 const PHONE=matchMedia('(max-width:640px) and (orientation:portrait)');
 const raise=()=>$('.play')?.classList.add('raised');
@@ -685,11 +696,11 @@ function settle(x){const rp=!!FI?.replay,n=getv('fn',0)+(rp?0:1),pl=getv('pl',0)
  const over=!rp&&placed()&&!now&&shown()>=ROAD[at()].hi&&at()<ROAD.length-1;if(over)setv('climb',at()+1);
  const h=over?`Your puzzle rating passed ${ROAD[at()].lo}.`:x.head?x.head:x.how?LINE[x.how]:x.seen?'Correct. You saw it in your head.':x.champ?`Correct. ${x.champ} missed it.`:x.hard&&!first?'Correct. That was a hard one.':!rp&&streak>2&&streak%2?`Correct. That’s ${streak} in a row.`:x.quick&&n%2?'Correct, and quick.':'Correct.';
  const text=over?`Next level: ${ROAD[at()].hi}.`:x.text; // after the tenth the rating stands in the same answer as always
- raise();label('');task(h);const full1=unsaved&&!toldFull,offer=full1||over&&atRisk(),steps=!!x.ex;
- pn(`${now?`<p><strong>Your puzzle rating is ${shown()}.</strong></p>`:''}<p>${x.name&&!over?`<strong>${esc(x.name)}.</strong> `:''}${esc(text||'')}</p>${x.moves?`<p class="moves">${x.how==='shown'?'<b>Answer:</b> ':''}${esc(x.moves)}</p>${x.when?`<p class="soft small when">${esc(x.when)}</p>`:''}`:''}${offer?'<p class="soft">'+KEEPSAY()+' <button class="lnk" id="kr">Keep your progress</button></p>':''}${x.extra||''}${steps&&!offer?tryLine():''}<div class="row">${steps?STEPS2:''}<button class="main" id="nx">${rp&&AGAIN?'Done':'Next'}</button></div>`);
+ raise();task(h);const full1=unsaved&&!toldFull,offer=full1||over&&atRisk(),steps=!!x.ex;
+ pn(`${now?`<p><strong>Your puzzle rating is ${shown()}.</strong></p>`:''}<p>${x.name&&!over?`<strong>${esc(x.name)}.</strong> `:''}${esc(text||'')}</p>${x.moves?`<p class="moves">${x.how==='shown'?'<b>Answer:</b> ':''}${esc(x.moves)}</p>`:''}${offer?'<p class="soft">'+KEEPSAY()+' <button class="lnk" id="kr">Keep your progress</button></p>':''}${x.extra||''}${steps&&!offer?tryLine():''}<div class="row">${steps?STEPS2:''}<button class="main" id="nx">${rp&&AGAIN?'Done':'Next'}</button></div>`);
  $('.play').classList.add(x.ok?'won':'lost');$('.play').classList.toggle('said',x.ok&&!over);oneLine();rank();if($('#kr'))$('#kr').onclick=openKeep;if(full1)toldFull=true;if(now&&!/Firefox/.test(UA))navigator.storage?.persist?.().catch(()=>{});FI=null;busyF=false;const walkIt=()=>{if(x.ex)explore({...x.ex,first:true})};if(rp){save();$('#nx').onclick=()=>AGAIN?go('mistakes'):feed();tight();walkIt();return}PEND=null;$('#nx').onclick=feed;tight();save();more();walkIt();
- if(AIM)AIM.ok+=x.ok?1:0;if(AIM&&++AIM.n>4){const k=AIM.k,ok5=AIM.ok;$('#nx').textContent='See result';$('#nx').onclick=()=>{stop();bar(null);nth();task(`You got ${ok5} of 5 right.`);pn(`<p>All five were about ${SK[k].n.toLowerCase()}.</p><div class="row"><button id="mx">More</button><button class="main" id="nx">Done</button></div>`);$('#mx').onclick=()=>{aim(k);feed()};$('#nx').onclick=()=>go('progress');tight()}}prep()}
-const aim=k=>{if(k)more(skl(k));AIM=k?{k,n:0,ok:0}:null;FI=NXT=null};
+ if(AIM)AIM.ok+=x.ok?1:0;if(AIM&&++AIM.n>4){const k=AIM.k,ok5=AIM.ok;$('#nx').textContent='See result';$('#nx').onclick=()=>{result({name:SK[k].n,title:gotOf(ok5,5),label:'More puzzles',again:()=>{aim(k);FEED=true;feed()},done:()=>go('progress')})}}prep()}
+const aim=k=>{SET0=Date.now();if(k)more(skl(k));AIM=k?{k,n:0,ok:0}:null;FI=NXT=null};
 // the page never scrolls for one more line of text
 function tight(){const e=$('.feed');if(!e)return;const L=['t1','t2','t3','t4'];e.classList.remove(...L);const n=$('#pn'),ok=()=>box.scrollHeight<=box.clientHeight&&(!PHONE.matches||!e.classList.contains('raised')||n.scrollHeight<=n.clientHeight);for(const c of['','t1','t2','t3']){if(c)e.classList.add(c);if(ok())return}fewer(ok);if(!ok()){e.classList.add('t4');shorter(ok)}}
 function feedEnd(text,extra){const f=FI,h=$('#tk').textContent;if(f.k==='e'&&passed)st.done[f.id]={t:Date.now()};settle({ok:passed,head:h,text:text.replace(/<[^>]+>/g,' ').replace('Well done.','').replace(/\s+/g,' ').trim(),moves:'',name:'',ex:PLAYED&&{fen:PLAYED.fen,main:PLAYED.line,real:true,redo:()=>{FI={k:'e',id:f.id,replay:true};deal()}}});PLAYED=null}
@@ -698,7 +709,8 @@ const PAST=/^(h:\w+|n:\w+|s:\w+):\d+$|^d:\w+:(why|sur|plan):|^m:/,missed=()=>[..
 const pastSpot=(i,d)=>{const f=i[0]==='p'?(z=>z&&{k:'p',z})(d.p.find(z=>'p:'+z.i===i)):/^(h:day|n:w):/.test(i)?homeSpot(i,{},d):libSpot(i);return f&&{...f,replay:true}};
 const needPast=then=>{let d;gate(false,async()=>{[d]=await Promise.all([data(),ideasLoad(),deepLoad()]);await moreFor(missed().slice(0,TOP).map(x=>x.i[0]==='p'&&st.pz[x.i.slice(2)]))},()=>then(d))};
 const ago=t=>{const n=today()-today(t);return n<1?'today':n<2?'yesterday':new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
-function mistakes(d){++run;lastOp='';view='progress';nav();B=null;const row=x=>{try{let g,m=null,from,h;if(x.i[0]==='x'){const r=st.reviews[x.i.slice(2)];g=new Chess(r.fen);from='Your game';h='mistake-'+x.i.slice(2)}else{const f=pastSpot(x.i,d);if(!f)return'';if(f.k==='p'){g=new Chess(f.z.f);m=play(g,f.z.m[0])}else[g,m]=f.f?[new Chess(f.f),null]:setup(f.s);from=f.k==='p'?'Puzzle':f.v||f.op;h='again-'+x.i.replaceAll(':','-')}const c=g.turn();return`<li><a href="#${esc(h)}">${pic(g,m,c)}<span class="two2">${SIDE[c]} to move<small>${esc(from)}, ${ago(x.t)}</small></span><span>›</span></a></li>`}catch{return''}},l=missed().slice(0,TOP).map(row).join('');
+const pastRow=(x,d)=>{try{let g,m=null,from,h;if(x.i[0]==='x'){const r=st.reviews[x.i.slice(2)];g=new Chess(r.fen);from='Your game';h='mistake-'+x.i.slice(2)}else{const f=pastSpot(x.i,d);if(!f)return'';if(f.k==='p'){g=new Chess(f.z.f);m=play(g,f.z.m[0])}else[g,m]=f.f?[new Chess(f.f),null]:setup(f.s);from=f.k==='p'?'Puzzle':f.v||f.op;h='again-'+x.i.replaceAll(':','-')}const c=g.turn();return`<li><a href="#${esc(h)}">${pic(g,m,c)}<span class="two2">${SIDE[c]} to move<small>${esc(from)}, ${ago(x.t)}</small></span><span>›</span></a></li>`}catch{return''}};
+function mistakes(d){++run;lastOp='';view='progress';nav();B=null;const l=missed().slice(0,TOP).map(x=>pastRow(x,d)).join('');
  app.innerHTML=`<section class="home deep terms"><div class="stack tight"><h1>Your mistakes</h1><p class="soft">${l?'Tap one and find the better move. Your rating won’t change.':'You have fixed them all.'}</p></div>${l?`<ol class="today pics">${l}</ol>`:'<a class="cta" href="#progress">Done</a>'}</section>`;top0()}
 let AGAIN=false,HOLD=null;
 function replay(i,d){const f=pastSpot(i,d);if(!f)return go('mistakes');++run;if(!AGAIN)HOLD=FI;AGAIN=true;FEED=true;lastOp='';FI=f;deal()}
@@ -706,7 +718,7 @@ let KNOWN=!!window.LIVE; // inside Claude the progress comes from the account, a
 const whenKnown=then=>{if(KNOWN||placed())return then();const me=++run;nav();app.innerHTML='';Promise.race([acct,wait(4000)]).then(()=>{KNOWN=true;if(me===run)route()})};
 // Progress: your rating, how the last ten of each skill went, what to fix, and one button that practises the weakest skill
 function progress(){++run;lastOp='';view='progress';nav();B=null;const on=placed(),L=shown(),x=ROAD[at()],n=10-getv('pl',0),lo=on&&(weakest()||ranked().at(-1)),m=missed().length,warn=unsaved||on&&atRisk()&&!getv('told',0);if(warn&&!unsaved)setv('told',1);
- app.innerHTML=`<section class="home deep climb"><div class="stack tight">${on?`<p class="soft small">Your puzzle rating</p><h1 class="big">${L}</h1><p>${x.hi>L?`${x.hi-L} more points to reach ${x.hi}.`:'You’re at the very top.'}</p>`:`<h1>Progress</h1><p class="soft">${n} more ${n>1?'puzzles':'puzzle'} to see your rating.</p>`}</div><div class="bars"><p class="soft small">Solved first time, last 10 of each</p><ul>${[...ranked(),...SKS.filter(k=>!lg(k))].map(k=>`<li${k===lo?' class="low"':''}><${on?`a href="#train-${k}"`:'div'}><span>${SK[k].n}</span><i style="--p:${lg(k)?hits(k)/lg(k).length*100:0}%" aria-hidden="true"></i><b>${lg(k)?`${hits(k)} of ${lg(k).length}`:''}</b></${on?'a':'div'}></li>`).join('')}</ul></div>${warn?'<p class="soft">'+KEEPSAY()+' <button class="lnk" id="kr">Keep your progress</button></p>':''}${m?`<ol class="today"><li><a href="#mistakes"><span>Your mistakes</span><span>${m} to fix ›</span></a></li></ol>`:''}${lo?`<a class="cta" href="#train-${lo}">Practise ${SK[lo].n.toLowerCase()}</a>`:fresh1()?'<a class="cta" href="#try">Try a puzzle</a>':'<a class="cta" href="#puzzles">Next puzzle</a>'}</section>`;top0();if(warn)$('#kr').onclick=openKeep}
+ app.innerHTML=`<section class="home deep climb"><div class="stack tight">${on?`<p class="soft small">Your puzzle rating</p><h1 class="big">${L}</h1><p>${x.hi>L?`${x.hi-L} more points to reach ${x.hi}.`:'You’re at the very top.'}</p>`:`<h1>Progress</h1><p class="soft">${n} more ${n>1?'puzzles':'puzzle'} to see your rating.</p>`}</div><div class="bars"><p class="soft small">Puzzles you got right on the first try</p><ul>${[...ranked(),...SKS.filter(k=>!lg(k))].map(k=>`<li${k===lo?' class="low"':''}><${on?`a href="#train-${k}"`:'div'}><span>${SK[k].n}</span><i style="--p:${lg(k)?hits(k)/lg(k).length*100:0}%" aria-hidden="true"></i><b>${lg(k)?`${hits(k)} of ${lg(k).length}`:''}</b></${on?'a':'div'}></li>`).join('')}</ul></div>${warn?'<p class="soft">'+KEEPSAY()+' <button class="lnk" id="kr">Keep your progress</button></p>':''}${m?`<ol class="today"><li><a href="#mistakes"><span>Your mistakes</span><span>${m} to fix ›</span></a></li></ol>`:''}${lo?`<a class="cta" href="#train-${lo}">Practise ${SK[lo].n.toLowerCase()}</a>`:fresh1()?'<a class="cta" href="#try">Try a puzzle</a>':'<a class="cta" href="#puzzles">Next puzzle</a>'}</section>`;top0();if(warn)$('#kr').onclick=openKeep}
 // The first visit: what this app has, each a tap away, so you can decide before you give it your time. Gone for good once the first puzzle is solved or skipped
 function welcome(){++run;lastOp='';view='welcome';nav();B=null;const row=(t,h,s='')=>`<li><a href="#${h}"><span>${t}</span><span>${s} ›</span></a></li>`;
  app.innerHTML=`<section class="home deep climb hi"><div class="stack tight"><h1>Get better at chess</h1><p class="soft">For people who play, but never trained.</p></div><a class="hero" href="#try">${pic(new Chess(DEMO[0]),null,'w')}<span><strong>Puzzles at your level</strong><small>A few a day. Every answer explained.</small></span></a><ol class="today">${row('Play Stockfish','stockfish','A chess bot')}${row('Fix a game you lost',window.LIVE?'pick':'paste')}${row('Championship matches','matches')}${row('Openings and endings','lessons')}</ol>${ALONE&&mayKeep()?'<p class="soft"><a href="#keep">Played before? Bring back your progress</a></p>':''}<a class="cta" href="#try">Try a puzzle</a></section>`;top0()}
@@ -716,9 +728,9 @@ let IDEA=null,lastLib='';const ideasLoad=async()=>IDEA??=await file('lessons'),n
 const ideas=g=>Object.keys(IDEA.ideas).filter(k=>IDEA.ideas[k].g===g).map(k=>'i:'+k),T=l=>l.split(' ').map(t=>`p:${t}:0`),E=l=>l.split(' ').map(t=>'e:'+t);
 const LIB=()=>[
  ['start','Foundations','Good first moves, a safe king and the basic checkmates',[...ideas('start'),...T('earlyMistake mateIn1'),...E('ladder queen rook')]],
- ['tac',SK.tac.n,SK.tac.s,T('fork pin skewer discoveredAttack discoveredCheck doubleCheck capturingDefender deflection attraction clearance intermezzo interference trappedPiece quietMove')],
+ ['tac',SK.tac.n,SK.tac.s,T('fork pin skewer discoveredAttack discoveredCheck doubleCheck capturingDefender deflection attraction clearance intermezzo interference trappedPiece hangingPiece quietMove')],
  ['mate','Checkmates',SK.mate.s,T('mateIn2 mateIn3 backRankMate smotheredMate patternMate')],
- ['def',SK.def.n,SK.def.s,[...T('defensiveMove'),'i:prevent','k:hold',...E('straight philidor philidor2 rookpawn wrongbishop oppbishops vancura'),...T('hangingPiece')]],
+ ['def',SK.def.n,SK.def.s,[...T('defensiveMove'),'i:prevent','k:hold',...E('straight philidor philidor2 rookpawn wrongbishop oppbishops vancura')]],
  ['attack',SK.attack.n,SK.attack.s,[...ideas('attack'),...T('kingsideAttack exposedKing sacrifice')]],
  ['plan','Strategy','Make a plan, and get more from a good position',[...ideas('plan'),...MASTERS.map(m=>m.id)]],
  ['end','Endings',SK.end.s,[...ideas('win'),...E('square kpkey opposition triangle breakthrough outside majority lucena lucena2 bishops bn bn2 nn'),...T('pawnEndgame rookEndgame bishopEndgame knightEndgame queenEndgame advancedPawn promotion zugzwang')]],
@@ -834,7 +846,7 @@ async function backView(code){const me=++run;view='about';nav();B=null;const s=a
 const slug=i=>'l-'+i.replaceAll(':','-'),unslug=s=>s.slice(2).split('-').join(':');
 // Two kinds of screen. The four tabs have the tab bar and no arrow. Everything else has the back arrow and no tab bar. Three dots at the top right open Settings, on every screen. The speaker is on every screen with a board
 const TABS={'':'puzzles',home:'puzzles',puzzles:'puzzles',try:'puzzles',lessons:'lessons',games:'games',progress:'progress'};
-const setBars=()=>{const c=document.body.classList,play=c.contains('inplay'),t=play&&!FEED?'':TABS[location.hash.slice(1)]||'';c.toggle('sub',!t);document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+t))};
+const setBars=()=>{const c=document.body.classList,play=c.contains('inplay'),t=play&&!FEED?'':TABS[location.hash.slice(1)]||'';c.toggle('sub',!t);c.toggle('kept',play&&FEED&&!t);document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+(t||play&&FEED&&'progress')))};
 const nav=()=>{if(view!=='lesson')lastLib='';document.body.classList.remove('inplay','opts','noboard');setBars()};
 const up=()=>{const h=location.hash.slice(1),m=h.match(/^m-(\d{4}-\d+)-/),d=h.match(/^d-\w+-(\w+)$/);return/^(again|mistake)-/.test(h)?'mistakes':h==='mistakes'||h.startsWith('train-')?'progress':/^(warm|games|pick|paste|stockfish|matches)$/.test(h)?'games':/^(like$|learn-guess$|l-[wg]-)/.test(h)?'matches':h.startsWith('s-')?'shorts':h.startsWith('h-')?'like':lastLib?'learn-'+lastLib:m?'m-'+m[1]:d?'op-'+d[1]:h.startsWith('l-')?lastOp?'op-'+lastOp:'lessons':h==='deep'||h.startsWith('learn-')||/^[ik]-/.test(h)?'lessons':'puzzles'};
 const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
@@ -849,7 +861,7 @@ function show1(e){if(location.search==='?keep'&&ALONE&&/^#back-/.test(location.h
  history.replaceState(null,'','#puzzles');route()}
 const fit=()=>{fitIn(app);if(!SET.hidden)fitIn(LAY)},fitIn=box=>{const h=box.firstElementChild;if(!h?.matches('.home,.lesson:not(.play)'))return;const L=['c1','c2','c3','c4'],over=()=>box.scrollHeight-box.clientHeight>0;h.classList.remove(...L);if(!over())return;for(const c of L.slice(0,4)){h.classList.add(c);if(!over())return}if(box.scrollHeight>box.clientHeight*1.25)h.classList.remove(...L)};
 for(const b of[app,LAY]){new MutationObserver(fit).observe(b,{childList:true});new ResizeObserver(fit).observe(b)}document.fonts?.ready.then(fit);
-setTimeout(()=>data().then(d=>{relog(d);more();moreFor(Object.values(st.pz).filter(p=>p.due&&p.due<=today()));setTimeout(()=>{for(const f of[ideasLoad,gamesLoad,deepLoad])f().catch(()=>{})},700)}).catch(()=>{}),placed()&&PEND?900:0);addEventListener('hashchange',route);
+setTimeout(()=>data().then(d=>{(KNOWN?Promise.resolve():acct).then(()=>relog(d)).then(()=>{if(location.hash==='#progress'&&view==='progress')progress()}).catch(()=>{});more();moreFor(Object.values(st.pz).filter(p=>p.due&&p.due<=today()));setTimeout(()=>{for(const f of[ideasLoad,gamesLoad,deepLoad])f().catch(()=>{})},700)}).catch(()=>{}),placed()&&PEND?900:0);addEventListener('hashchange',route);
 $('#bk').onclick=e=>{e.preventDefault();go(app.querySelector('a.back')?.hash.slice(1)||up())};$('#snd').onclick=e=>talk(!(hears()&&!(e.detail?cut:blocked())));sound();
 const hot=window.claude?.hot;hot?.ready?hot.ready(route):route();
 

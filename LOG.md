@@ -147,3 +147,14 @@
   - The box for typing a move stands beside the board, on the line where the board ends. The list of moves gets shorter in a low window, so nothing scrolls.
   - **Checked.** 53 screens at seven computer sizes, and two in the engine of Safari. 80 screens on phones and upright tablets compared with 42: only Progress changed. Three new tests. Also checked again: no keys in the history, no other address contacted, no cookies, code hidden in a pasted game does not run, damaged progress still opens.
   - **Not checked.** Real phones.
+- 2026-12-25 (foresight-44): Every puzzle in the right group, one frame everywhere, and never two versions at once.
+  - **Two versions can no longer mix.** After foresight-43 an iPhone showed the new style with the old code: huge bars under Progress, and nothing to tap. Safari takes code files it has in memory by name, also after a reload. Repeated in Safari's engine, then fixed: every file is asked for by the number of its release.
+  - **Puzzle groups by what you achieve.** "Winning pieces" went by the name of the tactic, and only 36% of it won a piece. All 32,031 puzzles were read again, 16,704 of them with full Stockfish. Your last ten in Winning pieces, Attacking and Defending are counted again once.
+  - **One place and one size for the board** on every screen of a phone. Name, task, board, text and buttons share the same edges.
+  - **The skill you practise and "1 of 5"** stand together above the board, not in the top bar.
+  - **The end of a set** shows the positions you missed, to try again at once. "The ones you missed come back tomorrow" is gone.
+  - **Picture the move:** clearer words, and two tries in your head before the pieces move.
+  - "Puzzles you got right on the first try" instead of "Solved first time, last 10 of each".
+  - On a phone the rating shrinks before the rows you tap. That is why one test failed on GitHub after foresight-43.
+  - **Checked.** 18 screens with a board on 18 kinds of device in Safari's engine: one place on each. Every puzzle of the groups against its rule. A release published while the app is open, in both engines. The full tests.
+  - **Not checked.** Real phones, other than the owner's iPhone.

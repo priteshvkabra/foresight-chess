@@ -18,7 +18,23 @@ if(location.search==='?keep'){
  addEventListener('load',function(){setTimeout(say,15000)});
 })();
 // The saved copy for offline, and new versions
-if('serviceWorker' in navigator){const w=navigator.serviceWorker;let had=w.controller;let used=0;addEventListener('pointerdown',()=>used=1,{once:true});w.register('sw.js').then(r=>{const look=()=>{if(!document.hidden)r.update().catch(()=>{})};document.addEventListener('visibilitychange',look);setInterval(look,18e5)}).catch(()=>{});w.addEventListener('controllerchange',()=>{if(!had){had=1;return}window.NEWER=1;if(!used)location.reload()})}
+// A new release waits until this page has loaded (sw.js). If nobody has touched the page it starts again at once, otherwise between two positions (freshen in app.js)
+if('serviceWorker' in navigator){(function(){
+ var w=navigator.serviceWorker,had=!!w.controller,used=false,asked=false,reg,done=false;addEventListener('pointerdown',function(){used=true},{once:true});
+ function again(){if(!done){done=true;location.reload()}}
+ // asked: the app says this is a good moment. Otherwise only while nobody has touched the page
+ function change(){if(asked||!used)again();else window.NEWER=1}
+ function turn(){if(reg&&reg.waiting){reg.waiting.postMessage('go');setTimeout(change,4000)}else change()}
+ window.SWITCH=function(){asked=true;turn()};
+ // only a release that waits beside the one in use is new. On a first visit Safari reports its own first install here too, and the page must not start again for that
+ function fresh(){if(!(reg.waiting&&reg.active))return;window.NEWER=1;if(document.readyState==='complete'){if(!used)turn()}else addEventListener('load',function(){if(!used)turn()})}
+ w.addEventListener('controllerchange',function(){if(had)change();had=true});
+ w.register('sw.js').then(function(r){reg=r;
+  function look(){if(!document.hidden)r.update().catch(function(){})}
+  function wait(n){if(n)n.addEventListener('statechange',function(){if(n.state==='installed')fresh()})}
+  fresh();wait(r.installing);r.addEventListener('updatefound',function(){wait(r.installing)});
+  document.addEventListener('visibilitychange',look);setInterval(look,18e5)}).catch(function(){});
+})()}
 // Visitor count (Vercel Web Analytics, free plan). Only on the public address, and only the names below, each once per visit.
 // Never the real address: after the # a private link holds someone's progress. 'beforeSend' cuts it off, whatever the script does
 if(location.hostname==='foresight-chess.vercel.app')addEventListener('load',function(){
