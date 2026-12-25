@@ -200,3 +200,4 @@
   - **An endless loop.** In "Read or listen" on some small screens the list of moves was drawn and cleared 60 times a second. An empty list counted as 10px higher than a full one.
   - **Checked.** The full tests, with new ones for all three. 432 pictures of 48 and 49 at eight sizes: only screens with such a word, or with text that did not fit, changed. Tested by GitHub on a branch before it went live.
   - **Not checked.** Real phones, other than the owner's iPhone.
+- 2026-12-25 (notes, no new release): CLAUDE.md says where the app stands, how a report is handled, and that a release is tested on the branch `next` before it goes live. Three lines that no longer matched the app are corrected. The app itself is unchanged: foresight-49, green on GitHub.

@@ -6,6 +6,14 @@ Live: https://foresight-chess.vercel.app
 Private copy inside Claude: https://claude.ai/artifact/31npoLDKUpmEvDacy9Gkxs
 Owner: Pritesh Vijay Kabra
 
+## Where it stands (25 December 2026)
+
+Foresight-49 is live and finished. No known open bugs. From here on only fix what real people run into: no new features unless the owner asks.
+
+For every report: repeat it first, on the size and in the engine it came from. Find the cause. Look for the same fault on every other screen. Fix it once, in shared code. Add a test. Then follow "Before every release".
+
+Still to be tried by hand: a real Android phone with sound, an iPhone Home Screen with a rating, and whether people come back the next day.
+
 ## The idea
 
 **The rule: people use their brain for chess and nothing else.** Every screen works the same way and needs no thinking. Players are people who have played for years but never trained, from children to grandparents.
@@ -192,11 +200,11 @@ The phone's own font: San Francisco on Apple, Inter, Segoe UI or Roboto elsewher
 - **The moves box** (`sheet()`): the moves played, two to a row. It shows what was played, never an empty next row: with room for one row, that was all anyone saw. Swipe it, or tap a move to see that moment. During play `peek()` does it, and the green button is "Back to your move". After a game `explore()` does it. Same box and same ‹ › everywhere.
 - **Playing in your head** (`inHead()`): on every board where the pieces stay still or are hidden, the screen says "Tap two squares: where your piece is, then where it goes." and every tap gets an answer: which piece you picked, that it has left that square, or that it can't go there. The moves to picture always stay in view: the first version replaced them with the message.
 - **Counting a set:** "Endings" at the left and "3 of 5" at the right of the same line, above the task (`nth()`, `#ct`). It stood in the top bar until foresight-43, far from what it counts, and nothing said which skill you were practising. A name that is too long loses its last part, then gets smaller letters, then ends in "…" (`name1()`). Never the count.
-- **Tap targets:** at least 44px high. Only the six rows under Progress may shrink to fit without a scroll: 40px on an iPhone in Safari, 32px on the smallest phones.
+- **Tap targets:** at least 44px high. When a page would scroll otherwise, rows of a list may shrink to 40px, and the six rows under Progress to 32px.
 - **Speaker:** top right, on every screen with a board, left of the three dots. Both are grey. It shows what can really be heard, not just the setting: crossed out when the sound is off, and when an iPhone has cut it.
 - **A pawn on the last row** (`choose()` in `board.js`): the queen, rook, bishop and knight stand on that square and the three behind it, nearest first. A second tap on the same square is a queen, a tap anywhere else takes the move back. No text. Before foresight-39 it was always a queen, and 208 puzzles that need another piece could not be solved.
 - **Another right move:** when two moves are as good, the position after yours stays on the board: "40. f8=Q# is as good as 40. f8=R#. Both are right."
-- **Turn label:** on every board where you play a side, and the only place that says which side you are. Word, colour and king say the same thing. Two sizes: "Black to move" as the title when the task is to find the move, and a small "Black" at the top right when the title says something else. `ask()` puts it there, so a new screen gets it by itself; `goalOr()` turns "Find the move for White." into the big label, so no screen says it twice. Where you play both sides (title games), it shows only while you try your own moves, and then all the time. After an answer there is no label: it named the other side, right after you had played White. Check all boards after any change to a title: exactly one label where you play a side. Not on screens where you play both sides. Tried and dropped: "You're White. Your move." (too much to read) and a king in a round chip (nobody knew what it meant).
+- **Turn label:** on every board where you play a side, and the only place that says which side you are. Word, colour and king say the same thing. Two sizes: "Black to move" as the title when the task is to find the move, and a small "Black" at the top right when the title says something else. `ask()` puts it there, so a new screen gets it by itself; `goalOr()` turns "Find the move for White." into the big label, so no screen says it twice. Where you play both sides (title games), it shows only while you try your own moves, and then all the time. After an answer there is no label until you move a piece again: it named the other side, right after you had played White. Check all boards after any change to a title: exactly one label where you play a side. Not on screens where you play both sides. Tried and dropped: "You're White. Your move." (too much to read) and a king in a round chip (nobody knew what it meant).
 - **Top bar:** the logo and the name lead. Nothing beside them is bigger. On the right only the three dots (every screen) and the speaker (every board): two more icons, discs and flip, were on some screens and not on others, so they went.
 - **The arrow** always means the best move, or their best reply. In your own games it once pointed at your mistake.
 - **Cards:** grey fill, 20px corners, no border, no shadow.
@@ -320,12 +328,12 @@ Until foresight-31 four pieces of code ran puzzles and six ran a set of them. Ev
 
 ## Before every release
 
-1. `node tests/release.mjs 50` sets the number of the release everywhere. Without it people get a mix of old and new files. Then `npm install` once and `npm test`: every position is replayed, and the app is played in the engines of Chrome and Safari at eight sizes, two with a very wide font, with the real security headers. The tests also tap three times into one screen of every kind (`DEEPER`), and replay the best line of every lesson. A new kind of screen goes on that list. GitHub runs the same on every push, both engines at the same time. It does not replace steps 2 to 4.
+1. `node tests/release.mjs 50` sets the number of the release everywhere. Without it people get a mix of old and new files. Then `npm install` once and `npm test`: every position is replayed, and the app is played in the engines of Chrome and Safari at eight sizes, two with a very wide font, with the real security headers. A phone on its side is tested with wide letters too, and after turning it. The tests also tap three times into one screen of every kind (`DEEPER`), and replay the best line of every lesson. A new kind of screen goes on that list. GitHub runs the same on every push, both engines at the same time. It does not replace steps 2 to 4.
 2. Play as a new visitor: the welcome page, every row and back, the first puzzle (also with a wrong move first), ten more, the rating, then two more.
 3. Play as a returning visitor: the app opens on a puzzle, and Progress shows the rating.
 4. Check 320x568, 375x553, 393x650, 844x390, a tablet and a desktop size, in light and dark, with the longest answers too: no scroll on the four tabs of a phone held upright, nothing cut off, the board in the same place in every state, no console errors.
 5. Copy changed app files to the Claude copy. Its `index.html` is different: change only what the menu needs, never the head. It has no `boot.js`. Take the `?v=` numbers out of the copied files. Never clear its database.
-6. Show the owner, and ask before pushing. Push to a branch first (`next`): GitHub runs the tests there and nothing goes live. Only when they are green, push the same commit to `main`. Foresight-48 went to `main` at once, and GitHub found a fault when it was already live: its letters are wider than ours.
+6. Show the owner, and ask before pushing. Push to a branch first (`next`): GitHub runs the tests there and nothing goes live. The branch `next` stays, do not delete it. Only when they are green, push the same commit to `main`. Foresight-48 went to `main` at once, and GitHub found a fault when it was already live: its letters are wider than ours.
 7. Add one dated line to `LOG.md`: what changed, what was checked, what was not.
 
 ## Traps
@@ -337,8 +345,9 @@ Until foresight-31 four pieces of code ran puzzles and six ran a set of them. Ev
 - On 320x454 (an iPhone SE with larger display, in Safari) Skip and Hint may need a short scroll in Picture the move, so that both lines of text stay in view.
 - An id like `n:winawer` also starts with `n:w`. Match the whole prefix, with its colon.
 - A test waits for the thing itself, never only for a number of seconds. GitHub's computers are slower than ours: a test that looked too early failed there after foresight-47, although the app was right.
+- Changing one screen can change others without a word. Take pictures of every screen of the old and the new release, with the same dice (a fixed `Math.random`), and look at every one that differs. That found rows that had come closer for nothing on tablets, which no test saw.
 - Opening every screen is not an audit. "Keep my progress" was cut in half behind "Start fresh?", and "Play Stockfish" on Last minute tips: both appear only after taps. Tap through at random at every size, and check every state for text that is cut, covered or tight in its button. Then look at the pictures: the text once lay under the buttons and every test passed.
-- A screen that changes its text after it has opened must fit it again (`snug()`), and fit it once to the longest text it can get, so the size does not change from move to move. The blind game did neither, and its hint was half hidden on an iPhone.
+- A screen that changes its text after it has opened must fit it again (since foresight-49 `refit()` does that everywhere), and be fitted once to the longest text it can get, so the size does not change from move to move. The blind game did neither, and its hint was half hidden on an iPhone.
 
 - `fit()` goes back to the roomiest layout when even the tightest one is more than a quarter too tall. So a new row on a list screen can add much more scroll than its own height: Games did that when "Your mistakes" came. Test every list with all its rows (`c1` to `c6` must really save space). Progress has the most to say on an iPhone the first time, with "Keep your progress" and "Your mistakes": no test looked at it as an iPhone, and it scrolled by up to 72px. In `c5` the reason beside "Keep your progress" goes, in `c6` the points to the next level. These two only stay if they really stop the scroll: a list that scrolls anyway keeps its normal space.
 - Under the board on the puzzle screen there is room for one line. Anything longer pushes the buttons down (`#px`), it must never have a fixed height: two lines once slid under Skip and Hint.
